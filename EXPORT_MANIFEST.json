@@ -11,7 +11,7 @@
   "launch/",
   "prompts/"
  ],
- "export_tree_sha256": "6eb3195792dcc8be27bd9172ed3d174645550519f6c4da2dd36bf6d38907f4c6",
+ "export_tree_sha256": "ddd0c604041ac0d4a247266ab57b4946775c318fa20748ffea9d8ccaf302ac4a",
  "files": [
   {
    "path": ".env.example",
@@ -4385,8 +4385,8 @@
   },
   {
    "path": "site/index.html",
-   "sha256": "ca6aa3b3c96464688957c7c173a2364ceafe67b37108d7063f182a7b7286f70f",
-   "size": 48020
+   "sha256": "e3a9eee40f47ad2a0ffff1133a1d2c1e85406f4c2b3994c617d80e7ebbcc4f98",
+   "size": 48016
   },
   {
    "path": "skills/accessibility-rtl-review/SKILL.md",
@@ -7494,11 +7494,11 @@
   }
  ],
  "public_url": "https://github.com/ShabiLev/shabi-agent-platform",
- "rules_sha256": "17de66e41504ba69970d8851031c4d2041d553631f12e4a576e8f882c2dc3c15",
- "rules_source": "fe3b772d50cc7b815ee7317f7b5f5da3b8e79de4:launch/export/export-rules.yaml",
+ "rules_sha256": "f2995df90ae196b4ef7241ea9c9564c7dee9c500d5debe1a9940884ec0273294",
+ "rules_source": "cf2773769225e0f8b0ae5862ba0c2edcafe8af16:launch/export/export-rules.yaml",
  "schema": "shabi-public-export-manifest/1",
- "source_sha": "fe3b772d50cc7b815ee7317f7b5f5da3b8e79de4",
- "source_tree": "ef2e3d5b5392298799623f63d78aecf19f0be07c",
+ "source_sha": "cf2773769225e0f8b0ae5862ba0c2edcafe8af16",
+ "source_tree": "0cb48b753520ee4c5d04b5752e8ea205f8ae3ebb",
  "status": "FINAL candidate (not published)",
  "substitution_counts": {
   "rule-0": 1,
@@ -7526,11 +7526,12 @@
   "rule-29": 14,
   "rule-3": 1,
   "rule-30": 1,
-  "rule-31": 10,
-  "rule-32": 0,
-  "rule-33": 1,
-  "rule-34": 0,
-  "rule-35": 1,
+  "rule-31": 1,
+  "rule-32": 10,
+  "rule-33": 0,
+  "rule-34": 1,
+  "rule-35": 0,
+  "rule-36": 1,
   "rule-4": 26,
   "rule-5": 4,
   "rule-6": 1,
@@ -7541,8 +7542,8 @@
  "unmatched_substitutions": [
   "rule-10",
   "rule-26",
-  "rule-32",
-  "rule-34"
+  "rule-33",
+  "rule-35"
  ],
  "unresolved_placeholders": []
 }
