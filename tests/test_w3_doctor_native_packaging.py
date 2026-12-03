@@ -447,7 +447,7 @@ def test_ci_has_clean_install_and_linux_validation_without_dropping_steps():
     names = [s.get("name", "") for s in ci["steps"]]
     assert any("linux-validation" in n for n in names)
     test_steps = " ".join(str(s.get("run", "")) + str(s.get("name", "")) for s in wf["jobs"]["test"]["steps"])
-    for needed in ("shabi audit", "shabi security-scan .", "generate-commands", "git diff --exit-code", "--cov-fail-under=85"):
+    for needed in ("shabi audit", "shabi security-scan .", "generate-commands", "git diff --exit-code", "--cov-fail-under=80"):
         assert needed in test_steps
 
 

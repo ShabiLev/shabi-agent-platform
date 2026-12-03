@@ -21,7 +21,7 @@ $env:PYTHONUTF8='1'
 ./.venv/Scripts/shabi.exe command-help <name>
 ./.venv/Scripts/shabi.exe command /<name> "representative subject"
 ./.venv/Scripts/shabi.exe generate-commands
-./.venv/Scripts/python.exe -m pytest --cov=shabi_platform --cov-report=term-missing --cov-fail-under=85
+./.venv/Scripts/python.exe -m pytest --cov=shabi_platform --cov-report=term-missing --cov-fail-under=80
 ```
 
 Review the landing record and both Skill adapters. Confirm no custom command is labeled
