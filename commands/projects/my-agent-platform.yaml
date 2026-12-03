@@ -1,0 +1,8 @@
+id: my-agent-platform
+aliases: [shabi-agent-platform, shabi agent platform]
+repo: https://github.com/ShabiLev/shabi-agent-platform.git
+tech_stack: [Python, YAML, JSON Schema, pytest]
+rules:
+  - Treat registries as runtime and add capabilities through YAML or Markdown registration, not hard-coded routing ids.
+  - Run shabi audit and the full pytest coverage gate after capability changes.
+  - Keep the central platform as the single source of truth; consumer projects receive only small .shabi adapters.

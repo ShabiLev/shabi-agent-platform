@@ -1,0 +1,187 @@
+version: 2
+skills:
+  # existing, expanded in v0.2.0
+  - id: task-decomposition
+    path: task-decomposition/SKILL.md
+  - id: risk-analysis
+    path: risk-analysis/SKILL.md
+  - id: current-documentation
+    path: current-documentation/SKILL.md
+  - id: frontend-development
+    path: frontend-development/SKILL.md
+  - id: backend-development
+    path: backend-development/SKILL.md
+  - id: test-design
+    path: test-design/SKILL.md
+  - id: api-testing
+    path: api-testing/SKILL.md
+  - id: exploratory-testing
+    path: exploratory-testing/SKILL.md
+  - id: root-cause-analysis
+    path: root-cause-analysis/SKILL.md
+  - id: ui-consistency
+    path: ui-consistency/SKILL.md
+  - id: usability-review
+    path: usability-review/SKILL.md
+  - id: release-gating
+    path: release-gating/SKILL.md
+  - id: change-management
+    path: change-management/SKILL.md
+  - id: security-review
+    path: security-review/SKILL.md
+  - id: database-change-review
+    path: database-change-review/SKILL.md
+  - id: sql-server-reporting
+    path: sql-server-reporting/SKILL.md
+  - id: mongodb-reporting
+    path: mongodb-reporting/SKILL.md
+  - id: visual-quality-review
+    path: visual-quality-review/SKILL.md
+  # new QA pack in v0.2.0
+  - id: regression-analysis
+    path: regression-analysis/SKILL.md
+  - id: negative-testing
+    path: negative-testing/SKILL.md
+  - id: boundary-testing
+    path: boundary-testing/SKILL.md
+  - id: integration-testing
+    path: integration-testing/SKILL.md
+  - id: e2e-testing
+    path: e2e-testing/SKILL.md
+  - id: browser-verification
+    path: browser-verification/SKILL.md
+  - id: accessibility-testing
+    path: accessibility-testing/SKILL.md
+  - id: performance-smoke
+    path: performance-smoke/SKILL.md
+  - id: release-validation
+    path: release-validation/SKILL.md
+  - id: test-coverage-analysis
+    path: test-coverage-analysis/SKILL.md
+  - id: flaky-test-investigation
+    path: flaky-test-investigation/SKILL.md
+  - id: ci-failure-investigation
+    path: ci-failure-investigation/SKILL.md
+  - id: test-evidence-collection
+    path: test-evidence-collection/SKILL.md
+  - id: contract-testing
+    path: contract-testing/SKILL.md
+  - id: data-integrity-testing
+    path: data-integrity-testing/SKILL.md
+  # new domain packs in v0.2.0
+  - id: metabase-reporting
+    path: metabase-reporting/SKILL.md
+  - id: mongo-data-pipeline
+    path: mongo-data-pipeline/SKILL.md
+  - id: golden-data-drift
+    path: golden-data-drift/SKILL.md
+  - id: python-data-engineering
+    path: python-data-engineering/SKILL.md
+  - id: api-postman-automation
+    path: api-postman-automation/SKILL.md
+  - id: android-development
+    path: android-development/SKILL.md
+  - id: mobile-qa-testing
+    path: mobile-qa-testing/SKILL.md
+  - id: voice-tts-stt
+    path: voice-tts-stt/SKILL.md
+  - id: bluetooth-integration
+    path: bluetooth-integration/SKILL.md
+  - id: accessibility-rtl-review
+    path: accessibility-rtl-review/SKILL.md
+  - id: identity-preserving-restoration
+    path: identity-preserving-restoration/SKILL.md
+  - id: knowledge-ingestion-graph
+    path: knowledge-ingestion-graph/SKILL.md
+  - id: knowledge-transfer
+    path: knowledge-transfer/SKILL.md
+  - id: agent-skill-authoring
+    path: agent-skill-authoring/SKILL.md
+  - id: documentation-accuracy-review
+    path: documentation-accuracy-review/SKILL.md
+  - id: incident-response
+    path: incident-response/SKILL.md
+  - id: solution-architecture-design
+    path: solution-architecture-design/SKILL.md
+  - id: autonomous-execution-governance
+    path: autonomous-execution-governance/SKILL.md
+  - id: dependency-upgrade
+    path: dependency-upgrade/SKILL.md
+  - id: configuration-secrets-management
+    path: configuration-secrets-management/SKILL.md
+  - id: technical-debt-review
+    path: technical-debt-review/SKILL.md
+  - id: ci-cd-pipeline-engineering
+    path: ci-cd-pipeline-engineering/SKILL.md
+  - id: observability-engineering
+    path: observability-engineering/SKILL.md
+  - id: performance-reliability-engineering
+    path: performance-reliability-engineering/SKILL.md
+  - id: accounting-aware-review
+    path: accounting-aware-review/SKILL.md
+  - id: budget-planning
+    path: budget-planning/SKILL.md
+  - id: cardinality-analysis
+    path: cardinality-analysis/SKILL.md
+  - id: code-review-practice
+    path: code-review-practice/SKILL.md
+  - id: communication-editorial-quality
+    path: communication-editorial-quality/SKILL.md
+  - id: eval-authoring
+    path: eval-authoring/SKILL.md
+  - id: experiment-design
+    path: experiment-design/SKILL.md
+  - id: feedback-synthesis
+    path: feedback-synthesis/SKILL.md
+  - id: forecasting-assumptions
+    path: forecasting-assumptions/SKILL.md
+  - id: issue-triage-escalation
+    path: issue-triage-escalation/SKILL.md
+  - id: kpi-outcome-definition
+    path: kpi-outcome-definition/SKILL.md
+  - id: marketing-planning
+    path: marketing-planning/SKILL.md
+  - id: prd-authoring
+    path: prd-authoring/SKILL.md
+  - id: prioritization-roadmap
+    path: prioritization-roadmap/SKILL.md
+  - id: prompt-engineering
+    path: prompt-engineering/SKILL.md
+  - id: red-team-exercises
+    path: red-team-exercises/SKILL.md
+  - id: reply-drafting-approval
+    path: reply-drafting-approval/SKILL.md
+  - id: requirements-elicitation
+    path: requirements-elicitation/SKILL.md
+  - id: safe-refactoring
+    path: safe-refactoring/SKILL.md
+  - id: sop-authoring
+    path: sop-authoring/SKILL.md
+  - id: source-provenance-research
+    path: source-provenance-research/SKILL.md
+  - id: test-driven-development
+    path: test-driven-development/SKILL.md
+  - id: threat-modeling
+    path: threat-modeling/SKILL.md
+  - id: tutorial-authoring
+    path: tutorial-authoring/SKILL.md
+  - id: type-safe-queries
+    path: type-safe-queries/SKILL.md
+  - id: workflow-analysis
+    path: workflow-analysis/SKILL.md
+  - id: artifact-production
+    path: artifact-production/SKILL.md
+  - id: database-testing
+    path: database-testing/SKILL.md
+  - id: visual-regression-testing
+    path: visual-regression-testing/SKILL.md
+  - id: environment-management
+    path: environment-management/SKILL.md
+  - id: seo-optimization
+    path: seo-optimization/SKILL.md
+  - id: analytics-reporting
+    path: analytics-reporting/SKILL.md
+  - id: conversion-optimization
+    path: conversion-optimization/SKILL.md
+  - id: brand-identity
+    path: brand-identity/SKILL.md

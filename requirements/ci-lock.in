@@ -1,0 +1,40 @@
+# Direct and transitive pins for the DETERMINISTIC CI jobs (test, clean-install, browser), Python 3.12.
+# Versions are exactly what hosted run 46597054620 resolved on ubuntu-latest and windows-latest (the setup that passed clean-install and chromium).
+# Regenerate hashes with `python scripts/ci_lock.py` (see docs/DEPENDENCY_LOCK.md). Format: name==version [; environment marker].
+Pillow==13.0.0
+PyYAML==6.0.4
+XlsxWriter==3.3.1
+attrs==26.1.0
+build==1.3.0
+cffi==2.1.1
+charset-normalizer==3.5.2
+colorama==0.4.6 ; sys_platform == "win32"
+coverage==7.18.0
+cryptography==50.0.2
+et-xmlfile==2.0.0
+execnet==2.1.2
+greenlet==3.5.6
+iniconfig==2.3.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+lxml==6.1.3
+openpyxl==3.1.5
+packaging==26.4
+playwright==1.62.0
+pluggy==1.7.0
+pycparser==3.12
+pyee==13.0.1
+pygments==2.21.0
+pypdf==7.1.0
+pyproject_hooks==1.3.3
+pytest==9.2.0
+pytest-cov==7.1.0
+pytest-xdist==3.8.0
+python-docx==1.2.0
+python-pptx==1.0.2
+referencing==0.37.0
+reportlab==5.1.0
+rpds-py==2026.9.1
+setuptools==84.1.0
+typing-extensions==4.16.0
+wheel==0.46.2

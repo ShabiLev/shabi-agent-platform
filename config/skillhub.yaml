@@ -1,0 +1,31 @@
+# Governed skill hub policy (read by src/shabi_platform/skillhub_store.py).
+# Invalid values fail loudly at load time; nothing here enables or fetches anything.
+version: 1
+semantic_similarity:
+  # Jaccard similarity over normalized description tokens; >= threshold is an overlap
+  # that needs explicit acknowledgement at approval time (it never blocks outright).
+  threshold: 0.6
+  min_tokens: 4
+  stopwords: [the, and, for, with, that, this, from, into, use, when, you, your, are, can, will, all, any, not, but, has, have, its, via, per, how]
+collision_rules:
+  # Imported skill names starting with a reserved prefix collide with platform namespaces
+  # unless the source declares one of trusted_namespaces.
+  reserved_prefixes: [shabi-, anthropic-, claude-]
+  trusted_namespaces: []
+  # alias -> canonical id; an alias (or a skill's metadata.aliases) that equals a
+  # registered id/alias or another hub skill id is a blocking collision.
+  aliases: {}
+catalog:
+  sources_file: config/skill-sources.yaml
+  offline: true
+limits:
+  max_version_length: 64
+signing:
+  # PINNED trust store for detached Ed25519 skill signatures (src/shabi_platform/skillhub_signing.py). Empty by default: no signer is
+  # trusted until the operator pins a key. Entry: {key_id: <id>, alg: ed25519, public_key: <base64 of the 32-byte raw public key>}.
+  # A signature by a key that is not listed here is reported UNTRUSTED_SIGNER and the skill stays untrusted; unsigned skills stay untrusted.
+  trusted_signers: []
+activation:
+  # When true, `enable` refuses any skill version whose evaluation has no SANDBOX_TEST_PASS (P1-E-04: "activation refused without sandbox test
+  # result"). Shipped false because it makes enabling impossible on a host with no container engine; an OWNER decision once an engine is configured.
+  require_sandbox_test: false

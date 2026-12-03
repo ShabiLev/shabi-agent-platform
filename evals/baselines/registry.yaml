@@ -1,0 +1,47 @@
+schemaVersion: 1
+baselines:
+  - schemaVersion: 1
+    runId: eval-0000000000000001
+    definitionId: security-secret-detection
+    definitionVersion: 1
+    createdAt: "2026-08-16T00:00:00+00:00"
+    context:
+      project: shabi-agent-platform
+      capabilityVersion: "0.3.0"
+      harness: native-allowlisted
+      model: none
+      environment: cross-platform
+      seed: none
+      independence: isolated temporary state per attempt
+    status: PASSED
+    k: 2
+    metrics: {passAt1: 1.0, passAtK: 1.0, passPowerK: 1.0}
+    cases:
+      - {caseId: private-key-fixture, status: PASSED, attempts: 3, passes: 3, passAt1: 1.0, passAtK: 1.0, passPowerK: 1.0}
+  - schemaVersion: 1
+    runId: eval-09d975f19fc63857
+    definitionId: exact-answer-smoke
+    definitionVersion: 1
+    createdAt: "2026-08-16T00:00:00+00:00"
+    context:
+      project: shabi-agent-platform
+      capabilityVersion: "0.3.0"
+      harness: native-allowlisted
+      model: none
+      environment: cross-platform
+      seed: none
+      independence: isolated temporary state per attempt
+    status: PASSED
+    k: 1
+    metrics:
+      passAt1: 1.0
+      passAtK: 1.0
+      passPowerK: 1.0
+    cases:
+      - caseId: affirmative
+        status: PASSED
+        attempts: 1
+        passes: 1
+        passAt1: 1.0
+        passAtK: 1.0
+        passPowerK: 1.0

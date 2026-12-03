@@ -1,0 +1,49 @@
+id: prd-to-kpi
+version: 1
+description: Turns a product idea into a reviewed PRD with measurable outcomes, KPI definitions with real data sources, and a prioritized now, next, later view, without inventing baselines or targets.
+triggers:
+- a feature needs a PRD with success metrics
+- stakeholders need a reasoned priority order
+- an existing PRD lacks measurable outcomes
+preconditions:
+- the problem statement or request is available
+- the data sources for metrics are known or marked unknown
+agents:
+- product
+skills:
+- requirements-elicitation
+- prd-authoring
+- kpi-outcome-definition
+- prioritization-roadmap
+- usability-review
+steps:
+- clarify-problem-user-and-evidence
+- draft-prd-with-requirements-and-acceptance-criteria
+- define-kpis-with-sources-and-baselines-or-unknowns
+- score-and-rank-candidates-with-stated-formula
+- sensitivity-check-on-ranking
+- stakeholder-and-engineering-review
+- final-evidence
+parallelizable_steps: []
+gates:
+- every metric has a definition, a data source and an owner, or is marked NOT MEASURABLE YET
+- no baseline or target appears without a source reference or a PROPOSAL label
+- ranking is reproducible from the scoring table
+- a reviewer other than the author confirmed acceptance criteria are testable
+failure_handling:
+- if a data source does not exist, record the metric as NOT MEASURABLE YET and add the instrumentation need to open questions
+- if reviewers disagree on scores, record both views and the decision owner
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- PRD with evidence references
+- metric specification table
+- scoring table and sensitivity note
+- review record
+outputs:
+- PRD
+- metric specifications
+- now/next/later roadmap
+definition_of_done:
+- PRD, metrics and ranking are written and reviewed
+- all unknowns are listed with owners
+- no unsourced number remains

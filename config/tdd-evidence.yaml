@@ -1,0 +1,77 @@
+version: 1
+description: >
+  Red-Green-Refactor evidence contract (spec D2). Data only: the validator in
+  src/shabi_platform/tdd_evidence.py never runs tests; it checks supplied
+  evidence records. Each record binds test identity, base/target SHA, the SHA
+  actually executed, command argv, exit status, outcome and phase.
+required_fields: [test_id, base_sha, target_sha, executed_sha, command, exit_status, outcome, phase]
+sha_pattern: "^[0-9a-fA-F]{7,64}$"
+# Count pairs (tests/assertions before vs after the fix) must be supplied on at
+# least one GREEN record; a decrease means tests were removed or weakened.
+require_counts: true
+phases:
+  RED:
+    required: true
+    outcome: failed
+    # base = executed on base_sha; target = on target_sha; non_base = any sha != base_sha
+    sha_role: base
+    requires_intended_reason: true
+  GREEN:
+    required: true
+    outcome: passed
+    sha_role: target
+  REFACTOR:
+    required: false
+    outcome: passed
+    sha_role: non_base
+  BROADER:
+    required: false
+    outcome: passed
+    sha_role: non_base
+# If any of these phases is present, the listed phase must follow it, run on the
+# same executed_sha as the last record of the triggering phase.
+phase_requires_follow_up:
+  REFACTOR: BROADER
+# outcome -> exit status rule (zero | nonzero).
+outcomes:
+  passed: {exit: zero}
+  failed: {exit: nonzero}
+  skipped: {exit: zero}
+  xfailed: {exit: zero}
+  error: {exit: nonzero}
+# Outcomes that are never a pass even though pytest exits 0.
+non_pass_outcomes: [skipped, xfailed]
+# Optional per-record counters; any >0 alongside outcome=passed means a skipped
+# or expected-failure check was relabeled as a pass.
+non_pass_counters: [skipped, xfailed]
+failure_reason_classes:
+  intended: [assertion_failure]
+  unintended: [collection_error, import_error, missing_dependency, syntax_error, timeout, environment_error, unknown]
+exceptions:
+  min_reason_length: 10
+  # An exception must carry an ISO `expires` date and is rejected once it has passed.
+  require_expiry: true
+  required_fields: [category, reason, approver, author]
+  # An exception names WHAT it covers (path patterns; a bare wildcard is refused) and, when validate_cycle is given the changed
+  # paths, must cover all of them. The approver must be verified: an approver_check (ApprovalAuthority) or an HMAC attestation.
+  require_scope: true
+  require_verified_approver: true
+  categories:
+    legacy-characterization:
+      description: >
+        Legacy code with no seam for a failing test. Characterization/contract tests that pin the EXISTING behaviour
+        replace RED: the exception must name them (characterization_tests) and each must have a passing GREEN record.
+      requires_characterization: true
+      waives: [MISSING_RED, GREEN_WITHOUT_RED]
+    documentation-only:
+      description: Change touches documentation only.
+      waives: [MISSING_RED, MISSING_GREEN, GREEN_WITHOUT_RED, MISSING_FOLLOW_UP]
+    config-only:
+      description: Change touches configuration only, no behavior code.
+      waives: [MISSING_RED, MISSING_GREEN, GREEN_WITHOUT_RED, MISSING_FOLLOW_UP]
+    non-behavioral:
+      description: Refactor or tooling change with no observable behavior change.
+      waives: [MISSING_RED, MISSING_GREEN, GREEN_WITHOUT_RED, MISSING_FOLLOW_UP]
+    environment-unavailable:
+      description: Test environment cannot be provided (legacy or external system).
+      waives: [MISSING_RED, MISSING_GREEN, GREEN_WITHOUT_RED, MISSING_FOLLOW_UP]

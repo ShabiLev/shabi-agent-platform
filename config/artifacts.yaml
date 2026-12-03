@@ -1,0 +1,60 @@
+# Artifact Engine (W7) configuration. Local-only: nothing here enables network access or external providers.
+schema_version: 1
+output:
+  default_root: .shabi-artifacts      # relative to the current project; the engine refuses any path outside the chosen root
+  overwrite: false                    # explicit --overwrite is required to replace a file
+  sidecar_suffix: .artifact.json      # provenance + checksum sidecar written next to every artifact
+limits:
+  max_spec_bytes: 2000000
+  max_blocks: 5000
+  max_rows: 50000
+  max_sheets: 20
+  max_slides: 200
+  max_nodes: 300
+  max_edges: 1000
+  max_text_chars: 100000
+  max_file_bytes: 20000000
+  max_zip_entries: 2000
+  max_zip_uncompressed_bytes: 100000000
+  max_zip_ratio: 200
+html:
+  allow_external_links: true          # <a href=http(s)://...> allowed (navigation only); resources (img/script/css/font) never
+  allow_data_images: true
+  max_data_image_bytes: 200000
+placeholders:                         # content that must not survive into a finished artifact
+  - '\{\{'
+  - '\}\}'
+  - '\bTODO\b'
+  - '\bTBD\b'
+  - '\bFIXME\b'
+  - 'Lorem ipsum'
+  - '\[citation needed\]'
+  - '<placeholder>'
+media:
+  provider: not-connected             # generative media is NOT_CONNECTED; no provider is installed or called
+# Renderer registry (P1-H-01). The engine selects a renderer by (kind, format) from THIS list -- there is no hard-coded
+# format dispatch. Adding a renderer = add an entry here + a module exposing `function(norm, cfg, created)` that returns
+# bytes | (bytes, info) | (bytes, info, [(ext, bytes), ...]). First enabled entry matching kind+format wins; a missing or
+# disabled entry yields NOT_AVAILABLE (nothing is written). `module` must start with one of renderer_module_prefixes.
+renderer_module_prefixes:
+  - shabi_platform.artifacts.
+renderers:
+  - {id: docx, formats: [docx], kinds: [document, report, qa-report, architecture-doc, requirements-doc], module: shabi_platform.artifacts.renderer_adapters, function: docx, enabled: true, required_libs: [docx, lxml], license: "python-docx MIT; lxml BSD-3-Clause"}
+  - {id: pdf, formats: [pdf], kinds: [document, report, qa-report, architecture-doc, requirements-doc], module: shabi_platform.artifacts.renderer_adapters, function: pdf, enabled: true, required_libs: [reportlab, pypdf, PIL], license: "reportlab BSD-3-Clause; pypdf BSD-3-Clause; Pillow HPND"}
+  - {id: html, formats: [html], kinds: [document, report, qa-report, architecture-doc, requirements-doc, dashboard], module: shabi_platform.artifacts.renderer_adapters, function: html, enabled: true, required_libs: [], license: "built-in (no third-party library)"}
+  - {id: md, formats: [md], kinds: [document, report, qa-report, architecture-doc, requirements-doc], module: shabi_platform.artifacts.renderer_adapters, function: md, enabled: true, required_libs: [], license: "built-in (no third-party library)"}
+  - {id: xlsx, formats: [xlsx], kinds: [spreadsheet], module: shabi_platform.artifacts.renderer_adapters, function: xlsx, enabled: true, required_libs: [xlsxwriter, openpyxl], license: "XlsxWriter BSD-2-Clause; openpyxl MIT"}
+  - {id: pptx, formats: [pptx], kinds: [presentation], module: shabi_platform.artifacts.renderer_adapters, function: pptx, enabled: true, required_libs: [pptx, lxml], license: "python-pptx MIT; lxml BSD-3-Clause"}
+  - {id: svg, formats: [svg], kinds: [diagram, mindmap], module: shabi_platform.artifacts.renderer_adapters, function: svg, enabled: true, required_libs: [], license: "built-in (no third-party library)"}
+  - {id: mmd, formats: [mmd], kinds: [diagram, mindmap], module: shabi_platform.artifacts.renderer_adapters, function: mmd, enabled: true, required_libs: [], license: "built-in (no third-party library)"}
+# Egress policy (P1-H-08): consulted by `shabi artifact egress-check`; the engine itself makes no network calls. Default deny.
+egress:
+  allowed_hosts: []                   # hosts an artifact may be uploaded to (https only); empty = nothing may leave the machine
+  blocked_classifications: [confidential, restricted, secret, internal, pii, customer-data]
+  allowed_classifications: [public]   # ONLY these classes may leave; unknown/mistyped values are denied
+  require_classification: true        # an artifact with no declared classification is treated as confidential
+  max_scan_bytes: 20000000            # files above this are NOT truncated: they are 'unscannable' and denied
+  max_entries: 2000                   # archive entry cap
+  max_total_bytes: 100000000          # total decompressed budget (declared sizes are refused up front)
+  max_ratio: 200                      # per-entry compression-ratio cap
+  max_pdf_pages: 5000

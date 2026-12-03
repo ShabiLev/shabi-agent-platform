@@ -1,0 +1,54 @@
+id: performance-investigation
+version: 1
+description: "Investigates a reported slowdown by reproducing it, establishing a baseline, isolating the bottleneck, and validating a targeted fix against measured before/after numbers."
+triggers:
+  - "a report of slow response times, timeouts, high latency, or resource exhaustion is received"
+preconditions:
+  - "the slowdown can be reproduced or its symptoms are observable in logs/metrics"
+  - "a baseline environment or historical metric exists for comparison"
+agents:
+  - performance-observability
+  - senior-qa
+skills:
+  - root-cause-analysis
+  - performance-smoke
+  - observability-engineering
+  - performance-reliability-engineering
+  - test-evidence-collection
+tools:
+  - python
+  - curl
+  - docker
+steps:
+  - reproduce-the-slowdown
+  - baseline-measurement
+  - isolate-bottleneck-query-network-cpu-memory-lock-contention
+  - form-hypothesis
+  - targeted-fix
+  - re-measure-against-baseline
+  - regression-check
+  - evidence-before-after-numbers
+parallelizable_steps:
+  - ["re-measure-against-baseline", "regression-check"]
+gates:
+  - "a hypothesis must be backed by baseline measurement data before a fix is attempted"
+  - "the fix must show a measured improvement against the baseline, not just a plausible explanation"
+  - "regression check must confirm no other critical path was slowed by the fix"
+failure_handling:
+  - "if re-measurement shows no improvement, discard the fix and return to bottleneck isolation with the new data"
+  - "if the bottleneck cannot be isolated, broaden instrumentation/logging and reproduce again before hypothesizing"
+retry_policy: "up to 3 isolate-hypothesize-fix cycles before escalating as an open performance issue requiring architectural review"
+evidence:
+  - "reproduction steps and observed symptoms"
+  - "baseline measurement numbers"
+  - "before/after measurement comparison"
+  - "regression-check results confirming no other path regressed"
+outputs:
+  - "performance investigation report with before/after numbers"
+  - "the targeted fix, if implemented"
+definition_of_done:
+  - "the slowdown was reproduced and a baseline measurement was recorded"
+  - "the bottleneck was isolated with supporting evidence, not assumption"
+  - "a targeted fix was implemented and re-measured against the baseline"
+  - "the fix shows measurable improvement without introducing a regression elsewhere"
+  - "before/after numbers are documented as evidence"

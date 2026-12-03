@@ -1,0 +1,65 @@
+note: Installed-harness facts for one host on one date. Informational; not native
+  verification.
+date: '2026-12-01'
+host:
+  os: Windows
+  os_release: '11'
+  machine: AMD64
+harnesses:
+  claude:
+    installed: true
+    status: CONFIG_SURFACE_VERIFIED
+    version: 2.1.226
+    reason: null
+    adapter: ADAPTER_DEFINED
+    checks_passed: 7
+    checks_total: 7
+  codex:
+    installed: true
+    status: CONFIG_SURFACE_VERIFIED
+    version: 0.143.0
+    reason: null
+    adapter: ADAPTER_DEFINED
+    checks_passed: 7
+    checks_total: 7
+  cursor:
+    installed: true
+    status: INSTALLED_NOT_PROBED
+    version: 3.16.17
+    reason: installed, but only a command shim is available and shims are never executed;
+      version read from the application's package metadata
+    adapter: NOT_CONNECTED
+    checks_passed: 0
+    checks_total: 0
+  copilot:
+    installed: false
+    status: NOT_INSTALLED
+    version: null
+    reason: '''copilot'' was not found on PATH'
+    adapter: NOT_CONNECTED
+    checks_passed: 0
+    checks_total: 0
+  gemini:
+    installed: false
+    status: NOT_INSTALLED
+    version: null
+    reason: '''gemini'' was not found on PATH'
+    adapter: ADAPTER_DEFINED
+    checks_passed: 0
+    checks_total: 0
+  opencode:
+    installed: false
+    status: NOT_INSTALLED
+    version: null
+    reason: '''opencode'' was not found on PATH'
+    adapter: NOT_CONNECTED
+    checks_passed: 0
+    checks_total: 0
+  windsurf:
+    installed: false
+    status: NOT_INSTALLED
+    version: null
+    reason: '''windsurf'' was not found on PATH'
+    adapter: NOT_CONNECTED
+    checks_passed: 0
+    checks_total: 0

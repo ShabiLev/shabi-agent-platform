@@ -1,0 +1,47 @@
+id: marketing-plan-draft
+version: 1
+description: Drafts a marketing or content plan from a user-provided brief and fact list, checks every claim, and stops for human approval; nothing is published, scheduled or sent.
+triggers:
+- a campaign or content plan is needed
+- marketing copy needs a claim check
+- an experiment must be planned for a change
+preconditions:
+- a brief with audience, goal and user-provided facts and metrics is available
+agents:
+- product
+- technical-documentation
+skills:
+- marketing-planning
+- experiment-design
+- documentation-accuracy-review
+- current-documentation
+steps:
+- collect-brief-facts-and-user-supplied-metrics
+- draft-audience-message-and-content-outline
+- claim-check-each-statement-against-facts
+- remove-or-flag-unsupported-claims
+- design-measures-and-experiment-without-inventing-numbers
+- present-draft-for-human-approval
+- stop-nothing-is-published
+parallelizable_steps: []
+gates:
+- every claim maps to a user-supplied fact or is removed or flagged NEEDS PROOF
+- no metric value, audience size or testimonial is invented
+- no urgency or scarcity claim is used unless it is real and supplied by the user
+- no publish, schedule or send action is performed
+- email plans include consent and unsubscribe notes
+failure_handling:
+- if a claim cannot be supported, remove it and record the removal
+- if the approver rejects, revise from the claim check step
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- brief and fact list
+- claim check table
+- approval record or pending statement
+outputs:
+- marketing plan draft
+- claim check table
+definition_of_done:
+- claim check is complete
+- plan is labelled DRAFT
+- nothing was published or sent

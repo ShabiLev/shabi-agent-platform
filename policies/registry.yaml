@@ -1,0 +1,44 @@
+version: 1
+policies:
+  - id: evidence-required
+    path: evidence.md
+  - id: git-discipline
+    path: git.md
+  - id: quality-standard
+    path: quality.md
+  - id: release-gate
+    path: release.md
+  - id: security-baseline
+    path: security.md
+  - id: data-safety
+    path: data-safety.md
+  - id: secrets-handling
+    path: secrets.md
+  - id: documentation-accuracy
+    path: documentation.md
+  - id: mobile-safety
+    path: mobile.md
+  - id: accessibility-standard
+    path: accessibility.md
+  - id: destructive-operations
+    path: destructive-operations.md
+  - id: dependency-management
+    path: dependency-management.md
+  - id: learning-trust
+    path: learning-trust.md
+  - id: runtime-state-safety
+    path: runtime-state-safety.md
+  - id: promotion-governance
+    path: promotion-governance.md
+  - id: tool-trust
+    path: tool-trust.md
+  - id: hook-enforcement
+    path: hook-enforcement.md
+  - id: mcp-security
+    path: mcp-security.md
+  - id: context-precedence
+    path: context-precedence.md
+  - id: model-routing
+    path: model-routing.md
+  - id: external-capability-intake
+    path: external-capability-intake.md

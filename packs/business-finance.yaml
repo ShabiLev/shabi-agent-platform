@@ -1,0 +1,68 @@
+id: business-finance
+version: 0.1.0
+summary: Composes reconciliation and data capabilities with forecasting, accounting-aware review and budget-planning playbooks; assumptions are explicit and no transaction is ever created.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- python
+- pytest
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - business-finance
+  - finance
+  - reconciliation
+  - forecast
+  - reporting
+  - planning
+  - accounting
+agents:
+- data-quality-reconciliation
+- python-data-engineer
+skills:
+- data-integrity-testing
+- python-data-engineering
+- risk-analysis
+- forecasting-assumptions
+- accounting-aware-review
+- budget-planning
+workflows:
+- data-export-reconciliation
+- financial-forecast-review
+gaps: []
+risks:
+- Assumptions must be explicit; no fabricated live data
+- No automatic financial transactions of any kind
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: read-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: financial-forecast-review
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: business-finance, finance, reconciliation.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/business-finance.json
+  command: shabi packs exercise business-finance
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Finance professional (FP&A or accountant) experienced in forecasting and tie-out, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

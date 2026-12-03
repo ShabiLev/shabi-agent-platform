@@ -1,0 +1,44 @@
+id: image-restoration
+version: 1
+description: "Restores a degraded photo (noise, blur, exposure, scratches, dust) while strictly preserving the subject's identity, expression, and body, verifying no facial detail was invented."
+triggers:
+  - "user submits a degraded, damaged, or low-quality photo and asks for restoration or enhancement"
+preconditions:
+  - "source image is available and its degradation type can be assessed (noise, blur, low exposure, scratches, dust, compression artifacts)"
+  - "the subject's identity, expression, and body must not be altered by the restoration"
+agents:
+  - image-expert
+skills:
+  - identity-preserving-restoration
+  - visual-quality-review
+  - test-evidence-collection
+steps:
+  - source-assessment
+  - identity-risk-assessment-confirm-what-must-not-change
+  - restoration-pass-noise-deblur-sharpen-exposure-scratch-dust-removal
+  - quality-enhancement
+  - landmark-consistency-review-compare-restored-vs-source
+  - final-quality-verification
+  - evidence-before-after-comparison
+gates:
+  - "restoration must never invent facial detail that is not recoverable from the source"
+  - "face, expression, and body proportions must match the source within the landmark-consistency review; any drift blocks sign-off"
+  - "only noise reduction, deblurring, sharpening, exposure correction, and scratch/dust removal are permitted operations; no generative reimagining of the subject"
+failure_handling:
+  - "if landmark-consistency review detects identity drift, discard the restoration pass and retry with more conservative parameters"
+  - "if the degradation is too severe to restore without inventing detail, stop and report the limitation instead of fabricating detail"
+retry_policy: "up to 2 restoration-pass retries with more conservative settings before escalating the limitation to the requester"
+evidence:
+  - "before/after image comparison"
+  - "identity-risk assessment notes describing what must not change"
+  - "landmark-consistency review findings"
+  - "final quality verification notes"
+outputs:
+  - "restored image file"
+  - "before/after comparison artifact"
+definition_of_done:
+  - "identity-risk assessment was completed before any restoration pass"
+  - "restoration used only noise/deblur/sharpen/exposure/scratch-dust removal operations"
+  - "landmark-consistency review confirms no identity, expression, or body drift versus the source"
+  - "no facial detail was invented beyond what the source supports"
+  - "a before/after comparison is included as evidence"

@@ -1,0 +1,36 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "7700671b1dde2d814737975454ebddb1669d93782019c6fadfea6617594fc5d7"
+  },
+  "direction": "ltr",
+  "format": "xlsx",
+  "kind": "spreadsheet",
+  "language": "en",
+  "path": "budget-en.xlsx",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "20109ea72c27aab09891279f0210fb59cf8253621040acde18c1b93a97afd570",
+    "tool_versions": {
+      "openpyxl": "3.1.5",
+      "python": "3.13.13",
+      "xlsxwriter": "3.3.1"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 5748,
+  "template": "data-workbook",
+  "title": "Budget",
+  "validation": {
+    "not_verified": [
+      "visual_layout"
+    ],
+    "status": "PASS"
+  },
+  "version": 3,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

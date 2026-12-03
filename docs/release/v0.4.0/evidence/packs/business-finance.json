@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'feature', agents ['senior-qa', 'shabi-conductor']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools ['context7']; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow financial-forecast-review: 2 agents, 5 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: ['risk-analysis'])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "every number traces to a data source or an assumption in the register",
+      "id": "traceable",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "no financial transaction or write to a financial system is performed or proposed for execution",
+      "id": "no-transactions",
+      "ok": true
+    },
+    {
+      "detail": "gaps in data ['2026-03']",
+      "gate": "missing data is marked as a gap and never filled with invented values",
+      "id": "gaps-not-filled",
+      "ok": true
+    },
+    {
+      "detail": "recomputed {'base': 1155.0, 'low': 1100.0, 'high': 1210.0}",
+      "gate": "a second reviewer recomputed at least one scenario independently",
+      "id": "recompute",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "materiality thresholds come from the user",
+      "id": "materiality-user",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "b7e79a173a69de3a90fa7b995481416484cccefd0896ec886ab526d841fc3047",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "Finance professional (FP&A or accountant) experienced in forecasting and tie-out, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "business-finance",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [
+      "context7"
+    ],
+    "conductor_agents": [
+      "senior-qa",
+      "shabi-conductor"
+    ],
+    "conductor_routes_to_pack_workflow": false,
+    "conductor_workflow": "feature"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "financial-forecast-review"
+}

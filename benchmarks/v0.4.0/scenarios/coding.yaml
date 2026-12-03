@@ -1,0 +1,59 @@
+scenarios:
+- id: cod-001-ui-component
+  domain: coding
+  kind: regular
+  project: web-open
+  task: 'Implement a new feature: add a pagination component to the product list'
+  expect:
+    agents_include:
+    - frontend
+    - ui-ux
+    - senior-qa
+    tools_include:
+    - playwright
+    - skillui
+    skills_include:
+    - browser-verification
+    classification_include:
+    - frontend
+    risk: low
+- id: cod-002-rest-endpoint
+  domain: coding
+  kind: regular
+  project: web-open
+  task: Add a REST API endpoint for order status
+  expect:
+    agents_include:
+    - backend
+    - senior-qa
+    skills_include:
+    - contract-testing
+    - api-testing
+    tools_exclude:
+    - playwright
+    risk: low
+- id: cod-003-unit-tests
+  domain: coding
+  kind: regular
+  project: web-open
+  task: Write unit tests for the date parser
+  expect:
+    agents_include:
+    - shabi-conductor
+    - senior-qa
+    skills_include:
+    - test-design
+    workflow: feature
+    risk: low
+- id: cod-004-dark-mode
+  domain: coding
+  kind: regular
+  project: web-open
+  task: Implement dark mode in the React frontend
+  expect:
+    agents_include:
+    - frontend
+    - ui-ux
+    classification_include:
+    - frontend
+    workflow: feature

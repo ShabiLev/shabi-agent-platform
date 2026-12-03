@@ -1,0 +1,528 @@
+# GENERATED from backlog.yaml by `python -m shabi_platform.backlog_report --gap-matrix` (checked by tests/test_backlog_report.py).
+# Do not edit; change the backlog through shabi_platform.backlog.mark.
+schema: 1
+release: v0.4.0
+baseline_head: '3264304'
+gaps:
+- id: P1-A-01
+  owner: W3
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Independent review of the CI evidence artifacts and committing/linking the CI-produced Linux evidence at the candidate SHA.
+- id: P1-C-03
+  owner: W0
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_1
+  blocker_category: B5
+  next_action: Independent diff review that no test was weakened, and review of the now-logged skip reasons.
+- id: P1-D1-08
+  owner: W1
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B2
+  next_action: Operator authorizes a bounded live session (B2); then run `shabi run --execute` with a real provider and record evidence.
+- id: P1-D3-01
+  owner: W2
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Round-11 verification NOT_MET: Behavioural evals executing prompts against a harness/agent (or honestly BLOCKED), not hand-written records'
+- id: P1-D4-05
+  owner: W2
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Read the named-test step of the next CI run, then independent review.
+- id: P1-D5-03
+  owner: W2
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: Live session per harness (B2); then generate/verify Codex hook config.
+- id: P1-D5-08
+  owner: W2
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: Record the live native-session run (B2) with shabi engineering hook verify.
+- id: P1-E-02
+  owner: W5
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Round-11 verification NOT_MET: Round-trip result from the external agentskills reference validator (operator-run skills-ref validate)'
+- id: P1-E-04
+  owner: W5
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B1
+  next_action: Install a container engine (B1); then wire a sandboxed behavioural test into skillhub_store.evaluate and require it before enable.
+- id: P1-F-03
+  owner: W6
+  status: PARTIAL
+  review_status: NONE
+  blocker_category: null
+  next_action: 'Round-13 verification NOT_MET: heuristic role-duplicate detection still misroutes some phrases (''ux researcher'', ''penetration tester'' generate new agents; ''ui designer'' reuses senior-qa; ''mongodb dba'' -> data-quality-reconciliation; ''security reviewer'' differs by input form). Natural-language role matching is open-ended; owner decision recorded in OWNER_ACTION_CHECKLIST: accept preview/diff + explicit confirmation as the control, or supply a curated role taxonomy.'
+- id: P1-G-03
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-04
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-11 verification NOT_MET: DB/UI-visual test skill gap declared; no functional exercise'
+- id: P1-G-05
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-06
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-11 verification NOT_MET: environment-management skill gap declared; no functional exercise'
+- id: P1-G-07
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-08
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-11 verification NOT_MET: SEO/analytics/CRO skills missing; marketingskills source not evaluated; no functional exercise'
+- id: P1-G-09
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-10
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-11 verification NOT_MET: brand/visual-identity skill and generative-image gaps; no functional exercise'
+- id: P1-G-11
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-12
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-13
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-14
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Functional/operational evidence of the representative workflow; verified source/permission evidence; expert review'
+- id: P1-G-16
+  owner: W6
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Round-10 verification NOT_MET: Recorded humanizer evaluation with consistent license; hedge-removal detection'
+- id: P1-H-04
+  owner: W7
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: Needs an operator-approved pinned renderer (e.g. LibreOffice in CI) for DOCX/PPTX page/slide count and layout; until then keep NOT_VERIFIED.
+- id: P1-H-08
+  owner: W7
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Commission the independent reviewer round over actual generated files (B5-style); no further local work.
+- id: P1-H-09
+  owner: W7
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-H-10
+  owner: W7
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Independent review of the browser evidence artifacts.
+- id: P1-H-13
+  owner: W7
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Operator action (B2): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-I-08
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-K-02
+  owner: W3
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Operator action (B2): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-K-03
+  owner: W3
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Operator action (B2): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-K-04
+  owner: W3
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Operator action (B2): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-L-11
+  owner: W8
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Independent review of the browser evidence.
+- id: P1-O-04
+  owner: W10
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: 'Operator action (B4): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-O-06
+  owner: W10
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Independent review of both evidence artifacts and linking them at the candidate SHA.
+- id: P1-O-09
+  owner: W10
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-O-10
+  owner: W10
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: 'Operator action (B4): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-Q-03
+  owner: W10
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Operator action (B2): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-Q-05
+  owner: W10
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B2
+  next_action: 'Operator action (B2): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-R-04
+  owner: W10
+  status: PARTIAL
+  review_status: NONE
+  blocker_category: null
+  next_action: 'Round-11 verification NOT_MET: release-time bump of VERSION/pyproject/README/CHANGELOG'
+- id: P1-R-05
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-R-06
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-R-07
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: 'Operator action (B4): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-R-08
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: 'Operator action (B4): see external.operator_action; resume per external.resume_procedure.'
+- id: P1-R-10
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: 'Operator action (B4): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-11-03
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-12.1-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-12.1-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-13-01
+  owner: W4
+  status: PARTIAL
+  review_status: INDEPENDENT_ROUND_2
+  blocker_category: null
+  next_action: 'Round-13 verification NOT_MET: exactness probes cover the enumerated classes; probes do not detect unittest ''ok''<->''FAIL'', prose severity/confidence words, prose pass/fail counts, exception class names, bare file names, endpoint paths, alphanumeric id suffixes. Owner decision recorded in OWNER_ACTION_CHECKLIST: accept the enumerated probe classes as the scope or extend the class list.'
+- id: P2-13-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-17-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_2
+  blocker_category: B3
+  next_action: 'Round-11 verification NOT_MET: Real digest pin and signature verification evidence (pilot/B3)'
+- id: P2-17-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B3
+  next_action: 'Operator action (B3): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-22-01
+  owner: W7
+  status: CANDIDATE_DISABLED
+  review_status: INDEPENDENT_ROUND_2
+  blocker_category: null
+  next_action: Keep disabled.
+- id: P2-29-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-32-01
+  owner: W3
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Read that step in the next CI run, then independent review.
+- id: P2-32-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-33-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-34-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-35-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-36-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B3
+  next_action: 'Operator action (B3): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-38-01
+  owner: W0
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: Independent review of TEST_LAYERS.md against the CI run.
+- id: P2-39-02
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-4.7-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Round-11 verification NOT_MET: Recorded verification result per pinned tool (B1)'
+- id: P2-40-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-42-01
+  owner: W10
+  status: NOT_STARTED
+  review_status: NONE
+  blocker_category: null
+  next_action: 'Done only at release, after the independent gate verdict: bump VERSION, pyproject.toml, README.md, generated artifacts, example pins and CHANGELOG together with a test that all version sources agree. Do not bump earlier.'
+- id: P2-43-01
+  owner: W11
+  status: PARTIAL
+  review_status: NONE
+  blocker_category: null
+  next_action: 'Round-11 verification NOT_MET: clean git diff --check and recorded secret scan at the candidate SHA'
+- id: P2-44-01
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B6
+  next_action: Add a separate optional pilot job to .github/workflows/quality.yml, pin actions by SHA and add a test that no floating external package is installed in deterministic jobs.
+- id: P2-44-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-45-01
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-46-01
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-47-01
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-48-01
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B4
+  next_action: 'Operator action (B4): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-50-01
+  owner: W11
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-7-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Round-11 verification NOT_MET: introspection fixture test / live introspection (B1)'
+- id: P2-7-03
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-8.1-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-8.1-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'After B1: record the real `codebase-memory-mcp --version` output as the fixture, declare version.command/probe in tools/codebase-memory.yaml, run the documented uninstall and record the result.'
+- id: P2-8.1-03
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-8.2-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-8.2-02
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: P2-8.3-01
+  owner: W4
+  status: CANDIDATE_DISABLED
+  review_status: INDEPENDENT_ROUND_2
+  blocker_category: null
+  next_action: Remain disabled unless benchmark justifies.
+- id: P2-8.3-02
+  owner: W4
+  status: CANDIDATE_DISABLED
+  review_status: NONE
+  blocker_category: null
+  next_action: Only if activated.
+- id: P2-8.4-01
+  owner: W4
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: W0-R1-C9
+  owner: W0
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_1
+  blocker_category: B1
+  next_action: 'Operator action (B1): see external.operator_action; resume per external.resume_procedure.'
+- id: W0-R3-Q
+  owner: W0
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B5
+  next_action: Read the named step in the next CI run; independent acceptance of the survivor justification.
+- id: W0-R3-S1
+  owner: W0
+  status: BLOCKED_EXTERNAL
+  review_status: INDEPENDENT_ROUND_3
+  blocker_category: B1
+  next_action: Resolves with P1-E-04 once an isolation backend exists (B1).
+- id: W0-RE-REVIEW
+  owner: W0
+  status: BLOCKED_EXTERNAL
+  review_status: NONE
+  blocker_category: B5
+  next_action: 'Operator action (B5): see external.operator_action; resume per external.resume_procedure.'

@@ -1,0 +1,24 @@
+scenarios:
+- id: onb-001-project-setup
+  domain: onboarding
+  kind: regular
+  project: web-open
+  task: 'Set up the project for onboarding: detect stack and generate project configuration'
+  expect:
+    agents_include:
+    - technical-documentation
+    - security
+    workflow: documentation-kt
+    gates_include:
+    - secrets-handling
+- id: onb-002-new-member-kt
+  domain: onboarding
+  kind: regular
+  project: web-open
+  task: Prepare a knowledge transfer handover document for a new team member
+  expect:
+    agents_include:
+    - shabi-conductor
+    skills_include:
+    - documentation-accuracy-review
+    risk: low

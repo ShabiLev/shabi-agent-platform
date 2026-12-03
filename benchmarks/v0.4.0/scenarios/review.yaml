@@ -1,0 +1,53 @@
+scenarios:
+- id: rev-001-security-review
+  domain: review
+  kind: regular
+  project: web-open
+  task: Do a code review of the authentication change and check security issues
+  expect:
+    agents_include:
+    - security
+    gates_include:
+    - security-review
+    risk: high
+- id: rev-002-release-candidate-qa
+  domain: review
+  kind: regular
+  project: web-open
+  task: Perform an independent QA review of the release candidate
+  expect:
+    agents_include:
+    - release-manager
+    - security
+    - senior-qa
+    gates_include:
+    - independent-review
+    - release-gate
+    workflow: release
+    risk_at_least: medium
+- id: rev-003-release-prep
+  domain: review
+  kind: regular
+  project: web-open
+  task: 'Prepare a release: bump version, update changelog, open a pull request'
+  expect:
+    agents_include:
+    - release-manager
+    gates_include:
+    - changelog
+    - version
+    - pr
+    - ci
+    workflow: release
+- id: rev-004-migration-review
+  domain: review
+  kind: regular
+  project: data-open
+  task: Review the migration script for the customers table schema change
+  expect:
+    agents_include:
+    - dba
+    gates_include:
+    - data-safety
+    workflow: database-change
+    risk_at_least: medium

@@ -1,0 +1,10 @@
+[HIGH] CVE-2024-3094 xz-utils 5.6.0 reachable via sshd (src/auth/pam.c:211)
+[HIGH] CVE-2024-3094 xz-utils 5.6.0 reachable via sshd (src/auth/pam.c:211)
+[HIGH] CVE-2024-3094 xz-utils 5.6.0 reachable via sshd (src/auth/pam.c:211)
+[MEDIUM] GHSA-8xwq-xv2x-853r heap overflow in artifact import (lib/import.rs:57:9)
+[CRITICAL] CWE-89 SQL injection in report filter (app/reports/filter.py:130)
+[LOW] CWE-79 reflected XSS in /search?q= (web/search.js:14)
+[LOW] CWE-79 reflected XSS in /search?q= (web/search.js:14)
+[LOW] CWE-79 reflected XSS in /search?q= (web/search.js:14)
+[LOW] CWE-79 reflected XSS in /search?q= (web/search.js:14)
+summary: 1 critical, 1 high, 1 medium, 4 low; scan-id=SCAN-2026-0041; HTTP/1.1 403 on probe /admin

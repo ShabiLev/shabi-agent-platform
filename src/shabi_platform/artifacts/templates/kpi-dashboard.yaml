@@ -1,0 +1,12 @@
+id: kpi-dashboard
+version: 1
+title: KPI dashboard (HTML)
+description: Static HTML dashboard with KPI cards, tables and bar charts; no scripts,
+  no external resources.
+kind: dashboard
+formats:
+- html
+languages:
+- en
+- he
+input: blocks

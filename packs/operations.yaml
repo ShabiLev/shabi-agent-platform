@@ -1,0 +1,67 @@
+id: operations
+version: 0.1.0
+summary: Composes planning, governance and monitoring capabilities with SOP-authoring and workflow-analysis playbooks verified by an independent walkthrough.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- github
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - operations
+  - sop
+  - checklist
+  - workflow-analysis
+  - project-coordination
+  - monitoring
+agents:
+- autonomous-project-executor
+- knowledge-architect
+- devops
+skills:
+- task-decomposition
+- change-management
+- observability-engineering
+- autonomous-execution-governance
+- knowledge-transfer
+- sop-authoring
+- workflow-analysis
+workflows:
+- autonomous-project-execution
+- sop-creation
+gaps: []
+risks:
+- Actions beyond read/propose need explicit approval
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: sop-creation
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: operations, sop, checklist.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/operations.json
+  command: shabi packs exercise operations
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Operations or process owner experienced in SOP authoring and runbook walkthroughs, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

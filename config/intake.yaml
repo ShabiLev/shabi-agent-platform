@@ -1,0 +1,62 @@
+version: 1
+description: >
+  Data for `shabi intake` (src/shabi_platform/intake.py). The 21 questions of spec section 37 are answered from
+  tool registry data, intake dispositions and registry-computed overlap, or reported as NOT_VERIFIED. Nothing here is
+  a verified vendor statement.
+# Generic rollback/uninstall guidance keyed by tools/*.yaml installation.provider. Derived from the provider, NOT
+# verified against the specific tool's own documentation; the report labels it that way.
+rollback_by_provider:
+  manual: "Remove the manually placed files and any PATH entry you added; nothing was registered by the platform."
+  uv: "uv tool uninstall <package> (or remove the uv-managed environment); then disable the tool in .shabi/project.yaml."
+  npm: "npm uninstall -g <package> (or remove the project-local node_modules entry); then disable the tool in .shabi/project.yaml."
+  pip: "pip uninstall <package> in the environment it was installed into; then disable the tool in .shabi/project.yaml."
+  winget: "winget uninstall <package id>; then disable the tool in .shabi/project.yaml."
+  brew: "brew uninstall <formula>; then disable the tool in .shabi/project.yaml."
+  docker: "docker rm / docker rmi the container and image; then disable the tool in .shabi/project.yaml."
+disable_everywhere: "Set the tool to false (or remove it) in .shabi/project.yaml tools; the Tool Broker then denies it. Nothing is deleted by the platform."
+
+# The 21 questions of spec section 37, in order, paired with the SPEC_QUESTION_KEYS they map to (committed so tests
+# do not depend on the owner-local mandate file).
+spec_questions:
+  - key: what
+    text: 'What is it?'
+  - key: why
+    text: 'Why would we use it?'
+  - key: overlap
+    text: 'What does it replace/overlap?'
+  - key: source
+    text: 'Source?'
+  - key: license
+    text: 'License?'
+  - key: version
+    text: 'Exact version?'
+  - key: integrity
+    text: 'Integrity evidence?'
+  - key: locality
+    text: 'Local/remote?'
+  - key: network_destinations
+    text: 'Network destinations?'
+  - key: filesystem
+    text: 'Filesystem scope?'
+  - key: credentials
+    text: 'Credentials?'
+  - key: telemetry
+    text: 'Telemetry?'
+  - key: persistence
+    text: 'Persistence?'
+  - key: read_write
+    text: 'Read/write powers?'
+  - key: mcp_conformance
+    text: 'MCP protocol compatibility?'
+  - key: security_issues
+    text: 'Known security issues?'
+  - key: windows_issues
+    text: 'Known Windows issues?'
+  - key: benchmark
+    text: 'Benchmark result?'
+  - key: project_eligibility
+    text: 'Project eligibility?'
+  - key: rollback
+    text: 'Rollback/uninstall?'
+  - key: final_trust
+    text: 'Final trust status?'

@@ -1,0 +1,39 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "eec8a3af37d8ff53583a8809c325e37efa1c20761ef1214cef5713473d51996a"
+  },
+  "companions": [
+    {
+      "checksum": "231c2736d4d96236224b19fe687963512ef66943d56c13780a5b9b1548c5e5f9",
+      "format": "mmd",
+      "path": "mindmap-he.mmd"
+    }
+  ],
+  "direction": "rtl",
+  "format": "svg",
+  "kind": "mindmap",
+  "language": "he",
+  "path": "mindmap-he.svg",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "4896aa5dbfd0fe204dfd4b682bcb583ae67597e1d456e40a5024bfab72fbc767",
+    "tool_versions": {
+      "python": "3.13.13"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 2163,
+  "template": "mind-map",
+  "title": "מפת חשיבה",
+  "validation": {
+    "not_verified": [],
+    "status": "PASS"
+  },
+  "version": 3,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

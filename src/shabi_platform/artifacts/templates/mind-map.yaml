@@ -1,0 +1,12 @@
+id: mind-map
+version: 1
+title: Mind map
+description: Radial mind map from a nested tree, rendered to SVG with Mermaid source.
+kind: mindmap
+formats:
+- svg
+- mmd
+languages:
+- en
+- he
+input: graph

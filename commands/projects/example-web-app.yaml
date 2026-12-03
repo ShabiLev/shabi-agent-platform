@@ -1,0 +1,8 @@
+id: example-web-app
+aliases: [Example-Web-App, example web app]
+repo: Example-Web-App
+tech_stack: [Next.js, TypeScript, MongoDB]
+rules:
+  - Preserve read-only database discovery and validate mappings from metadata before building views.
+  - Preserve existing column selection, masking and data-normalization behavior.
+  - Bound large collection queries with selective filters, projection, pagination, indexes, and maxTimeMS.

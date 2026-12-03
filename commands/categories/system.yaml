@@ -1,0 +1,40 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: system
+  description: Discover and explain commands in the canonical slash-command registry.
+  implementation_type: custom-prompt
+  syntax: /command [subject]
+  arguments: {subject: optional, flags: [format]}
+  when_to_use: [When a user needs command discovery, listing, syntax, or related-command guidance.]
+  when_not_to_use: [When the intended command and its required inputs are already clear.]
+  prompt_template: "Use the canonical slash-command registry to answer: {subject}. Return only verified command metadata in {format}."
+  capabilities: {agents: [shabi-conductor], skills: [task-decomposition], tools: []}
+  expected_output: [Accurate registry-derived command metadata or ranked discovery suggestions.]
+  guardrails: [Never label a custom command as native or recommend an unregistered command.]
+  examples: [/help rootcause]
+  related_commands: [commands, find-command]
+  output_formats: [markdown, table, json, yaml]
+  tags: [help, discovery, commands]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: help
+    syntax: /help [command]
+    description: Show purpose, syntax, arguments, examples, output, and related commands.
+    examples: [/help rootcause]
+    related_commands: [commands, find-command]
+  - <<: *defaults
+    name: commands
+    syntax: /commands [category]
+    description: List all registered commands grouped by category and implementation type.
+    examples: [/commands qa]
+    related_commands: [help, find-command]
+  - <<: *defaults
+    name: find-command
+    syntax: /find-command <intent>
+    arguments: {subject: required, flags: [format]}
+    description: Rank registered commands that best match a natural-language intent.
+    examples: [/find-command investigate API issue]
+    related_commands: [help, commands]

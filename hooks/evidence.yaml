@@ -1,0 +1,7 @@
+rules:
+  - id: require-evidence-for-completion-claim
+    event: task_complete
+    when:
+      evidence_present: {truthy: false}
+    action: REQUIRE_EVIDENCE
+    message: "Completion was claimed without an attached evidence artifact (command output, test result, screenshot, etc.); 'should work' is not evidence."

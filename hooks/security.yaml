@@ -1,0 +1,19 @@
+rules:
+  - id: deny-secret-detected-in-tree
+    event: before_commit
+    when:
+      secrets_found: {truthy: true}
+    action: DENY
+    message: "shabi security-scan reported a finding; remove and rotate the secret before committing."
+  - id: deny-untrusted-mcp-server
+    event: before_tool_call
+    when:
+      mcp_trust_state: {in: [UNVERIFIED, CHANGED, BLOCKED]}
+    action: DENY
+    message: "This MCP server is not TRUSTED; scan and approve it (shabi mcp scan / shabi mcp trust) before use."
+  - id: warn-unscanned-mcp-server
+    event: before_tool_call
+    when:
+      mcp_trust_state: {equals: RESTRICTED}
+    action: WARN
+    message: "This MCP server is RESTRICTED; proceed only with the permissions it was explicitly granted."

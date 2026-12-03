@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/observation.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "id", "project", "createdAt", "source", "trust", "scope", "statement", "evidence"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^obs-[a-f0-9]{16}$"},
+    "project": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "source": {"type": "string", "minLength": 1, "maxLength": 100},
+    "sourceSession": {"type": ["string", "null"], "maxLength": 100},
+    "trust": {"enum": ["HIGH", "MEDIUM", "LOW"]},
+    "scope": {"enum": ["project"]},
+    "statement": {"type": "string", "minLength": 3, "maxLength": 4096},
+    "evidence": {"type": "array", "maxItems": 20, "items": {"type": "string", "maxLength": 500}}
+  },
+  "additionalProperties": false
+}

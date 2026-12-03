@@ -1,0 +1,301 @@
+{
+  "version": "4",
+  "note": "Finite probe corpus (P2-13-01). Each case is ONE plausible-but-different edit that keeps the digits and most words; every case must be detected by exactness_probe over extract_probes(original). Heuristic scope: the enumerated classes only. v4 (round 17) adds unit_number, version, ipv4, comparison, setting_flag, negation (English and Hebrew), abs_path, Unicode minus, and an ordering check.",
+  "cases": [
+    {
+      "class": "unittest_verdict",
+      "original": "test_add (m.T.test_add) ... ok\ntest_sub (m.T.test_sub) ... ok\n",
+      "altered": "test_add (m.T.test_add) ... ok\ntest_sub (m.T.test_sub) ... FAIL\n"
+    },
+    {
+      "class": "unittest_verdict",
+      "original": "Ran 2 tests in 0.001s\n\nOK\n",
+      "altered": "Ran 2 tests in 0.001s\n\nFAILED\n"
+    },
+    {
+      "class": "prose_severity",
+      "original": "The injection finding has high severity and needs a fix.",
+      "altered": "The injection finding has low severity and needs a fix."
+    },
+    {
+      "class": "prose_severity",
+      "original": "Finding: SSRF. confidence: high",
+      "altered": "Finding: SSRF. confidence: low"
+    },
+    {
+      "class": "prose_severity",
+      "original": "overall risk = medium for this release",
+      "altered": "overall risk = low for this release"
+    },
+    {
+      "class": "prose_counts",
+      "original": "Result: 3 tests passed in the suite.",
+      "altered": "Result: 3 tests failed in the suite."
+    },
+    {
+      "class": "prose_counts",
+      "original": "Summary: all tests passed.",
+      "altered": "Summary: no tests passed."
+    },
+    {
+      "class": "prose_counts",
+      "original": "The run reported 2 failures overall.",
+      "altered": "The run reported 2 passes overall."
+    },
+    {
+      "class": "exception_name",
+      "original": "The call raised KeyError for the missing field.",
+      "altered": "The call raised ValueError for the missing field."
+    },
+    {
+      "class": "exception_name",
+      "original": "caused by java.lang.NullPointerException at start",
+      "altered": "caused by java.lang.IllegalStateException at start"
+    },
+    {
+      "class": "exception_name",
+      "original": "the worker hit a TimeoutError during export",
+      "altered": "the worker hit a ConnectionError during export"
+    },
+    {
+      "class": "file_name",
+      "original": "the bug is in utils.py near the parser",
+      "altered": "the bug is in helpers.py near the parser"
+    },
+    {
+      "class": "file_name",
+      "original": "update settings in config.yaml before deploy",
+      "altered": "update settings in config.yml before deploy"
+    },
+    {
+      "class": "endpoint",
+      "original": "POST /api/v1/orders returned an error",
+      "altered": "GET /api/v1/orders returned an error"
+    },
+    {
+      "class": "endpoint",
+      "original": "the call to /api/v1/orders/42/refund was retried",
+      "altered": "the call to /api/v1/orders/42/cancel was retried"
+    },
+    {
+      "class": "endpoint",
+      "original": "see https://example.test/api/health for status",
+      "altered": "see https://example.test/api/metrics for status"
+    },
+    {
+      "class": "alnum_id",
+      "original": "ticket ord-1234a is blocked",
+      "altered": "ticket ord-1234b is blocked"
+    },
+    {
+      "class": "alnum_id",
+      "original": "incident INC-100x escalated",
+      "altered": "incident INC-100y escalated"
+    },
+    {
+      "class": "alnum_id",
+      "original": "build 7f2 passed review",
+      "altered": "build 7e2 passed review"
+    },
+    {
+      "class": "token_boundary",
+      "original": "(12 rows) returned",
+      "altered": "(112 rows) returned"
+    },
+    {
+      "class": "token_boundary",
+      "original": "returned 5 rows",
+      "altered": "returned 15 rows"
+    },
+    {
+      "class": "token_boundary",
+      "original": "HTTP/1.1 200 OK",
+      "altered": "HTTP/1.1 2000 OK"
+    },
+    {
+      "class": "token_boundary",
+      "original": "amount $120 due",
+      "altered": "amount $1200 due"
+    },
+    {
+      "class": "token_boundary",
+      "original": "failed with ERR-12 today",
+      "altered": "failed with ERR-123 today"
+    },
+    {
+      "class": "token_boundary",
+      "original": "see a.py:4 now",
+      "altered": "see a.py:42 now"
+    },
+    {
+      "class": "token_boundary",
+      "original": "failing test_a here",
+      "altered": "failing test_ab here"
+    },
+    {
+      "class": "token_boundary",
+      "original": "offset +02:00 here",
+      "altered": "offset +02:00:00 here"
+    },
+    {
+      "class": "token_boundary",
+      "original": "zone UTC set",
+      "altered": "zone UTC+5 set"
+    },
+    {
+      "class": "token_boundary",
+      "original": "3 high findings",
+      "altered": "13 high findings"
+    },
+    {
+      "class": "token_boundary",
+      "original": "2 failed, 9 passed",
+      "altered": "12 failed, 9 passed"
+    },
+    {
+      "class": "token_boundary",
+      "original": "Refund of $45.00 issued",
+      "altered": "Refund of -$45.00 issued"
+    },
+    {
+      "class": "token_boundary",
+      "original": "balance: 45",
+      "altered": "balance: -45"
+    },
+    {
+      "class": "token_boundary",
+      "original": "amount 45.00 due",
+      "altered": "amount (45.00) due"
+    },
+    {
+      "class": "token_boundary",
+      "original": "commit f656035 built",
+      "altered": "commit f656035-dirty built"
+    },
+    {
+      "class": "file_name",
+      "original": "File \"/x/y/z.py\", line 12",
+      "altered": "File \"/x/y/zz.py\", line 12"
+    },
+    {
+      "class": "symbolic_code",
+      "original": "socket error ECONNRESET on read",
+      "altered": "socket error ECONNREFUSED on read"
+    },
+    {
+      "class": "symbolic_code",
+      "original": "code=INVALID_TOKEN returned",
+      "altered": "code=VALID_TOKEN returned"
+    },
+    {
+      "class": "bare_severity",
+      "original": "HIGH: hardcoded password",
+      "altered": "LOW: hardcoded password"
+    },
+    {
+      "class": "bare_severity",
+      "original": "Risk level: High for this item",
+      "altered": "Risk level: Low for this item"
+    },
+    {
+      "class": "bare_severity",
+      "original": "the issue is exploitable",
+      "altered": "the issue is not exploitable"
+    },
+    {
+      "class": "framework_verdict",
+      "original": "--- FAIL: TestLogin",
+      "altered": "--- FAIL: TestLogout"
+    },
+    {
+      "class": "framework_verdict",
+      "original": "FAIL src/auth.spec.ts",
+      "altered": "PASS src/auth.spec.ts"
+    },
+    {
+      "class": "unit_number",
+      "original": "cache size 100 MB, timeout 30 s\n",
+      "altered": "cache size 100 KB, timeout 30 s\n"
+    },
+    {
+      "class": "unit_number",
+      "original": "latency was 30 ms\n",
+      "altered": "latency was 30 s\n"
+    },
+    {
+      "class": "version",
+      "original": "released v1.2.10 today\n",
+      "altered": "released v1.2.1 today\n"
+    },
+    {
+      "class": "version",
+      "original": "python 3.13.0rc1 installed\n",
+      "altered": "python 3.13.0 installed\n"
+    },
+    {
+      "class": "ipv4",
+      "original": "host ip 10.0.0.12 refused\n",
+      "altered": "host ip 10.0.0.21 refused\n"
+    },
+    {
+      "class": "comparison",
+      "original": "if x >= 10 then stop\n",
+      "altered": "if x > 10 then stop\n"
+    },
+    {
+      "class": "setting_flag",
+      "original": "enabled: true\nretries: 3\n",
+      "altered": "enabled: false\nretries: 3\n"
+    },
+    {
+      "class": "negation",
+      "original": "do not delete the backup\n",
+      "altered": "delete the backup\n"
+    },
+    {
+      "class": "negation",
+      "original": "לא נמצאו שגיאות\n",
+      "altered": "נמצאו שגיאות\n"
+    },
+    {
+      "class": "abs_path",
+      "original": "read /etc/passwd now\n",
+      "altered": "read /etc/shadow now\n"
+    },
+    {
+      "class": "number",
+      "original": "balance −45.00 today\n",
+      "altered": "balance 45.00 today\n"
+    },
+    {
+      "class": "number",
+      "original": "values -5 and 5\n",
+      "altered": "values 5 and -5\n"
+    },
+    {
+      "class": "polarity_word",
+      "original": "allow at least 3 retries\n",
+      "altered": "allow at most 3 retries\n"
+    },
+    {
+      "class": "polarity_word",
+      "original": "the user is disabled\n",
+      "altered": "the user is enabled\n"
+    },
+    {
+      "class": "polarity_word",
+      "original": "request approved by the lead\n",
+      "altered": "request rejected by the lead\n"
+    },
+    {
+      "class": "unit_number",
+      "original": "throughput 40 req/s\n",
+      "altered": "throughput 40 req/min\n"
+    },
+    {
+      "class": "unit_number",
+      "original": "disk 8 kB used\n",
+      "altered": "disk 8 MB used\n"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+id: ai-learning
+version: 0.1.0
+summary: Composes existing agent-authoring and governance capabilities with prompt-engineering, red-team exercise, tutorial and eval-authoring playbooks; red-team work is authorized and synthetic-data only.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- context7
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - ai-learning
+  - prompt-engineering
+  - skill-authoring
+  - agent-team
+  - evaluation
+  - governance
+  - tutorial
+agents:
+- agent-system-architect
+- knowledge-architect
+- senior-qa
+skills:
+- agent-skill-authoring
+- autonomous-execution-governance
+- knowledge-transfer
+- current-documentation
+- prompt-engineering
+- red-team-exercises
+- tutorial-authoring
+- eval-authoring
+workflows:
+- agent-system-change
+- platform-runtime-change
+- ai-prompt-eval-redteam
+gaps: []
+risks:
+- Behavioral exercises must not target unauthorized systems
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: ai-prompt-eval-redteam
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: ai-learning, prompt-engineering, skill-authoring.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/ai-learning.json
+  command: shabi packs exercise ai-learning
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: ML/LLM evaluation engineer or AI-safety practitioner experienced in eval design and authorized red teaming, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

@@ -1,0 +1,24 @@
+============================= test session starts =============================
+collected 412 items
+
+tests/test_billing.py ........................F.........
+tests/test_ledger.py ...........................
+=================================== FAILURES ===================================
+____________________ test_invoice_total_rounds_half_even ______________________
+
+    def test_invoice_total_rounds_half_even():
+        total = compute_total([Decimal('2.675')])
+>       assert total == Decimal('2.68')
+E       AssertionError: assert Decimal('2.67') == Decimal('2.68')
+
+tests/test_billing.py:88: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_billing.py::test_invoice_total_rounds_half_even - AssertionError: assert Decimal('2.67') == Decimal('2.68')
+FAILED tests/test_ledger.py::test_entry_count_matches - assert 1203 == 1204
+========================= 2 failed, 410 passed in 14.37s =======================
+tests/test_ledger.py::test_entry_count_matches PASSED
+tests/test_ledger.py::test_entry_count_matches PASSED
+tests/test_ledger.py::test_entry_count_matches PASSED
+tests/test_ledger.py::test_entry_count_matches PASSED
+tests/test_ledger.py::test_entry_count_matches PASSED
+tests/test_ledger.py::test_entry_count_matches PASSED

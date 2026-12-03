@@ -1,0 +1,51 @@
+id: support-triage-reply
+version: 1
+description: Triages anonymized customer issues, drafts a reply from verified facts and stops at an explicit recorded human approval; nothing is ever sent by this workflow.
+triggers:
+- customer issues need triage and reply drafts
+- support lead needs an audit trail of escalation decisions
+- feedback from several tickets must be summarized
+preconditions:
+- issue text has been anonymized or can be anonymized in the first step
+- the user supplied the category list or accepts the neutral default
+agents:
+- product
+- technical-documentation
+skills:
+- issue-triage-escalation
+- reply-drafting-approval
+- feedback-synthesis
+- documentation-accuracy-review
+steps:
+- anonymize-issue-text
+- classify-and-rate-severity
+- apply-escalation-criteria
+- collect-verified-facts
+- draft-reply-in-customer-language
+- fact-check-draft-against-facts
+- present-draft-for-explicit-human-approval
+- stop-nothing-is-sent
+parallelizable_steps: []
+gates:
+- personal data is removed before any analysis
+- escalation criteria hits go to a human owner immediately
+- every factual statement in the draft maps to a verified fact
+- the draft is labelled DRAFT NOT SENT and no send, schedule or ticket-system write is performed
+- sending requires a recorded explicit approval by a named human outside this workflow
+failure_handling:
+- if the issue cannot be classified with the given facts, mark NEEDS HUMAN REVIEW
+- if an approver requests changes, redraft and re-run the fact check before presenting again
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- triage table with reasons
+- fact list with sources
+- draft with status label
+- approval record or pending statement
+outputs:
+- triage table
+- reply draft
+- approval status
+definition_of_done:
+- each issue has a triage decision
+- each draft is fact-checked and labelled NOT SENT
+- approval is recorded or pending and nothing was sent

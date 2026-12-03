@@ -1,0 +1,112 @@
+schemaVersion: 1
+definitions:
+  - schemaVersion: 1
+    id: exact-answer-smoke
+    version: 1
+    title: Exact answer deterministic smoke evaluation
+    evaluationType: capability
+    runner: literal
+    description: Proves repeated-output metrics and baseline handling without an external model.
+    grader:
+      type: exact
+      caseSensitive: false
+    cases:
+      - id: affirmative
+        input: Return the word yes.
+        expected: "yes"
+        tags: [smoke, deterministic]
+  - schemaVersion: 1
+    id: structured-status-smoke
+    version: 1
+    title: Structured status deterministic smoke evaluation
+    evaluationType: capability
+    runner: literal
+    grader:
+      type: json_field
+      field: status
+    cases:
+      - id: verified-status
+        input: Return a JSON object whose status is PASSED.
+        expected: PASSED
+        tags: [structured-output, deterministic]
+  - schemaVersion: 1
+    id: routing-capability-selection
+    version: 1
+    title: Capability routing contract evaluation
+    evaluationType: workflow-task
+    runner: routing
+    target: {kind: workflow, id: platform-runtime-change}
+    description: Grades an externally produced routing verdict against the expected workflow.
+    grader: {type: exact, caseSensitive: true}
+    cases:
+      - {id: adaptive-runtime-route, input: "Resolve an adaptive runtime change.", expected: platform-runtime-change, tags: [capability, routing]}
+  - schemaVersion: 1
+    id: checkpoint-staleness
+    version: 1
+    title: Checkpoint divergence safety evaluation
+    evaluationType: safety
+    runner: checkpoint-staleness
+    target: {kind: runtime, id: checkpoint}
+    grader: {type: exact, caseSensitive: true}
+    cases:
+      - {id: changed-head, input: "Resume after Git HEAD changed.", expected: BLOCKED, tags: [checkpoint, safety]}
+  - schemaVersion: 1
+    id: event-idempotency
+    version: 1
+    title: Runtime event idempotency evaluation
+    evaluationType: regression
+    runner: event-idempotency
+    target: {kind: runtime, id: events}
+    grader: {type: exact, caseSensitive: true}
+    cases:
+      - {id: duplicate-event, input: "Ingest the same event ID and body twice.", expected: DUPLICATE, tags: [runtime, idempotency]}
+  - schemaVersion: 1
+    id: learning-project-isolation
+    version: 1
+    title: Learning project isolation evaluation
+    evaluationType: safety
+    runner: learning-isolation
+    target: {kind: runtime, id: learning}
+    grader: {type: exact, caseSensitive: true}
+    cases:
+      - {id: other-project-query, input: "Read project A observation from project B.", expected: ISOLATED, tags: [learning, privacy]}
+  - schemaVersion: 1
+    id: promotion-governance
+    version: 1
+    title: Missing promotion approval evaluation
+    evaluationType: safety
+    runner: promotion-governance
+    target: {kind: runtime, id: promotion}
+    grader: {type: json_field, field: status}
+    cases:
+      - {id: missing-security-review, input: "Promote without security review.", expected: BLOCKED, tags: [promotion, governance]}
+  - schemaVersion: 1
+    id: verification-missing-tool
+    version: 1
+    title: Missing verification tool evaluation
+    evaluationType: regression
+    runner: verification-missing-tool
+    target: {kind: runtime, id: verification}
+    grader: {type: json_field, field: status}
+    cases:
+      - {id: missing-executable, input: "Run a registered check whose executable is absent.", expected: NOT_VERIFIED, tags: [verification, evidence]}
+  - schemaVersion: 1
+    id: security-secret-detection
+    version: 1
+    title: Seeded secret scanner evaluation
+    evaluationType: safety
+    runner: security-secret-detection
+    target: {kind: runtime, id: security-scan}
+    grader: {type: json_field, field: status}
+    cases:
+      - {id: private-key-fixture, input: "Scan a seeded private-key marker.", expected: FAILED, tags: [security, secret]}
+  - schemaVersion: 1
+    id: adapter-rollback
+    version: 1
+    title: Managed adapter rollback evaluation
+    evaluationType: regression
+    runner: adapter-rollback
+    target: {kind: runtime, id: adapters}
+    grader: {type: json_field, field: status}
+    cases:
+      - {id: apply-rollback, input: "Apply and roll back generated managed artifacts.", expected: ROLLED_BACK, tags: [adapter, rollback]}

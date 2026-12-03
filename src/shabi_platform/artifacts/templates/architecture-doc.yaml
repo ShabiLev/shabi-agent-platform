@@ -1,0 +1,30 @@
+id: architecture-doc
+version: 1
+title: Architecture document
+description: 'Architecture description: context, goals, components, data flow, decisions
+  and risks.'
+kind: architecture-doc
+formats:
+- docx
+- pdf
+- md
+- html
+languages:
+- en
+- he
+input: blocks
+required_sections:
+  en:
+  - Context
+  - Goals
+  - Components
+  - Data Flow
+  - Decisions
+  - Risks
+  he:
+  - הקשר
+  - מטרות
+  - רכיבים
+  - זרימת נתונים
+  - החלטות
+  - סיכונים

@@ -1,0 +1,13 @@
+id: fixture-visual
+version: 1
+description: Text-free colour-block page so the committed baseline is stable across operating systems.
+target:
+  dir: site
+browsers: [chromium]
+viewports:
+  - {name: desktop, width: 400, height: 300}
+steps:
+  - {action: goto, path: /blocks.html}
+  - {action: screenshot, name: blocks}
+checks:
+  visual_regression: {threshold: 0.0005, tolerance: 4}

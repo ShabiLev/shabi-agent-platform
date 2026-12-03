@@ -1,0 +1,14 @@
+id: generic-report
+version: 1
+title: Generic report
+description: General-purpose report with a title and free-form sections.
+kind: report
+formats:
+- docx
+- pdf
+- md
+- html
+languages:
+- en
+- he
+input: blocks

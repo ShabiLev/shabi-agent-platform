@@ -1,0 +1,94 @@
+id: quality-engineering
+version: 0.1.0
+summary: Composes existing QA agents and testing skills; independent review is retained and never replaced by the pack.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- playwright
+- pytest
+- newman
+- postman
+- curl
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - quality-engineering
+  - qa
+  - testing
+  - test-design
+  - accessibility
+  - performance
+  - release-gate
+  - regression
+agents:
+- senior-qa
+- api-test-automation-engineer
+- mobile-qa
+- accessibility-i18n-rtl
+- performance-observability
+skills:
+- test-design
+- exploratory-testing
+- negative-testing
+- boundary-testing
+- api-testing
+- e2e-testing
+- integration-testing
+- accessibility-testing
+- performance-smoke
+- release-gating
+- release-validation
+- test-coverage-analysis
+- test-evidence-collection
+- flaky-test-investigation
+- regression-analysis
+- contract-testing
+- data-integrity-testing
+- browser-verification
+- eval-authoring
+- database-testing
+- visual-regression-testing
+workflows:
+- release
+- deployment-verification
+- performance-investigation
+gaps: []
+risks:
+- Structural validation only; no domain-expert review or live execution evidence (a deterministic functional exercise over a synthetic fixture exists, see functional_evidence)
+- Passing own tests is not independent review
+- Browser verification depends on a project enabling it
+- Visual regression needs a real browser and human-approved baselines; without them the check is reported NOT RUN, never inferred
+- Database tests run on a disposable copy; production-scale volume and concurrency behaviour are NOT RUN unless a real environment is supplied
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+  independent_review_required: true
+representative_workflow:
+  workflow: release
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: quality-engineering, qa, testing.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/quality-engineering.json
+  command: shabi packs exercise quality-engineering
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Senior QA or SDET experienced in database migration testing and visual regression suites, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

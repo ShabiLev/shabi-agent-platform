@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/artifact.schema.json",
+  "title": "Shabi Artifact Metadata (provenance sidecar)",
+  "type": "object",
+  "required": ["schema", "kind", "format", "title", "language", "direction", "template", "version", "path", "checksum", "size", "provenance"],
+  "properties": {
+    "schema": {"const": "shabi-artifact/1"},
+    "kind": {"enum": ["document", "report", "qa-report", "architecture-doc", "requirements-doc", "dashboard", "spreadsheet", "presentation", "diagram", "mindmap"]},
+    "format": {"enum": ["docx", "pdf", "xlsx", "pptx", "md", "html", "svg", "mmd"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 300},
+    "language": {"enum": ["en", "he"]},
+    "direction": {"enum": ["ltr", "rtl"]},
+    "template": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,48}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "path": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\\\:*?\"<>|\\u0000-\\u001f]+$", "not": {"pattern": "(^/|\\.\\.|^~)"}},
+    "checksum": {"type": "object", "required": ["algorithm", "value"], "properties": {"algorithm": {"const": "sha256"}, "value": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "additionalProperties": false},
+    "size": {"type": "integer", "minimum": 0},
+    "provenance": {
+      "type": "object",
+      "required": ["generator", "inputs_hash", "created", "tool_versions"],
+      "properties": {
+        "generator": {"type": "string"},
+        "inputs_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "created": {"type": "string"},
+        "tool_versions": {"type": "object", "additionalProperties": {"type": ["string", "null"]}}
+      },
+      "additionalProperties": false
+    },
+    "companions": {"type": "array", "items": {"type": "object", "required": ["path", "format", "checksum"], "properties": {"path": {"type": "string"}, "format": {"type": "string"}, "checksum": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}, "additionalProperties": false}},
+    "validation": {"type": "object"},
+    "visual_validation": {"type": "object", "required": ["status"], "properties": {"status": {"enum": ["PASS", "FAIL", "NOT_VERIFIED"]}}}
+  },
+  "additionalProperties": false
+}

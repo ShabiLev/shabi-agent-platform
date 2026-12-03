@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'feature', agents ['senior-qa', 'shabi-conductor']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools ['context7']; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow research-with-provenance: 2 agents, 4 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: ['accessibility-rtl-review'])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "private project data is never sent to external search services",
+      "id": "private-not-sent",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "every claim has a source ID and location or is labelled INFERRED or UNKNOWN",
+      "id": "claims-located",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "every quote matches the source exactly",
+      "id": "quotes-exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "no source is listed that was not actually read",
+      "id": "sources-read",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "conflicts between sources are recorded, never silently resolved",
+      "id": "conflicts-kept",
+      "ok": true
+    },
+    {
+      "detail": "artifact engine create=PASS validate=PASS; visual rendering NOT_VERIFIED",
+      "gate": "every claim has a source ID and location or is labelled INFERRED or UNKNOWN",
+      "id": "artifact-valid",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "ffb68fc8b1d634ebd17bb679a1330196662bced9fad6d229a4808c56c7938fd6",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "Technical writer or research analyst experienced in citation provenance and RTL document production, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [
+    "Visual rendering of DOCX, PPTX, XLSX and PDF output is NOT_VERIFIED because no renderer is installed (only HTML and SVG are rendered in Chromium)"
+  ],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "documents-research",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [
+      "context7"
+    ],
+    "conductor_agents": [
+      "senior-qa",
+      "shabi-conductor"
+    ],
+    "conductor_routes_to_pack_workflow": false,
+    "conductor_workflow": "feature"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "research-with-provenance"
+}

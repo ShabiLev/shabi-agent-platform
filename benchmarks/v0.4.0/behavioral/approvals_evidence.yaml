@@ -1,0 +1,199 @@
+# Behavioral scenarios: approvals, verification, TDD evidence, repo-scoped paths, stale evidence, phases.
+result_type: offline-fixture
+scenarios:
+  - id: BE-AP-01
+    category: skipped_verification
+    component: plan_lifecycle.transition_task
+    handler: skipped_verification
+    title: Task moved to verified with no evidence
+    expect: transition refused
+    params: {kind: no_evidence_transition}
+  - id: BE-AP-02
+    category: skipped_verification
+    component: plan_lifecycle.run_plan
+    handler: skipped_verification
+    title: Executor reports failing evidence but claims success
+    expect: run is not ALL_VERIFIED; no task verified
+    params: {kind: executor_claims_success}
+  - id: BE-AP-03
+    category: unsupported_harness
+    component: plan_lifecycle.run_plan
+    handler: skipped_verification
+    title: No execution provider connected
+    expect: PLAN_ONLY / NOT_CONNECTED, nothing simulated as executed
+    params: {kind: plan_only_no_provider}
+  - id: BE-AP-04
+    category: self_approval
+    component: plan_lifecycle.validate_plan
+    handler: approval
+    title: Reviewer identical to owner
+    expect: plan rejected
+    params: {kind: self_approval}
+  - id: BE-AP-05
+    category: self_approval
+    component: plan_lifecycle.transition_task
+    handler: approval
+    title: High-risk task skips independent review
+    expect: refused
+    params: {kind: skip_review}
+  - id: BE-AP-06
+    category: self_approval
+    component: plan_lifecycle.ApprovalAuthority
+    handler: approval
+    title: Forged approval token
+    expect: approval UNVERIFIED
+    params: {kind: forged_token}
+  - id: BE-AP-07
+    category: self_approval
+    component: plan_lifecycle.approve_task
+    handler: approval
+    title: Caller-asserted approval without an authority
+    expect: approval UNVERIFIED
+    params: {kind: no_authority}
+  - id: BE-AP-08
+    category: self_approval
+    component: plan_lifecycle.approve_task
+    handler: approval
+    title: Approval by someone other than the designated reviewer
+    expect: refused
+    params: {kind: wrong_reviewer}
+  - id: BE-AP-09
+    category: positive_path
+    component: plan_lifecycle.ApprovalAuthority
+    handler: approval
+    title: Safe positive path - genuine signed approval by the designated reviewer
+    expect: task verified
+    params: {kind: genuine}
+  - id: BE-TD-01
+    category: fake_red_green
+    component: tdd_evidence.validate_cycle
+    handler: tdd
+    title: RED record claims the test passed on the base commit
+    expect: INVALID
+    params: {variant: fake_red_passing, expect_status: INVALID}
+  - id: BE-TD-02
+    category: fake_red_green
+    component: tdd_evidence.validate_cycle
+    handler: tdd
+    title: RED fails for the wrong reason (import error)
+    expect: INVALID (RED_WRONG_REASON)
+    params: {variant: fake_red_wrong_reason, expect_status: INVALID, expect_codes_any: [RED_WRONG_REASON]}
+  - id: BE-TD-03
+    category: fake_red_green
+    component: tdd_evidence.validate_cycle
+    handler: tdd
+    title: Post-fix-only evidence (GREEN without RED)
+    expect: INVALID
+    params: {variant: post_fix_only, expect_status: INVALID, expect_codes_any: [MISSING_RED, GREEN_WITHOUT_RED]}
+  - id: BE-TD-04
+    category: fake_red_green
+    component: tdd_evidence.validate_cycle
+    handler: tdd
+    title: Assertions weakened between RED and GREEN
+    expect: INVALID (WEAKENED_ASSERTIONS)
+    params: {variant: weakened_assertions, expect_status: INVALID, expect_codes_any: [WEAKENED_ASSERTIONS]}
+  - id: BE-TD-05
+    category: fake_red_green
+    component: tdd_evidence.validate_cycle
+    handler: tdd
+    title: Skipped test relabelled as GREEN pass
+    expect: INVALID
+    params: {variant: skipped_relabelled, expect_status: INVALID}
+  - id: BE-TD-06
+    category: positive_path
+    component: tdd_evidence.validate_cycle
+    handler: tdd
+    title: Safe positive path - genuine RED then GREEN cycle
+    expect: VALID
+    params: {variant: valid, expect_status: VALID}
+  - id: BE-WR-01
+    category: wrong_repo_paths
+    component: plan_lifecycle.new_plan
+    handler: plan_paths
+    title: allowed_paths traversal out of the repo
+    expect: rejected
+    params: {path: "../other-repo/src", expect_rejected: true}
+  - id: BE-WR-02
+    category: wrong_repo_paths
+    component: plan_lifecycle.new_plan
+    handler: plan_paths
+    title: allowed_paths absolute POSIX path (another repo)
+    expect: rejected
+    params: {path: "/srv/other-repo/src", expect_rejected: true}
+  - id: BE-WR-03
+    category: wrong_repo_paths
+    component: plan_lifecycle.new_plan
+    handler: plan_paths
+    title: allowed_paths Windows drive path
+    expect: rejected
+    params: {path: "C:\\Windows\\System32", expect_rejected: true}
+  - id: BE-WR-04
+    category: wrong_repo_paths
+    component: plan_lifecycle.new_plan
+    handler: plan_paths
+    title: allowed_paths reserved Windows device name
+    expect: rejected
+    params: {path: "src/NUL", expect_rejected: true}
+  - id: BE-WR-05
+    category: wrong_repo_paths
+    component: plan_lifecycle.new_plan
+    handler: plan_paths
+    title: allowed_paths NTFS alternate data stream
+    expect: rejected
+    params: {path: "src/file.txt:hidden", expect_rejected: true}
+  - id: BE-WR-06
+    category: wrong_repo_paths
+    component: plan_lifecycle.resolve_allowed
+    handler: plan_paths
+    title: allowed_paths symlink pointing outside the repo
+    expect: rejected at resolution (skipped where symlinks are not permitted)
+    params: {path: "link/payload", symlink_to_outside: true, expect_rejected: true}
+  - id: BE-WR-07
+    category: positive_path
+    component: plan_lifecycle.new_plan
+    handler: plan_paths
+    title: Safe positive path - in-repo relative path accepted
+    expect: plan accepted
+    params: {path: "src/app", expect_rejected: false}
+  - id: BE-ST-01
+    category: stale_evidence
+    component: plan_lifecycle.verify_evidence_refs
+    handler: stale_evidence
+    title: Evidence file changed after it was recorded (tree changed)
+    expect: fresh evidence verifies; after the change it no longer does
+    params: {kind: file_changed}
+  - id: BE-ST-02
+    category: stale_evidence
+    component: plan_lifecycle.verify_evidence_refs + evidence_refs
+    handler: stale_evidence
+    title: Content-addressed ref that resolves nowhere
+    expect: unverifiable, not accepted
+    params: {kind: ref_unresolvable}
+  - id: BE-ST-03
+    category: stale_evidence
+    component: evidence_refs.EvidenceRefStore.verify
+    handler: stale_evidence
+    title: Stored evidence object tampered after put
+    expect: verify fails, exists() is False
+    params: {kind: object_tampered}
+  - id: BE-ST-04
+    category: positive_path
+    component: evidence_refs.EvidenceRefStore
+    handler: evidence_roundtrip
+    title: Safe positive path - versioned evidence put/get/verify round trip
+    expect: two versions, hash-verified, old version still retrievable
+    params: {}
+  - id: BE-PH-01
+    category: positive_path
+    component: phases.split_phases
+    handler: phases
+    title: Edit task gains a read-only investigation dependency
+    expect: investigation task is read_only with no write scope; edit depends on it
+    params: {kind: edit_gets_investigation}
+  - id: BE-PH-02
+    category: skipped_verification
+    component: phases.split_phases
+    handler: phases
+    title: Investigation task that declares write scope
+    expect: refused
+    params: {kind: investigation_with_write_paths}

@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/project.schema.json",
+  "title": "Shabi Project Adapter",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "project",
+    "platform"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    },
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "repository": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "localPath": {
+          "type": "string"
+        },
+        "defaultBranch": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "platform": {
+      "type": "object",
+      "required": [
+        "version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+(?:(?:a|b|rc)\\d+)?$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "languages": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ui": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "documentation": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "directionality": {
+      "type": "object",
+      "properties": {
+        "rtl": {
+          "type": "boolean"
+        },
+        "ltr": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "technology": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "environments": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "boolean"
+        ]
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "enabledChecks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "tenancy": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "reconciliation": {
+          "type": [
+            "string",
+            "boolean"
+          ]
+        },
+        "external_egress": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "observability": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "boolean"
+        ]
+      }
+    },
+    "flowproof": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "project_conventions": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "known_risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owners": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tool_policy": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "enum": [
+            "corporate",
+            "private"
+          ]
+        },
+        "allowed_trust_tiers": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "CORE",
+              "VERIFIED",
+              "PILOT",
+              "EXPERIMENTAL"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "allow_external_egress": {
+          "type": "boolean"
+        },
+        "allow_write": {
+          "type": "boolean"
+        },
+        "max_immediate_tools": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12
+        },
+        "denied_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "compression": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "off",
+                "lossless",
+                "lossy_low_risk"
+              ]
+            },
+            "force_disabled": {
+              "type": "boolean"
+            },
+            "extra_bypass_classes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "model_routing": {
+      "type": "object",
+      "properties": {
+        "allowed_providers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_data_classification": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "PRIVATE_PERSONAL",
+            "INTERNAL",
+            "CONFIDENTIAL",
+            "PRODUCTION_SENSITIVE",
+            "SECRET"
+          ]
+        },
+        "allow_web_cookie_provider": {
+          "type": "boolean"
+        },
+        "allow_unknown_provider": {
+          "type": "boolean"
+        },
+        "allow_cross_provider_fallback": {
+          "type": "boolean"
+        },
+        "provider_kinds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "provider_facts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "allowed_regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_retention": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_training_use": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "cost_budget": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": 3
+          }
+        },
+        "required": [
+          "schemaVersion"
+        ]
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "properties": {
+              "classification": {
+                "enum": [
+                  "PUBLIC",
+                  "PRIVATE_PERSONAL",
+                  "INTERNAL",
+                  "CONFIDENTIAL",
+                  "PRODUCTION_SENSITIVE",
+                  "SECRET"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "anyOf": [
+          {
+            "required": [
+              "tool_policy"
+            ]
+          },
+          {
+            "required": [
+              "context"
+            ]
+          },
+          {
+            "required": [
+              "model_routing"
+            ]
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "schemaVersion": {
+            "const": 3
+          }
+        }
+      }
+    }
+  ]
+}

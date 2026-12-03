@@ -1,0 +1,79 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: project-management
+  description: Turn verified project information into a concise management artifact.
+  implementation_type: workflow-command
+  syntax: /command <project-or-scope> [--format report]
+  arguments: {subject: required, flags: [project, repo, from, to, format, depth, scope, output, priority]}
+  when_to_use: [When planning, prioritization, status, risks, decisions, or team follow-up needs structure.]
+  when_not_to_use: [When source status, scope, or stakeholder context is unavailable.]
+  prompt_template: "Create the requested project-management artifact for {subject}. Use verified sources, show owners and dates only when known, distinguish completed/in-progress/blocked/not-started, expose dependencies and decision needs, and output {format}."
+  capabilities: {agents: [product, shabi-conductor], skills: [task-decomposition, risk-analysis], tools: [], workflow: feature}
+  expected_output: [A decision-ready artifact with current state, evidence, ownership gaps, risks, and next actions.]
+  guardrails: [Do not invent progress, commitments, owners, dates, or delivery confidence.]
+  examples: [/project-status Example-Web-App]
+  related_commands: [status, actionitems]
+  output_formats: [report, markdown, table, checklist, json, yaml, diagram]
+  tags: [project, planning, status]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: status
+    description: Summarize the current verified state of a defined scope.
+    examples: [/status current release]
+    related_commands: [project-status, blockers, actionitems]
+  - <<: *defaults
+    name: project-status
+    description: Build a project status report covering progress, quality, risks, and decisions.
+    examples: [/project-status Example-Web-App]
+    related_commands: [status, roadmap, risk]
+  - <<: *defaults
+    name: actionitems
+    aliases: [action-items]
+    description: Extract concrete actions with owner, due date, dependency, and evidence gaps.
+    examples: [/actionitems sprint review notes]
+    related_commands: [backlog, priority, blockers]
+  - <<: *defaults
+    name: backlog
+    description: Structure work into outcome-focused items with acceptance and dependency context.
+    examples: [/backlog agent platform commands]
+    related_commands: [priority, roadmap, actionitems]
+  - <<: *defaults
+    name: roadmap
+    description: Sequence outcomes by dependency, value, risk, and readiness without false dates.
+    examples: [/roadmap agent platform]
+    related_commands: [backlog, priority, project-status]
+  - <<: *defaults
+    name: risk
+    description: Create a risk register with likelihood, impact, evidence, mitigation, and owner gaps.
+    capabilities: {agents: [product, senior-qa], skills: [risk-analysis], tools: [], workflow: feature}
+    examples: [/risk mobile release]
+    related_commands: [riskbased, blockers, decision]
+  - <<: *defaults
+    name: blockers
+    description: Identify current blockers, evidence, dependency owners, and unblock conditions.
+    examples: [/blockers release v2.4.0]
+    related_commands: [status, actionitems, priority]
+  - <<: *defaults
+    name: priority
+    description: Rank work using explicit value, urgency, risk, dependency, and effort criteria.
+    examples: [/priority defect backlog]
+    related_commands: [backlog, risk, roadmap]
+  - <<: *defaults
+    name: sprint-review
+    description: Summarize sprint outcomes, evidence, carry-over, quality, and stakeholder decisions.
+    examples: [/sprint-review sprint 17]
+    related_commands: [retro, status, actionitems]
+  - <<: *defaults
+    name: retro
+    description: Facilitate a blameless retrospective with themes, evidence, and bounded actions.
+    examples: [/retro sprint 17]
+    related_commands: [sprint-review, actionitems, stickynotes]
+  - <<: *defaults
+    name: decision
+    description: Produce a decision record with options, evidence, tradeoffs, and consequences.
+    capabilities: {agents: [solution-architect, product], skills: [solution-architecture-design, risk-analysis], tools: [], workflow: feature}
+    examples: [/decision choose command adapter format]
+    related_commands: [adr, risk, architecture-doc]

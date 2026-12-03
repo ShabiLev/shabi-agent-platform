@@ -1,0 +1,5 @@
+{
+  "name": "research-team",
+  "generator": "factory-author",
+  "requirement": "Create a research team that gathers sources with full traceability and produces a cited research brief where every claim traces to a source and citations are independently re-checked."
+}

@@ -1,0 +1,32 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "cd8b17b63fbff99c4e016a37ddea82512aa75d48f735165dd49571498c471a01"
+  },
+  "direction": "ltr",
+  "format": "html",
+  "kind": "dashboard",
+  "language": "en",
+  "path": "dashboard-en.html",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "49badc6046bb99e2112b090288ce0462efadae4bb2140ae84b12ee2ce5d304f3",
+    "tool_versions": {
+      "python": "3.13.13"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 2975,
+  "template": "kpi-dashboard",
+  "title": "KPI dashboard",
+  "validation": {
+    "not_verified": [],
+    "status": "PASS"
+  },
+  "version": 3,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

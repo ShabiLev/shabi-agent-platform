@@ -1,0 +1,1 @@
+codebase-memory-mcp v0.12.1 (tag a7158ac2f48c, windows-amd64)

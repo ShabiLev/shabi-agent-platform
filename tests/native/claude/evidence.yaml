@@ -1,0 +1,48 @@
+harness: claude
+tested_version: 2.1.226
+date: '2026-12-01'
+result: PARTIAL
+scope: config_surface_only
+live_session: NOT_EXECUTED
+live_session_reason: requires operator opt-in and consumes paid model usage; not executed
+  by native_verify
+host:
+  os: Windows
+  os_release: '11'
+  machine: AMD64
+  python: 3.13.13
+checks:
+- id: version_probe
+  description: '`--version` exits 0 and prints a version'
+  result: PASS
+  detail: 2.1.226 (Claude Code)
+- id: help_flags_present
+  description: '`--help` lists the flags our adapters/commands rely on'
+  result: PASS
+  detail: all 11 present
+- id: help_subcommands_present
+  description: '`--help` lists the subcommands relied upon'
+  result: PASS
+  detail: all 3 present
+- id: adapter_hook_events_known
+  description: every hook event our adapter maps exists in the installed binary (names
+    only; not a live hook run)
+  result: PASS
+  detail: 9 events present
+- id: hook_payload_keys_known
+  description: hook settings/payload key names exist in the installed binary
+  result: PASS
+  detail: 4 keys present
+- id: artifact_paths_known
+  description: skill/instruction/settings paths our adapter targets exist in the installed
+    binary
+  result: PASS
+  detail: 5 paths present
+- id: generated_hook_schema_keys_known
+  description: keys/event names written by the owned hook installer exist in the installed
+    binary
+  result: PASS
+  detail: 'keys checked: PreToolUse, command, hooks, timeout, type'
+notes:
+- Probes are --version/--help/listing and static byte scans of the installed binary;
+  no session, no model call, no user configuration read.

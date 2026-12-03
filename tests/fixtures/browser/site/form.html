@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixture Form</title>
+<style>body{margin:0;padding:1rem;font-family:Arial,sans-serif;color:#1a1a1a;background:#fff}</style>
+</head>
+<body>
+<main>
+<h1>Fixture Form</h1>
+<label for="name">Name</label>
+<input id="name" type="text">
+<button id="go" type="button">Greet</button>
+<p id="out" aria-live="polite"></p>
+</main>
+<script>
+document.getElementById('go').addEventListener('click', function () {
+  document.getElementById('out').textContent = 'Hello ' + document.getElementById('name').value;
+});
+</script>
+</body>
+</html>

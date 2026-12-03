@@ -1,0 +1,35 @@
+schemaVersion: 1
+project:
+  name: mongo-reporting
+  type: [data, backend]
+platform:
+  version: "0.4.0rc1"
+technology:
+  backend: [python]
+  database: [mongodb]
+capabilities:
+  browser_testing: false
+  security_testing: true
+  database_sqlserver: false
+  database_mongodb: true
+tools:
+  context7: true
+  playwright: false
+  skillui: false
+  strix: false
+  github: true
+quality:
+  unit_tests: required
+  integration_tests: required
+  e2e_tests: optional
+  browser_verification: optional
+  security_scan: optional
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false

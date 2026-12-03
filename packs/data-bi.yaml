@@ -1,0 +1,81 @@
+id: data-bi
+version: 0.1.0
+summary: Composes existing SQL, MongoDB, reporting, reconciliation and drift capabilities with a read-only default.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- sqlcmd
+- mongosh
+- python
+- pytest
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - data-bi
+  - sql
+  - tsql
+  - metabase
+  - mongodb
+  - reporting
+  - reconciliation
+  - data-drift
+  - database
+agents:
+- sql
+- dba
+- mongodb
+- python-data-engineer
+- data-quality-reconciliation
+skills:
+- sql-server-reporting
+- metabase-reporting
+- mongodb-reporting
+- mongo-data-pipeline
+- python-data-engineering
+- data-integrity-testing
+- golden-data-drift
+- database-change-review
+- cardinality-analysis
+- type-safe-queries
+workflows:
+- data-export-reconciliation
+- golden-data-drift
+- database-change
+- bi-readonly-report
+gaps: []
+risks:
+- Connection strings and real schemas must never enter public fixtures
+- Write or migration actions require an explicit separate workflow (database-change)
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: read-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - any write, DDL or migration
+  authorized_targets_only: true
+representative_workflow:
+  workflow: bi-readonly-report
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: data-bi, sql, tsql.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/data-bi.json
+  command: shabi packs exercise data-bi
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: BI/data engineer or DBA with SQL Server or MongoDB reporting experience, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

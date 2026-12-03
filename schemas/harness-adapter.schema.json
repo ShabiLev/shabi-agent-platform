@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/harness-adapter.schema.json",
+  "type": "object",
+  "required": ["version", "artifact_root", "features", "event_mappings", "unsupported"],
+  "properties": {
+    "version": {"type": "integer", "minimum": 1},
+    "label": {"type": "string", "minLength": 1},
+    "export_only": {"type": "boolean"},
+    "artifact_root": {"type": "string", "minLength": 1},
+    "features": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"enum": ["NATIVE", "ADAPTER_BACKED", "INSTRUCTION_BACKED", "REFERENCE_ONLY", "PARTIAL", "UNSUPPORTED"]}
+    },
+    "event_mappings": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]+$"}
+    },
+    "unsupported": {"type": "array", "items": {"type": "string"}},
+    "native_worktree": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["VERIFIED", "NOT_VERIFIED", "UNSUPPORTED"]},
+        "evidence": {"type": ["string", "null"]},
+        "note": {"type": "string"}
+      }
+    },
+    "hook_contract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["settings_path", "event_name_field", "cwd_field", "payload_fields", "tool_events", "blocking_exit_code"],
+      "properties": {
+        "settings_path": {"type": "string", "minLength": 1},
+        "event_name_field": {"type": "string", "minLength": 1},
+        "cwd_field": {"type": "string", "minLength": 1},
+        "payload_fields": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "tool_events": {"type": "array", "items": {"type": "string"}},
+        "blocking_exit_code": {"type": "integer", "minimum": 1}
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,497 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/tool.schema.json",
+  "title": "Shabi Verified Tool Definition",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "purpose",
+    "detect",
+    "risk",
+    "permissions"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "type": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "purpose": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "detect": {
+      "type": "object",
+      "required": [
+        "commands"
+      ],
+      "properties": {
+        "commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "platform_required": {
+      "type": "boolean"
+    },
+    "relevance": {
+      "type": "object",
+      "properties": {
+        "tool_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "capability_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "minProperties": 1
+    },
+    "installation": {
+      "type": "object",
+      "required": [
+        "provider"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "npm",
+            "pip",
+            "manual",
+            "os-package",
+            "binary-download",
+            "docker",
+            "uv",
+            "pipx"
+          ]
+        },
+        "package": {
+          "type": "string"
+        },
+        "pinned_version": {
+          "type": "string",
+          "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"
+        },
+        "integrity": {
+          "type": "string",
+          "pattern": "^sha(256|384|512)-[A-Za-z0-9+/]+=*$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "version": {
+      "type": "object",
+      "properties": {
+        "minimum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maximum": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "regex": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "required_env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "authentication": {
+      "type": "object",
+      "properties": {
+        "required_env": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "health": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "version": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "health": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "smoke": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+      },
+      "additionalProperties": false
+    },
+    "smoke": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "risk": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "filesystem",
+        "network",
+        "external_write"
+      ],
+      "properties": {
+        "filesystem": {
+          "type": "string",
+          "enum": [
+            "none",
+            "scoped",
+            "full"
+          ]
+        },
+        "network": {
+          "type": "string",
+          "enum": [
+            "none",
+            "allowed"
+          ]
+        },
+        "external_write": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_by_default": {
+      "type": "boolean"
+    },
+    "project_controls_enablement": {
+      "type": "boolean"
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "trust_tier",
+        "license",
+        "verification_status"
+      ],
+      "properties": {
+        "trust_tier": {
+          "enum": [
+            "CORE",
+            "VERIFIED",
+            "PILOT",
+            "EXPERIMENTAL",
+            "BLOCKED"
+          ]
+        },
+        "maturity": {
+          "type": "string"
+        },
+        "capability": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "task_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "prefer_when_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selection_priority": {
+          "type": "integer"
+        },
+        "license": {
+          "type": "object",
+          "required": [
+            "spdx",
+            "restriction"
+          ],
+          "properties": {
+            "spdx": {
+              "type": "string"
+            },
+            "restriction": {
+              "type": "string",
+              "enum": [
+                "none",
+                "noncommercial",
+                "unknown",
+                "proprietary"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "source_repository": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "version_policy": {
+          "enum": [
+            "pinned",
+            "floating",
+            "unknown"
+          ]
+        },
+        "tested_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prohibited_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "integrity_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "advertised_tools": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "locality": {
+          "enum": [
+            "local",
+            "remote",
+            "unknown"
+          ]
+        },
+        "network_access": {
+          "enum": [
+            "none",
+            "loopback",
+            "external",
+            "unknown"
+          ]
+        },
+        "data_egress": {
+          "enum": [
+            "none",
+            "metadata_only",
+            "user_directed",
+            "project_content",
+            "unknown"
+          ]
+        },
+        "telemetry": {
+          "enum": [
+            "none",
+            "opt_in",
+            "opt_out",
+            "unknown"
+          ]
+        },
+        "persistent_storage": {
+          "enum": [
+            "none",
+            "local",
+            "external",
+            "unknown"
+          ]
+        },
+        "read_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "canonical_memory": {
+          "const": false
+        },
+        "verification_status": {
+          "enum": [
+            "VERIFIED",
+            "NOT_VERIFIED",
+            "STALE"
+          ]
+        },
+        "fingerprint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "accepted_risk": {
+          "type": "object",
+          "required": ["recorded", "expires", "covers", "reason", "approval"],
+          "additionalProperties": false,
+          "properties": {
+            "recorded": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "expires": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "covers": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+            "reason": {"type": "string", "minLength": 20},
+            "approval": {"type": "string", "minLength": 3},
+            "review_ref": {"type": "string", "minLength": 3},
+            "review_attestation": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        "known_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "default_for_profiles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "corporate",
+              "private"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "trust_tier": {
+                "not": {
+                  "const": "CORE"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "version_policy",
+              "locality",
+              "network_access",
+              "data_egress",
+              "telemetry",
+              "persistent_storage"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "trust_tier": {
+                "enum": [
+                  "VERIFIED",
+                  "PILOT"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "version_policy": {
+                "const": "pinned"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,117 @@
+version: 1
+description: >
+  Keyword taxonomy used by the task classifier. Add a new tag here (English
+  and/or Hebrew keywords) to change classification -- no Python change needed.
+tags:
+  feature:
+    default: true
+  bug-fix:
+    keywords_en: [bug, fix, error, broken, crash, "doesn't work", regression]
+    keywords_he: [תקלה, באג, תיקון]
+  incident:
+    keywords_en: [incident, outage, "production down", "prod down", "site is down"]
+    keywords_he: [השבתה]
+  release:
+    keywords_en: [release, ship, deploy, "new version", changelog, "tag v"]
+    keywords_he: [שחרור, גרסה]
+  frontend:
+    keywords_en: [frontend, " ui ", ui, screen, page, dashboard, react, component, "web app"]
+    keywords_he: [מסך, דשבורד]
+  backend:
+    keywords_en: [backend, api, service, endpoint, server, microservice]
+  api:
+    keywords_en: [api, endpoint, rest, contract, swagger, openapi]
+  database:
+    keywords_en: [database, " db ", schema change, migration, query]
+  sql:
+    keywords_en: ["sql server", "t-sql", "stored procedure", tsql, sqlcmd, "sql query"]
+    keywords_he: [שאילתה, מסד]
+  metabase:
+    keywords_en: [metabase]
+  mongodb:
+    keywords_en: [mongodb, mongo, aggregation, atlas, mongosh, bson]
+  data-pipeline:
+    keywords_en: ["data pipeline", "csv export", "excel export", "export to excel", "example-data-export"]
+  data-quality:
+    keywords_en: ["data quality", reconciliation, "row count", "data validation"]
+  data-drift:
+    keywords_en: ["golden data", drift, "schema drift", baseline]
+  mobile:
+    keywords_en: [mobile, app store, "play store", apk, aab]
+  android:
+    keywords_en: [android, kotlin, "jetpack compose", gradle, notificationlistener, whatsapp, "message reader", "notification prompt"]
+  voice:
+    keywords_en: [tts, stt, "text-to-speech", "speech-to-text", "voice prompt", "voice confirmation"]
+  bluetooth:
+    keywords_en: [bluetooth, a2dp, hfp, headset, "bluetooth headset"]
+  automation:
+    keywords_en: [automation, "batch runner", postman, newman, "automated script"]
+  qa:
+    keywords_en: ["test plan", "qa plan", "test coverage", "regression suite"]
+  security:
+    keywords_en: [security, vulnerability, pentest, exploit, cve, strix]
+    keywords_he: [אבטחה]
+  performance:
+    keywords_en: [performance, latency, slow, throughput, "load test", timeout]
+  observability:
+    keywords_en: [observability, logging, monitor, datadog, metrics, tracing, alert]
+  devops:
+    keywords_en: [pipeline, "github actions", "build pipeline", environment config]
+  ci-cd:
+    keywords_en: ["ci/cd", "ci pipeline", "continuous integration", "continuous deployment"]
+  ci-failure:
+    keywords_en: ["ci failed", "ci is red", "pipeline failed", "build failed", "red build"]
+  documentation:
+    keywords_en: [documentation, readme, runbook, "release notes", "setup guide"]
+  knowledge-transfer:
+    keywords_en: ["knowledge transfer", "kt doc", handover, onboarding]
+  knowledge-system:
+    keywords_en: ["second brain", "knowledge graph", "knowledge base"]
+  agent-system:
+    keywords_en: [agent, skill, workflow, "capability platform", conductor, "agent platform"]
+  adaptive-runtime:
+    keywords_en: ["adaptive runtime", checkpoint, resume, "runtime event", "continuous learning", instinct, promotion, "pass@k", "pass^k", "harness adapter"]
+  prompt-engineering:
+    keywords_en: ["prompt engineering", "system prompt", "agent prompt"]
+  image-restoration:
+    keywords_en: ["restore photo", "old photo", "image restoration", "photo restoration", "enhance photo", photo, restoration, "family photo"]
+  accessibility:
+    keywords_en: [accessibility, a11y, "screen reader", "keyboard navigation"]
+  rtl-i18n:
+    keywords_en: [rtl, i18n, hebrew, localization, "right-to-left"]
+  dependency-upgrade:
+    keywords_en: [upgrade, "bump version", "dependency update", "package upgrade", "update dependency"]
+  configuration:
+    keywords_en: [configuration, secrets, "env var", credentials, ".env"]
+  architecture:
+    keywords_en: [architecture, "system design", "design decision", "technical design"]
+  autonomous:
+    keywords_en: [autonomous, "end-to-end", "without stopping", "full lifecycle"]
+  technical-debt:
+    keywords_en: ["technical debt", refactor, cleanup, "code smell"]
+  external-library:
+    keywords_en: ["external library", "third-party library"]
+  sdk:
+    keywords_en: [sdk]
+  framework:
+    keywords_en: [framework]
+
+  codebase-investigation:
+    keywords_en: ["call flow", "trace the call", "who calls", "call chain", "find implementation", "locate feature", "root cause trace"]
+  impact-analysis:
+    keywords_en: ["impact analysis", "change impact", "blast radius", "what depends on", "dependents of"]
+  symbol-navigation:
+    keywords_en: ["find references", "find symbol", "symbol lookup", "go to definition", "all usages"]
+  repository-orientation:
+    keywords_en: ["repository orientation", "repo structure", "codebase overview", "orient me", "architecture overview"]
+  cross-layer-trace:
+    keywords_en: ["cross-layer", "cross layer", "trace across layers", "frontend to backend flow", "request flow through", "trace the flow from", "data flow across"]
+  mcp-intake:
+    keywords_en: ["mcp server intake", "evaluate mcp", "mcp conformance", "tool intake"]
+technology_hints:
+  - if_tag: database
+    if_tech_contains: [mongo]
+    then_add_tag: mongodb
+  - if_tag: database
+    if_tech_contains: [sql]
+    then_add_tag: sql

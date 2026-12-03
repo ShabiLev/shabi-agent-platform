@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.cache/
+logs/
+secrets/
+.shabi/state/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.shabi/project.yaml.bak*
+.shabi/*.tmp
+docs/release/v0.4.0/PUBLIC_READINESS.md
+.shabi/factory-drafts/
+src/shabi_platform/_data/
+
+# Mission Control browser-test screenshots (never committed)
+.mc-shots/
+
+# Artifact Engine / Browser Intelligence default output directories (generated evidence, never committed)
+.shabi-artifacts/
+.shabi-browser-evidence/

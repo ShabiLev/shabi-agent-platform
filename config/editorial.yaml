@@ -1,0 +1,25 @@
+version: 1
+description: >
+  Data for the deterministic editorial fidelity checker (src/shabi_platform/editorial.py).
+  Word lists are heuristics: they catch the mechanically visible cases and never prove fidelity.
+# Hedge flips: a rewrite that loses weak (hedging) words while gaining strong (assertive) words, or the reverse,
+# changed the certainty of a claim. Counted per language; whole-word, case-insensitive.
+hedges:
+  weak:
+    en: [may, might, could, perhaps, possible, possibly, potentially, probably, likely, seems, appears, suggests, approximately, roughly]
+    he: [אולי, ייתכן, אפשרי, אפשר, עשוי, עשויה, עשויים, עשויות, יכול, יכולה, יכולים, כנראה, נראה, מסתמן, בערך, בקירוב]
+  strong:
+    en: [will, must, always, never, definitely, certainly, guaranteed, proves, undoubtedly, shall]
+    he: [בהחלט, חייב, חייבת, חייבים, תמיד, אף פעם, בוודאי, ודאי, מובטח, יהיה, תהיה, יהיו, בלי ספק]
+# Proper names. English: capitalised tokens (any position) that are not in function_words are names.
+# Hebrew has no capitals: a name is the token(s) right after one of these cue words.
+names:
+  hebrew_cues: [מר, גברת, גב', ד"ר, דר, פרופ', פרופסור, הרב, עו"ד, מנכ"ל, מנהל, מנהלת, חברת, עיריית, משרד, בית, בחברת, לחברת, אצל, בשם]
+  hebrew_prefixes: [ו, ה, ב, ל, מ, ש, כ]
+  function_words: [the, a, an, and, or, but, so, if, then, than, that, this, these, those, it, its, we, our, you, your, they, their, he, she, his, her, i, my,
+    is, are, was, were, be, been, will, would, can, could, may, might, must, should, shall, do, does, did, has, have, had,
+    in, "on", at, by, for, from, with, without, of, to, into, over, under, after, before, during, about, as, per, via,
+    however, moreover, additionally, also, therefore, thus, hence, meanwhile, finally, first, second, third, next, last, overall, note, please, "yes", "no", not,
+    here, there, when, where, while, which, who, whom, what, why, how, some, any, all, each, every, both, most, many, more, less, one, two, three,
+    today, yesterday, tomorrow, monday, tuesday, wednesday, thursday, friday, saturday, sunday,
+    january, february, march, april, june, july, august, september, october, november, december]

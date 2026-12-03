@@ -1,0 +1,67 @@
+schemaVersion: 2
+project:
+  name: API Batch Runner
+  type: [automation, api]
+  description: >
+    Postman/Newman-driven batch API automation project that runs collections
+    of API calls on a schedule or in CI, validating responses and reporting
+    failures.
+repository:
+  url: "https://example.local/api-batch-runner.git"
+  localPath: "C:/projects/api-batch-runner"
+  defaultBranch: main
+platform:
+  version: "0.4.0rc1"
+languages:
+  code: [python]
+  documentation: [en]
+technology:
+  backend: [python]
+capabilities:
+  api_automation: true
+  browser_testing: false
+  security_testing: false
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  postman: true
+  newman: true
+  curl: true
+  context7: true
+  github: false
+  playwright: false
+  skillui: false
+  strix: false
+environments:
+  dev:
+    description: Local collection authoring and dry-run environment
+  staging:
+    description: Staging API endpoints used for scheduled batch verification
+security:
+  secrets_in_env_only: true
+  credentials_storage: environment_variables
+quality:
+  unit_tests: required
+  integration_tests: required
+  e2e_tests: optional
+  browser_verification: false
+  security_scan: optional
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false
+project_conventions:
+  collection_directory: collections/
+  environment_files_directory: environments/
+  reports_directory: reports/newman/
+known_risks:
+  - Postman environment files must never contain real credentials or tokens.
+  - Batch runs against external APIs may be rate-limited or flaky in CI.
+  - Schema changes in downstream APIs can silently break assertions.
+owners:
+  - owner@example.com

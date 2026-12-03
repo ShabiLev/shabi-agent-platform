@@ -1,0 +1,66 @@
+id: ci-failure-recovery
+version: 1
+description: >-
+  Diagnoses a failing CI run, classifies the failure as an infra flake, a real
+  regression, or an environment mismatch, fixes the root cause, and re-runs CI
+  until it is green without skipping any required checks.
+triggers:
+  - CI pipeline reports a failed job or check
+  - a previously passing pipeline starts failing on the same branch
+preconditions:
+  - CI failure logs for the failing run are accessible
+  - the failing commit or branch is identified
+agents:
+  - devops
+  - release-manager
+skills:
+  - ci-failure-investigation
+  - root-cause-analysis
+  - flaky-test-investigation
+  - ci-cd-pipeline-engineering
+tools:
+  - github
+  - docker
+  - node
+  - python
+  - pytest
+  - gradle
+steps:
+  - inspect-ci-failure-logs
+  - isolate-failing-step
+  - classify-infra-flake-vs-real-regression-vs-environment-mismatch
+  - fix-root-cause
+  - targeted-local-test
+  - full-relevant-test-suite
+  - commit-and-push
+  - re-run-ci
+  - repeat-until-green
+  - final-evidence
+parallelizable_steps: []
+gates:
+  - failure classification (flake/regression/environment mismatch) must be recorded before a fix is attempted
+  - no required check, hook, or verification step may be skipped or bypassed to force a green run
+  - --no-verify, --no-gpg-sign, or any hook-skipping flag is explicitly forbidden for this workflow
+  - CI must show a genuine green run on the actual pipeline before this workflow is considered complete
+failure_handling:
+  - if classified as infra flake, document the flake pattern and re-run CI before making any code change
+  - if classified as environment mismatch (e.g. Windows/Linux path handling), fix the platform-specific code, not the CI configuration alone
+  - if the fix does not turn CI green, return to isolate-failing-step with the new logs rather than repeating the same fix blindly
+retry_policy: re-run CI up to 3 times after a fix attempt; on the 3rd consecutive failure, escalate with full logs to release-manager for a scope decision
+evidence:
+  - original CI failure log excerpt showing the failing step
+  - failure classification with supporting reasoning
+  - diff or commit implementing the root-cause fix
+  - targeted and full local test run output
+  - final CI run link/log showing a green result
+outputs:
+  - root-cause fix committed and pushed
+  - green CI run
+  - failure classification note for future reference
+definition_of_done:
+  - failing step is isolated and its logs captured
+  - failure is classified as flake, regression, or environment mismatch with evidence
+  - root cause is fixed without skipping or bypassing any required check or hook
+  - targeted and full relevant test suites pass locally before push
+  - CI re-run shows a genuine green result on the actual pipeline
+  - final evidence package is attached and reviewable

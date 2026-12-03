@@ -1,0 +1,91 @@
+id: feature
+version: 2
+description: >
+  Full lifecycle for delivering a new feature or enhancement, from understanding
+  the requested outcome through implementation, independent verification, and
+  release-scope packaging when applicable.
+triggers:
+  - "A new feature, enhancement, or capability is requested"
+  - "An existing feature needs a non-trivial extension"
+preconditions:
+  - "Requested outcome is stated (or can be clarified) before implementation starts"
+  - "Project adapter (project.yaml) is present or defaults are explicitly accepted"
+agents:
+  - shabi-conductor
+  - product
+  - solution-architect
+  - backend
+  - frontend
+  - senior-qa
+  - ui-ux
+  - release-manager
+skills:
+  - task-decomposition
+  - risk-analysis
+  - current-documentation
+  - backend-development
+  - frontend-development
+  - test-design
+  - integration-testing
+  - regression-analysis
+  - release-gating
+tools:
+  - context7
+  - playwright
+  - github
+  - node
+  - python
+  - pytest
+steps:
+  - understand-requested-outcome
+  - read-project-adapter
+  - risk-analysis
+  - design-or-technical-plan
+  - implementation
+  - developer-unit-tests
+  - developer-integration-tests
+  - independent-qa
+  - browser-or-mobile-or-data-validation-if-applicable
+  - regression
+  - documentation-update
+  - version-and-changelog-if-release-scope
+  - git-pr-ci-if-release-scope
+  - final-evidence
+parallelizable_steps:
+  - ["developer-unit-tests", "developer-integration-tests"]
+gates:
+  - unit-tests
+  - integration-tests
+  - independent-qa
+  - regression
+  - release:version_update
+  - release:changelog
+  - release:pull_request
+  - release:ci_green
+failure_handling:
+  - "If risk-analysis flags high risk, escalate to solution-architect for a design review before implementation starts"
+  - "If developer unit or integration tests fail, return to implementation and do not proceed to independent QA until they pass"
+  - "If independent QA finds a blocking defect, return to implementation and re-run the affected steps; a developer report of 'tests pass' is never accepted as a substitute for independent QA sign-off"
+  - "If regression testing surfaces a break in existing functionality, treat it as a blocking defect and fix before proceeding"
+  - "If this feature is release-scoped, a failed CI run after push means: inspect the failure, fix the root cause, re-test locally, and re-push; never skip hooks or bypass CI to force a merge"
+retry_policy: "Re-run the failed step after a fix; escalate to solution-architect or shabi-conductor after two consecutive failures of the same step."
+evidence:
+  - unit-test-result
+  - integration-test-result
+  - qa-verification-report
+  - regression-result
+  - final-evidence-summary
+outputs:
+  - "Implemented feature matching the requested outcome"
+  - "Developer test results (unit and integration)"
+  - "Independent QA verification report"
+  - "Updated documentation reflecting the new behavior"
+  - "Version bump, changelog entry, and PR (when release-scoped)"
+definition_of_done:
+  - "Requested outcome is implemented and matches what was asked, not a reinterpretation of it"
+  - "Developer unit and integration tests pass with evidence recorded"
+  - "Independent QA (senior-qa) has verified the feature and produced a verification report; QA never trusts a developer's claim that 'tests pass' without independently re-checking"
+  - "Regression testing shows no break in existing functionality"
+  - "Relevant documentation is updated to reflect the change"
+  - "If release-scoped: version, changelog, PR raised, and CI green before merge"
+  - "Final evidence package assembled and attached to the change"

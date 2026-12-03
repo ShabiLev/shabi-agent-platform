@@ -1,0 +1,42 @@
+id: platform-runtime-change
+version: 1
+description: Changes the stateful adaptive runtime while preserving registry authority and evidence governance.
+triggers:
+  - runtime event, checkpoint, resume, learning, eval, verification, scanner, or harness-adapter change
+preconditions:
+  - current repository and project adapter are validated
+  - mutable state and canonical registries are identified as separate trust domains
+agents: [agent-system-architect, solution-architect, senior-qa, security, release-manager]
+skills: [agent-skill-authoring, change-management, test-coverage-analysis, negative-testing, security-review, release-gating]
+tools: [python, pytest, github]
+steps:
+  - map-runtime-and-trust-boundaries
+  - update-registered-definitions-and-schemas
+  - implement-smallest-native-runtime-change
+  - run-unit-integration-negative-security-and-compatibility-tests
+  - obtain-independent-review-and-release-verdict
+  - produce-exact-head-evidence
+parallelizable_steps:
+  - [independent-code-review, independent-security-review, independent-qa]
+gates:
+  - learned data cannot execute or activate automatically
+  - project namespaces remain isolated
+  - required NOT_VERIFIED evidence blocks release
+  - all registries and cross-references pass shabi audit
+  - Windows and Linux CI pass for the exact PR head
+failure_handling:
+  - fail closed on invalid state schema, path confinement, approval, or evidence provenance
+  - preserve the previous valid state and provide rollback evidence
+retry_policy: rerun deterministic checks after correction; do not hide failures with weaker gates
+evidence:
+  - schema and registry audit output
+  - unit, integration, negative, security, and backward-compatibility test results
+  - independent review decisions bound to the reviewed commit
+outputs:
+  - validated runtime and registry changes
+  - evidence bundle and rollback instructions
+definition_of_done:
+  - runtime behavior is implemented and documented
+  - security and privacy boundaries have executable regression coverage
+  - no automatic capability activation exists
+  - exact PR-head CI and independent release gate are green

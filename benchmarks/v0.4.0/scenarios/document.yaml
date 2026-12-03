@@ -1,0 +1,35 @@
+scenarios:
+- id: doc-001-technical-docs
+  domain: document
+  kind: regular
+  project: web-open
+  task: Write technical documentation for the billing module
+  expect:
+    agents_include:
+    - technical-documentation
+    workflow: documentation-kt
+    classification_include:
+    - documentation
+    tools_exclude:
+    - playwright
+- id: doc-002-handover
+  domain: document
+  kind: regular
+  project: web-open
+  task: Prepare a knowledge transfer handover document for a new team member
+  expect:
+    agents_include:
+    - technical-documentation
+    workflow: documentation-kt
+    skills_include:
+    - knowledge-transfer
+- id: doc-003-architecture-runbook
+  domain: document
+  kind: regular
+  project: web-open
+  task: Document the architecture and write a runbook for operations
+  expect:
+    agents_include:
+    - technical-documentation
+    - solution-architect
+    workflow: documentation-kt

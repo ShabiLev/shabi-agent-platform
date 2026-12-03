@@ -1,0 +1,15 @@
+# Curated, LOCAL catalog of skill sources (allowlist of source records).
+# The hub NEVER fetches from these: they only describe where a human may obtain a skill
+# folder to review. Offline snapshot mode: this file is the whole discovery universe.
+version: 1
+mode: offline-snapshot
+network: disabled
+snapshot_date: "2026-11-27"
+sources:
+  - id: agentskills-spec-examples
+    repo: https://github.com/agentskills/agentskills
+    ref: main
+    commit_sha: unknown
+    license: unknown
+    description: Reference examples for the Agent Skills specification (record only; review before importing a local copy).
+    skills: []

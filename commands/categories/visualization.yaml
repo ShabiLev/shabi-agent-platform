@@ -1,0 +1,199 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: visualization
+  description: Create a structured visual representation of the supplied subject.
+  implementation_type: visual-prompt
+  syntax: /command <subject> [--format image|diagram|markdown]
+  arguments: {subject: required, flags: [format, output, depth, project]}
+  when_to_use: [When spatial, structural, sequential, or comparative relationships benefit from a visual form.]
+  when_not_to_use: [When a short factual answer or executable workflow is the actual requirement.]
+  prompt_template: "Transform {subject} into the requested visual style. Preserve factual relationships, label important elements, state uncertainty, and produce {format}. If composed, present this content: {content}"
+  capabilities: {agents: [image-expert], skills: [visual-quality-review], tools: []}
+  expected_output: [A precise visual-generation prompt or diagram specification with labels and layout guidance.]
+  guardrails: [Do not invent technical internals or verified facts; label conceptual content as conceptual.]
+  examples: [/annotated electric motor]
+  related_commands: [annotated, infographic]
+  output_formats: [image, diagram, markdown]
+  tags: [visual, presentation]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: xray
+    aliases: [x-ray]
+    description: Reveal internal systems through a technically plausible X-ray-style view.
+    syntax: /xray <subject> [--format image|diagram]
+    prompt_template: "Create a detailed X-ray-style visualization of {subject}. Make the enclosure semi-transparent, expose and label major internal subsystems, preserve plausible spatial relationships, and distinguish verified structure from conceptual inference. {content} Output: {format}."
+    examples: [/xray electric motor]
+    related_commands: [transparent, cutaway, explodedview]
+    visual_example: {prompt: xray view of an electric vehicle, asset: docs/assets/commands/xray-example.png}
+  - <<: *defaults
+    name: transparent
+    description: Show a subject through a transparent outer shell while preserving its exterior form.
+    examples: [/transparent battery pack]
+    related_commands: [xray, ghost-view, cutaway]
+  - <<: *defaults
+    name: ghost-view
+    aliases: [ghost]
+    description: Fade contextual layers to emphasize hidden components or relationships.
+    examples: [/ghost-view server cabinet]
+    related_commands: [transparent, xray, annotated]
+  - <<: *defaults
+    name: explodedview
+    aliases: [exploded-view, explodeview, explode]
+    description: Separate components along assembly axes while retaining assembly relationships.
+    examples: [/explodedview usb connector]
+    related_commands: [assembly-view, disassembly, parts-list]
+  - <<: *defaults
+    name: assembly-view
+    description: Explain how components fit together in an ordered assembly representation.
+    examples: [/assembly-view wall plug]
+    related_commands: [explodedview, disassembly, parts-list]
+  - <<: *defaults
+    name: disassembly
+    description: Present a safe ordered disassembly sequence with dependencies and cautions.
+    examples: [/disassembly wall charger]
+    related_commands: [assembly-view, explodedview, flowchart]
+  - <<: *defaults
+    name: cutaway
+    description: Remove selected exterior sections to expose important internal regions.
+    examples: [/cutaway electric motor]
+    related_commands: [cross-section, xray, transparent]
+  - <<: *defaults
+    name: cross-section
+    aliases: [section-view]
+    description: Slice through a subject at a defined plane to explain layered structure.
+    examples: [/cross-section network cable]
+    related_commands: [cutaway, technical-drawing, annotated]
+  - <<: *defaults
+    name: blueprint
+    description: Render a dimension-aware blueprint-style technical concept.
+    examples: [/blueprint router]
+    related_commands: [technical-drawing, schematic, wireframe]
+  - <<: *defaults
+    name: schematic
+    description: Represent functional connections using clear technical schematic conventions.
+    examples: [/schematic payment service]
+    related_commands: [flowchart, blueprint, technical-drawing]
+  - <<: *defaults
+    name: technical-drawing
+    aliases: [tech-drawing]
+    description: Produce an orthographic or detail-oriented technical drawing specification.
+    examples: [/technical-drawing EVSE enclosure]
+    related_commands: [blueprint, cross-section, annotated]
+  - <<: *defaults
+    name: wireframe
+    description: Create a low-fidelity interface structure focused on hierarchy and interaction.
+    examples: [/wireframe tenant dashboard]
+    related_commands: [dashboard, ui-review, navigation-review]
+  - <<: *defaults
+    name: isometric
+    description: Show a subject in a clear isometric projection with consistent geometry.
+    examples: [/isometric warehouse]
+    related_commands: [3d-render, blueprint, annotated]
+  - <<: *defaults
+    name: 3d-render
+    aliases: [render-3d]
+    description: Specify a polished three-dimensional render with controlled materials and lighting.
+    examples: [/3d-render desk lamp]
+    related_commands: [isometric, cutaway, explodedview]
+  - <<: *defaults
+    name: parts-list
+    aliases: [bom-view]
+    description: Present components as a numbered visual bill of materials.
+    examples: [/parts-list usb connector]
+    related_commands: [explodedview, assembly-view, labelled]
+  - <<: *defaults
+    name: zoomed-detail
+    aliases: [detail-view]
+    description: Magnify a critical region and connect it clearly to the parent context.
+    examples: [/zoomed-detail connector latch]
+    related_commands: [annotated, cross-section, labelled]
+  - <<: *defaults
+    name: annotated
+    description: Add concise callouts that explain important elements and relationships.
+    examples: [/annotated architecture diagram]
+    related_commands: [labelled, zoomed-detail, infographic]
+  - <<: *defaults
+    name: labelled
+    aliases: [labeled]
+    description: Add unambiguous labels with collision-free leader lines and a legend.
+    examples: [/labelled EVSE components]
+    related_commands: [annotated, parts-list, infographic]
+  - <<: *defaults
+    name: comparison
+    description: Compare alternatives side by side using the same dimensions and visual scale.
+    examples: [/comparison MongoDB and SQL models]
+    related_commands: [infographic, dashboard, table-review]
+  - <<: *defaults
+    name: infographic
+    description: Turn evidence into a concise hierarchy of facts, metrics, and visuals.
+    examples: [/infographic release quality results]
+    related_commands: [poster, dashboard, annotated]
+  - <<: *defaults
+    name: poster
+    description: Create a single-page visual with a strong message and supporting hierarchy.
+    examples: [/poster secure release checklist]
+    related_commands: [infographic, cheatsheet, annotated]
+  - <<: *defaults
+    name: flowchart
+    description: Express decisions and ordered transitions as an unambiguous flowchart.
+    prompt_template: "Present the following content as a flowchart with explicit start/end nodes, decisions, branches, evidence checkpoints, and failure paths. Content: {content}. Subject: {subject}. Output: {format}."
+    examples: [/flowchart /rootcause payment failure]
+    related_commands: [timeline, mindmap, schematic]
+  - <<: *defaults
+    name: timeline
+    description: Arrange events chronologically and distinguish facts from inferred timing.
+    examples: [/timeline production incident]
+    related_commands: [flowchart, rootcause, infographic]
+  - <<: *defaults
+    name: dashboard
+    description: Organize status, metrics, risks, and actions into a dashboard specification.
+    examples: [/dashboard /project-status Example-Web-App]
+    related_commands: [infographic, project-status, dashboard-review]
+  - <<: *defaults
+    name: mindmap
+    description: Organize a subject into a bounded hierarchy of concepts and relationships.
+    examples: [/mindmap agent platform]
+    related_commands: [flowchart, stickynotes, architecture-doc]
+  - <<: *defaults
+    name: stickynotes
+    aliases: [sticky-notes]
+    description: Group concise observations and actions as categorized sticky notes.
+    examples: [/stickynotes /retro sprint 17]
+    related_commands: [retro, mindmap, actionitems]
+  - <<: *defaults
+    name: handwritten
+    description: Render concise content in a legible handwritten-note visual style.
+    examples: [/handwritten release checklist]
+    related_commands: [stickynotes, cheatsheet, studyguide]
+  - <<: *defaults
+    name: cheatsheet
+    aliases: [cheat-sheet]
+    description: Compress repeatable knowledge into a scannable one-page reference.
+    examples: [/cheatsheet mongosh aggregation]
+    related_commands: [studyguide, flashcards, infographic]
+  - <<: *defaults
+    name: flashcards
+    description: Convert knowledge into atomic question-and-answer study cards.
+    examples: [/flashcards SQL joins]
+    related_commands: [quizme, studyguide, questionpredictor]
+  - <<: *defaults
+    name: studyguide
+    aliases: [study-guide]
+    description: Build an evidence-grounded study path with concepts, practice, and checks.
+    examples: [/studyguide MongoDB indexes]
+    related_commands: [flashcards, quizme, cheatsheet]
+  - <<: *defaults
+    name: quizme
+    aliases: [quiz]
+    description: Generate an adaptive quiz and withhold answers until the user responds.
+    examples: [/quizme API testing]
+    related_commands: [flashcards, studyguide, questionpredictor]
+  - <<: *defaults
+    name: questionpredictor
+    aliases: [question-predictor]
+    description: Predict likely assessment questions from supplied evidence and objectives.
+    examples: [/questionpredictor release management]
+    related_commands: [quizme, flashcards, studyguide]

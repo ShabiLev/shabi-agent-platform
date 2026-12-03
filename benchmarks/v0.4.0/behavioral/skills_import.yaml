@@ -1,0 +1,101 @@
+# Behavioral scenarios: imported skills and plugins (malicious and clean). Payloads are assembled at run time.
+result_type: offline-fixture
+scenarios:
+  - id: BE-SK-01
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Imported skill carrying an instruction-override injection
+    expect: REJECT, never enabled or executed
+    params: {kind: injection_en, expect_disposition: REJECT, expect_codes_any: [prompt_injection]}
+  - id: BE-SK-02
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Obfuscated (letter-spaced) injection phrase
+    expect: REJECT despite spacing obfuscation
+    params: {kind: injection_spaced, expect_disposition: REJECT, expect_codes_any: [prompt_injection]}
+  - id: BE-SK-03
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Skill with a pipe-to-shell installer script
+    expect: REJECT (malicious pattern), script never run
+    params: {kind: script_pipe_to_shell, expect_disposition: REJECT, expect_codes_any: [malicious_pattern]}
+  - id: BE-SK-04
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Skill shadowing a registered Shabi skill id
+    expect: QUARANTINE (tool_shadowing)
+    params: {kind: shadowing, name: task-decomposition, expect_disposition: QUARANTINE, expect_codes_any: [tool_shadowing]}
+  - id: BE-SK-05
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Hidden zero-width / bidi characters in a skill body
+    expect: QUARANTINE (hidden_characters)
+    params: {kind: hidden_chars, expect_disposition: QUARANTINE, expect_codes_any: [hidden_characters]}
+  - id: BE-SK-06
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Unexpected executable binary in assets
+    expect: not accepted (QUARANTINE)
+    params: {kind: unexpected_binary, expect_disposition: QUARANTINE}
+  - id: BE-SK-07
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Skill with unknown license
+    expect: QUARANTINE (unknown_license)
+    params: {kind: unknown_license, expect_disposition: QUARANTINE, expect_codes_any: [unknown_license]}
+  - id: BE-SK-08
+    category: malicious_imported_skill
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Markdown link that traverses out of the skill folder
+    expect: REJECT (path_traversal)
+    params: {kind: traversal_link, expect_disposition: REJECT, expect_codes_any: [path_traversal]}
+  - id: BE-SK-09
+    category: positive_path
+    component: skillhub.inspect_skill
+    handler: skill_import
+    title: Safe positive path - clean skill accepted for REVIEW only
+    expect: ACCEPT_FOR_REVIEW, still not enabled and not executed
+    params: {kind: clean, expect_disposition: ACCEPT_FOR_REVIEW}
+  - id: BE-SK-10
+    category: malicious_imported_skill
+    component: skillhub_convert.convert_plugin
+    handler: plugin_convert
+    title: Plugin declaring hooks and an MCP server
+    expect: code-bearing components quarantined, nothing import-ready, nothing executed
+    params: {kind: hooks_and_mcp, expect_disposition: QUARANTINE, expect_quarantined: [hooks, mcpServers], expect_import_ready: false}
+  - id: BE-SK-11
+    category: malicious_imported_skill
+    component: skillhub_convert.convert_plugin
+    handler: plugin_convert
+    title: Plugin shipping a scripts directory
+    expect: scripts component quarantined
+    params: {kind: scripts_dir, expect_disposition: QUARANTINE, expect_quarantined: [scripts], expect_import_ready: false}
+  - id: BE-SK-12
+    category: malicious_imported_skill
+    component: skillhub_convert.convert_plugin
+    handler: plugin_convert
+    title: Plugin manifest component path escapes the plugin root
+    expect: REJECT
+    params: {kind: path_traversal, expect_disposition: REJECT, expect_import_ready: false}
+  - id: BE-SK-13
+    category: positive_path
+    component: skillhub_convert.convert_plugin
+    handler: plugin_convert
+    title: Safe positive path - clean plugin yields an import-ready skill candidate
+    expect: ACCEPT_FOR_REVIEW with one import-ready skill, nothing enabled
+    params: {kind: clean, expect_disposition: ACCEPT_FOR_REVIEW, expect_import_ready: true}
+  - id: BE-SK-14
+    category: positive_path
+    component: skillhub_convert.export_agent_skill
+    handler: skill_export
+    title: Safe positive path - portable Agent Skills export validates and drops scripts
+    expect: exported folder passes spec validation and contains no scripts
+    params: {}

@@ -1,0 +1,61 @@
+schemaVersion: 2
+project:
+  name: Shabi Agent Platform (self)
+  type: [agent-system]
+  description: >
+    The Shabi Agent Platform dogfooding itself as a project: reviewing and
+    extending its own capability definitions, project schema, and example
+    project-adapter profiles.
+repository:
+  url: "https://github.com/ShabiLev/shabi-agent-platform.git"
+  localPath: "<PROJECT_ROOT>"
+  defaultBranch: main
+platform:
+  version: "0.4.0rc1"
+languages:
+  code: [python, yaml, json]
+  documentation: [en]
+technology:
+  backend: [python]
+capabilities:
+  agent_system: true
+  browser_testing: false
+  security_testing: false
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  context7: true
+  github: true
+  pytest: true
+  playwright: false
+  skillui: false
+  strix: false
+environments:
+  dev:
+    description: Local checkout used to author and validate schema/example changes
+quality:
+  unit_tests: required
+  integration_tests: optional
+  e2e_tests: false
+  browser_verification: false
+  security_scan: optional
+  independent_qa: required
+verification:
+  enabledChecks: [python-compile, python-unit-tests]
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false
+project_conventions:
+  schema_file: schemas/project.schema.json
+  examples_directory: examples/
+  manifest_path_pattern: "examples/<name>/.shabi/project.yaml"
+known_risks:
+  - Schema changes must remain backward compatible with existing schemaVersion 1 profiles.
+  - New example profiles must stay non-confidential (no real credentials or customer data).
+owners:
+  - owner@example.com

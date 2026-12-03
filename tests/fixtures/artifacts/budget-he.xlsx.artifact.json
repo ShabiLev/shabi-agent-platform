@@ -1,0 +1,36 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "5cf56eeb904fa305d928e74cd0aa6258d4a09215f6041187e5cc928ddfafc084"
+  },
+  "direction": "rtl",
+  "format": "xlsx",
+  "kind": "spreadsheet",
+  "language": "he",
+  "path": "budget-he.xlsx",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "001f35569d03789facd55607b8b2f0391e3089b8e45ea20c9ab918482faa9151",
+    "tool_versions": {
+      "openpyxl": "3.1.5",
+      "python": "3.13.13",
+      "xlsxwriter": "3.3.1"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 5788,
+  "template": "data-workbook",
+  "title": "תקציב",
+  "validation": {
+    "not_verified": [
+      "visual_layout"
+    ],
+    "status": "PASS"
+  },
+  "version": 3,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

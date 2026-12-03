@@ -1,0 +1,76 @@
+id: marketing-growth
+version: 0.1.0
+summary: 'Draft: marketing planning, experiment design, SEO, analytics-reporting and conversion-optimization playbooks (no auto-publish, no invented metrics); live SEO or analytics data is user-supplied and the external source is evaluation-only.'
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- context7
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - marketing-growth
+  - marketing
+  - seo
+  - content-strategy
+  - campaign
+  - conversion
+  - copywriting
+agents:
+- product
+- technical-documentation
+skills:
+- documentation-accuracy-review
+- current-documentation
+- marketing-planning
+- experiment-design
+- seo-optimization
+- analytics-reporting
+- conversion-optimization
+workflows:
+- marketing-plan-draft
+gaps:
+- No live SEO or analytics platform is connected; rankings, search volumes and traffic data must be supplied by the user and are otherwise NOT_VERIFIED
+- coreyhaines31/marketingskills content is NOT_VERIFIED; evaluated only through the offline intake record (concept adopted, nothing installed, fetched or copied)
+risks:
+- 'Risk of deceptive claims or invented metrics: all metrics must come from user-provided data'
+- Never auto-publish, spam or send
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: marketing-plan-draft
+source_evidence:
+  origin: https://github.com/coreyhaines31/marketingskills (candidate, concept adopted, not imported)
+  license: unknown
+  verified: false
+  notes: The new SEO, analytics-reporting and conversion-optimization skills are independently authored in platform format; no text from the source was copied, fetched or installed. The source was evaluated only through the offline radar and intake record. Its license and content are NOT_VERIFIED here; the value in the snapshot is recorded below as a reported claim.
+  reported_license: MIT
+  license_evidence:
+    source: config/radar-snapshots/upstream-intake-v0.4.0.json (entry coreyhaines31-marketingskills); docs/release/v0.4.0/intake/upstream-sources.yaml
+    retrieved: '2026-11-28'
+    commit_sha: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+    origin: OFFLINE_SNAPSHOT
+    verified: false
+    note: Snapshot says license_spdx MIT, disposition adopt-concept, version v2.14.29. Not re-verified against the live repository and no LICENSE file was read here. If any text is ever copied, an MIT notice must be preserved.
+examples:
+- 'Select this pack for tasks tagged: marketing-growth, marketing, seo.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/marketing-growth.json
+  command: shabi packs exercise marketing-growth
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Growth or performance marketer experienced in SEO, analytics tracking and A/B test design, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/eval-run.schema.json",
+  "title": "Shabi Evaluation Run",
+  "type": "object",
+  "required": ["schemaVersion", "runId", "definitionId", "definitionVersion", "createdAt", "context", "status", "k", "metrics", "cases"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "runId": {"type": "string", "pattern": "^eval-[a-f0-9]{16}$"},
+    "definitionId": {"type": "string"},
+    "definitionVersion": {"type": "integer", "minimum": 1},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "context": {
+      "type": "object",
+      "required": ["project", "capabilityVersion", "harness", "model", "environment", "seed", "independence"],
+      "properties": {
+        "project": {"type": "string"}, "capabilityVersion": {"type": "string"},
+        "harness": {"type": "string"}, "model": {"type": "string"},
+        "environment": {"type": "string"}, "seed": {"type": "string"},
+        "independence": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "status": {"enum": ["PASSED", "FAILED", "NOT_VERIFIED"]},
+    "k": {"type": "integer", "minimum": 1},
+    "metrics": {
+      "type": "object", "required": ["passAt1", "passAtK", "passPowerK"],
+      "properties": {
+        "passAt1": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "passAtK": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "passPowerK": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }, "additionalProperties": false
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["caseId", "status", "attempts", "passes"],
+        "properties": {
+          "caseId": {"type": "string"}, "status": {"enum": ["PASSED", "FAILED", "NOT_VERIFIED"]},
+          "reason": {"type": "string"},
+          "attempts": {"type": "integer", "minimum": 0}, "passes": {"type": "integer", "minimum": 0},
+          "passAt1": {"type": "number", "minimum": 0, "maximum": 1},
+          "passAtK": {"type": "number", "minimum": 0, "maximum": 1},
+          "passPowerK": {"type": "number", "minimum": 0, "maximum": 1}
+        }, "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

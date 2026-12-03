@@ -1,0 +1,71 @@
+id: database-change
+version: 2
+description: >
+  Data-safety-first workflow for schema, migration, or data changes. Requires a
+  backup/rollback plan before any destructive change is executed, a preview
+  validation query before applying the change, and independent QA verification
+  of data integrity afterward.
+triggers:
+  - "A schema change, migration, or bulk data change is requested"
+  - "A stored procedure, index, or data structure needs to be altered"
+preconditions:
+  - "The current data model and affected tables/collections are understood"
+  - "A rollback path exists or is explicitly accepted as unavailable with sign-off"
+agents:
+  - shabi-conductor
+  - dba
+  - sql
+  - mongodb
+  - senior-qa
+skills:
+  - database-change-review
+  - risk-analysis
+  - sql-server-reporting
+  - mongodb-reporting
+  - data-integrity-testing
+  - regression-analysis
+tools:
+  - sqlcmd
+  - mongosh
+  - github
+steps:
+  - understand-data-model
+  - backup-and-rollback-plan
+  - change-design
+  - validation-query-preview
+  - performance-review
+  - implementation
+  - data-integrity-tests
+  - independent-qa
+  - final-evidence
+gates:
+  - backup-rollback-plan-confirmed
+  - validation-query-reviewed
+  - data-integrity-tests
+  - independent-qa
+failure_handling:
+  - "No destructive change (DROP, DELETE, TRUNCATE, migration that alters existing rows) is executed until backup-and-rollback-plan is confirmed; if a rollback path cannot be established, this is escalated to shabi-conductor before proceeding"
+  - "If the validation-query-preview shows unexpected row counts or affected scope, stop and return to change-design; do not implement against a preview that looks wrong"
+  - "If data-integrity-tests fail after implementation, execute the rollback plan immediately, then return to change-design"
+  - "If independent QA finds a data-integrity issue, treat it as blocking; roll back if the change is already applied to a shared environment"
+retry_policy: "Re-run validation-query-preview after any change-design revision; do not skip directly back to implementation without re-previewing."
+evidence:
+  - backup-rollback-plan-document
+  - validation-query-result
+  - performance-review-result
+  - data-integrity-test-result
+  - qa-verification-report
+outputs:
+  - "Backup and rollback plan document"
+  - "Change design (schema/migration/query definition)"
+  - "Validation query preview results"
+  - "Data integrity test results"
+  - "Independent QA verification report"
+definition_of_done:
+  - "Current data model and blast radius of the change are documented and understood"
+  - "Backup and rollback plan exists and was confirmed before any destructive change was executed"
+  - "Validation query preview was run and reviewed before applying the change to real data"
+  - "Performance impact of the change has been reviewed (index usage, query plan, lock/contention risk)"
+  - "Data integrity tests pass after implementation"
+  - "Independent QA (senior-qa, with dba/sql/mongodb as needed) has verified the change and produced a verification report"
+  - "Final evidence package assembled and attached to the change"

@@ -1,0 +1,45 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: tokview
+type:
+- cli
+purpose:
+- token-observability
+detect:
+  commands:
+  - tokview
+platform_required: false
+relevance:
+  tool_ids:
+  - tokview
+installation:
+  provider: manual
+risk:
+  level: medium
+permissions:
+  filesystem: scoped
+  network: allowed
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: EXPERIMENTAL
+  maturity: 'candidate: pending intake (intended pilot)'
+  capability: token-observability
+  license:
+    spdx: MIT
+    restriction: none
+  source_repository: https://github.com/chopratejas/tokview
+  version_policy: unknown
+  tested_version: null
+  locality: local
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities: []
+  write_capabilities: []
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  known_limitations:
+  - 'alpha: failure must not break platform execution'

@@ -1,0 +1,38 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "0fc6b0a6ec71df8bb3708ff145690379e27d6c939ae1c5420b8e8fa2b9e6cb14"
+  },
+  "direction": "rtl",
+  "format": "pdf",
+  "kind": "qa-report",
+  "language": "he",
+  "path": "report-he.pdf",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "5baaf606842e7db6e3b979a24bbc391b3c15e0524db3596a5abb570b9737b623",
+    "tool_versions": {
+      "PIL": "13.0.0",
+      "pypdf": "7.1.0",
+      "python": "3.13.13",
+      "reportlab": "5.1.0"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 45920,
+  "template": "qa-report",
+  "title": "דוח בדיקות",
+  "validation": {
+    "not_verified": [
+      "citations",
+      "visual_rendering"
+    ],
+    "status": "PASS"
+  },
+  "version": 1,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

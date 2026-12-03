@@ -1,0 +1,39 @@
+schemaVersion: 1
+project:
+  name: CHANGE_ME
+  type: [web]
+platform:
+  version: "0.4.0rc1"
+technology:
+  frontend: []
+  backend: []
+  database: []
+capabilities:
+  browser_testing: false
+  security_testing: false
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  context7: true
+  playwright: false
+  skillui: false
+  strix: false
+  github: true
+quality:
+  unit_tests: required
+  integration_tests: required
+  e2e_tests: optional
+  browser_verification: optional
+  security_scan: optional
+  independent_qa: required
+# Optional: select trusted ids from verification/registry.yaml. Never place commands here.
+verification:
+  enabledChecks: []
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false

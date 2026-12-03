@@ -1,0 +1,59 @@
+id: api-contract-change
+version: 1
+description: "Manages a change to an API's request/response schema or versioning from compatibility analysis through contract tests, consumer-impact check, and documentation update."
+triggers:
+  - "a change is proposed to an API's request/response schema, fields, or versioning"
+preconditions:
+  - "the current contract (schema/version) and its consumers are known or discoverable"
+  - "a contract test suite exists or can be created for the affected endpoints"
+agents:
+  - api-test-automation-engineer
+  - backend
+  - senior-qa
+skills:
+  - contract-testing
+  - api-testing
+  - change-management
+  - backend-development
+  - test-evidence-collection
+tools:
+  - postman
+  - newman
+  - curl
+  - context7
+steps:
+  - confirm-the-intended-contract-change
+  - backward-compatibility-analysis
+  - implementation
+  - contract-tests
+  - consumer-impact-check
+  - independent-qa
+  - documentation-update
+  - final-evidence
+parallelizable_steps:
+  - ["contract-tests", "consumer-impact-check"]
+gates:
+  - "a breaking change must be explicitly flagged and versioned; it cannot ship as a silent modification of an existing contract version"
+  - "contract tests must pass against both the new schema and any consumers still on a supported prior version"
+  - "documentation must be updated before the change is considered complete"
+failure_handling:
+  - "if backward-compatibility analysis finds a breaking change, require an explicit version bump and consumer migration note before implementation proceeds"
+  - "if contract tests fail, fix the implementation or the contract definition and re-run before independent QA"
+retry_policy: "re-run contract tests after each fix until green; unresolved consumer-impact conflicts are escalated for a versioning decision"
+evidence:
+  - "backward-compatibility analysis notes"
+  - "contract test results"
+  - "consumer-impact check findings"
+  - "independent QA sign-off"
+  - "updated API documentation diff"
+outputs:
+  - "updated API contract/schema"
+  - "updated API documentation"
+  - "contract test results"
+definition_of_done:
+  - "the intended contract change was explicitly confirmed and scoped before implementation"
+  - "backward-compatibility analysis was completed and any breaking change was versioned accordingly"
+  - "contract tests pass for the new schema and for any still-supported prior version"
+  - "consumer impact was checked and communicated where relevant"
+  - "independent QA signed off on the change"
+  - "API documentation was updated to reflect the new contract"

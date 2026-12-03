@@ -1,0 +1,7 @@
+retrying attempt 3 of 5 after TimeoutError at 2026-11-28T10:15:30+02:00
+retrying attempt 3 of 5 after TimeoutError at 2026-11-28T10:15:30+02:00
+retrying attempt 3 of 5 after TimeoutError at 2026-11-28T10:15:30+02:00
+retrying attempt 3 of 5 after TimeoutError at 2026-11-28T10:15:30+02:00
+retrying attempt 3 of 5 after TimeoutError at 2026-11-28T10:15:30+02:00
+    at com.example.billing.InvoiceService.total(InvoiceService.java:214)
+    at com.example.billing.InvoiceController.get(InvoiceController.java:58)

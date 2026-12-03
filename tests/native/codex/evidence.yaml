@@ -1,0 +1,47 @@
+harness: codex
+tested_version: 0.143.0
+date: '2026-12-01'
+result: PARTIAL
+scope: config_surface_only
+live_session: NOT_EXECUTED
+live_session_reason: requires operator opt-in and consumes paid model usage; not executed
+  by native_verify
+host:
+  os: Windows
+  os_release: '11'
+  machine: AMD64
+  python: 3.13.13
+checks:
+- id: version_probe
+  description: '`--version` exits 0 and prints a version'
+  result: PASS
+  detail: codex-cli 0.143.0
+- id: help_flags_present
+  description: '`--help` lists the flags our adapters/commands rely on'
+  result: PASS
+  detail: all 5 present
+- id: help_subcommands_present
+  description: '`--help` lists the subcommands relied upon'
+  result: PASS
+  detail: all 6 present
+- id: feature_listing
+  description: local feature listing reports required features enabled (no model call)
+  result: PASS
+  detail: 'required enabled: [''hooks'']'
+- id: adapter_hook_events_known
+  description: every hook event our adapter maps exists in the installed binary (names
+    only; not a live hook run)
+  result: PASS
+  detail: 8 events present
+- id: hook_payload_keys_known
+  description: hook settings/payload key names exist in the installed binary
+  result: PASS
+  detail: 3 keys present
+- id: artifact_paths_known
+  description: skill/instruction/settings paths our adapter targets exist in the installed
+    binary
+  result: PASS
+  detail: 5 paths present
+notes:
+- Probes are --version/--help/listing and static byte scans of the installed binary;
+  no session, no model call, no user configuration read.

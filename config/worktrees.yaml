@@ -1,0 +1,22 @@
+version: 1
+description: >
+  Git worktree isolation policy (workstream W2, spec D4). Data only. Worktrees are
+  created and removed ONLY by src/shabi_platform/engineering/worktrees.py, always
+  under a tool-owned state directory OUTSIDE the repository tree.
+max_concurrent_worktrees: 4
+branch_prefix: shabi/wt
+id_prefix: wt
+# The manifest lock is held across `git worktree add`, so N queued creates under load can wait
+# N x (git time). lock_wait_seconds must exceed the worst realistic queue (max_concurrent_worktrees
+# creates, each up to git_timeout_seconds under heavy CI/coverage load) and lock_stale_seconds must
+# stay above it so a live holder is never treated as crashed. (Root cause of an intermittent
+# "manifest lock busy" failure under parallel test load with coverage.)
+lock_stale_seconds: 600
+lock_wait_seconds: 240
+git_timeout_seconds: 120
+# A worktree/manifest in state "creating" older than this is treated as a crashed create.
+creating_stale_seconds: 300
+require_clean_source: true
+# Declarations a task may make about shared resources; two tasks declaring the same
+# value of the same kind are serialized (never run concurrently).
+conflict_kinds: [artifacts, ports, databases]

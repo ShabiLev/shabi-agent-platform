@@ -1,0 +1,6 @@
+platform:
+  default_path: "%USERPROFILE%/.shabi/platform"
+behavior:
+  evidence_required: true
+  current_docs_for_external_dependencies: true
+  independent_qa_for_substantial_changes: true

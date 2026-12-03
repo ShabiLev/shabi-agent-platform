@@ -1,0 +1,32 @@
+id: skillui
+type: [cli]
+purpose: [design-system-analysis, ui-consistency]
+detect:
+  commands: [skillui]
+platform_required: false
+relevance:
+  tool_ids: [skillui]
+risk:
+  level: low
+permissions:
+  filesystem: scoped
+  network: none
+  external_write: false
+evidence: [command]
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: CORE
+  maturity: stable
+  license: {spdx: NOASSERTION, restriction: none}
+  network_access: external
+  data_egress: user_directed
+  telemetry: unknown
+  persistent_storage: local
+  verification_status: NOT_VERIFIED
+  accepted_risk:
+    recorded: "2026-11-29"
+    expires: "2027-05-29"
+    covers: [telemetry, version_policy]
+    reason: "Grandfathered CORE primitive that predates tool governance: telemetry behaviour is not verified and no version is pinned because it is a user-installed system executable. It runs only when the project enables it, with read-only declared probes."
+    approval: PENDING_INDEPENDENT_REVIEW

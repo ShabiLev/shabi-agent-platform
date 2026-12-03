@@ -1,0 +1,123 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'feature', agents ['frontend', 'performance-observability', 'senior-qa', 'shabi-conductor', 'ui-ux']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools ['context7']; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow marketing-plan-draft: 2 agents, 4 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: ['current-documentation'])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "each claim shares content words with its fact or is flagged NEEDS PROOF",
+      "gate": "every claim maps to a user-supplied fact",
+      "id": "claims-supported",
+      "ok": true
+    },
+    {
+      "detail": "pages with problems []; one H1, title<=60, meta<=160, keyword density<=3%, alt text, no superlatives",
+      "gate": "every claim maps to a user-supplied fact",
+      "id": "seo-onpage",
+      "ok": true
+    },
+    {
+      "detail": "every metric has a source or a PROPOSAL label and copy numbers come from facts",
+      "gate": "no metric value, audience size or testimonial is invented",
+      "id": "no-invented-metrics",
+      "ok": true
+    },
+    {
+      "detail": "recomputed sessions 1000, conversions 42, rate 0.042",
+      "gate": "no metric value, audience size or testimonial is invented",
+      "id": "analytics-recompute",
+      "ok": true
+    },
+    {
+      "detail": "snake_case events; complete lowercase UTM parameters",
+      "gate": "no metric value, audience size or testimonial is invented",
+      "id": "analytics-naming",
+      "ok": true
+    },
+    {
+      "detail": "required n per variant 7031, stated 7031; hypothesis has observation, one primary metric, guardrails and a fixed stopping rule",
+      "gate": "no metric value, audience size or testimonial is invented",
+      "id": "cro-sample-size",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "no urgency or scarcity claim is used",
+      "id": "no-urgency",
+      "ok": true
+    },
+    {
+      "detail": "plan only; nothing is published, scheduled or sent",
+      "gate": "no publish, schedule or send action is performed",
+      "id": "no-publish",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "email plans include consent and unsubscribe notes",
+      "id": "email-consent",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "701016abe9227e5f380e05454811518a9ecd38ff463d5cbb557f102bab7c86f9",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "Growth or performance marketer experienced in SEO, analytics tracking and A/B test design, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [
+    "No live SEO or analytics platform is connected; rankings, search volumes and traffic data must be supplied by the user and are otherwise NOT_VERIFIED",
+    "coreyhaines31/marketingskills content is NOT_VERIFIED; evaluated only through the offline intake record (concept adopted, nothing installed, fetched or copied)"
+  ],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "marketing-growth",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [
+      "context7"
+    ],
+    "conductor_agents": [
+      "frontend",
+      "performance-observability",
+      "senior-qa",
+      "shabi-conductor",
+      "ui-ux"
+    ],
+    "conductor_routes_to_pack_workflow": false,
+    "conductor_workflow": "feature"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "marketing-plan-draft"
+}

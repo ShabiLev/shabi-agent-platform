@@ -1,0 +1,12 @@
+id: fixture-form
+version: 1
+description: Fill the form, click the button and read the greeting.
+target:
+  dir: site
+steps:
+  - {action: goto, path: /form.html}
+  - {action: fill, selector: "#name", value: Ada}
+  - {action: click, selector: "#go"}
+  - {action: expect_text, selector: "#out", text: Hello Ada}
+checks:
+  accessibility: true

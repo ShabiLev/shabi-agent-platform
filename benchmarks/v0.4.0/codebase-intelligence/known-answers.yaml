@@ -1,0 +1,40 @@
+# Known-answer tasks for the synthetic benchmark fixtures (P2-11-02). Answers were written by hand from the fixture text, NOT
+# produced by the selector that is scored against them. Paths are relative to fixtures/<shape>/. Offline estimate only: this
+# scores file-retrieval correctness, not agent answers; live results remain NOT_VERIFIED (see manifest.yaml).
+schemaVersion: 1
+label: offline-estimate
+# category -> {task, term (whole identifier), kind: hits|tests|chain, expected_files, [chain]}
+shapes:
+  legacy-csharp:
+    exts: [.cs]
+    categories:
+      locate-feature: {task: Locate where the order total is computed, term: ComputeTotal, kind: hits, expected_files: [Orders/OrderController.cs, Orders/OrderService.cs]}
+      caller-callee: {task: Who calls LoadLines, term: LoadLines, kind: hits, expected_files: [Orders/OrderRepository.cs, Orders/OrderService.cs]}
+      ui-service-dal: {task: Trace controller to repository, kind: chain, chain: [GetOrderTotal, ComputeTotal, LoadLines], expected_files: [Orders/OrderController.cs, Orders/OrderRepository.cs, Orders/OrderService.cs]}
+      change-impact: {task: Impact of changing LoadLines, term: LoadLines, kind: hits, expected_files: [Orders/OrderRepository.cs, Orders/OrderService.cs]}
+      root-cause: {task: Why might the total be wrong (Price used), term: Price, kind: hits, expected_files: [Orders/OrderRepository.cs, Orders/OrderService.cs]}
+      symbol-lookup: {task: Find OrderLine, term: OrderLine, kind: hits, expected_files: [Orders/OrderRepository.cs]}
+      safe-refactor-plan: {task: Plan a refactor of ComputeTotal, term: ComputeTotal, kind: hits, expected_files: [Orders/OrderController.cs, Orders/OrderService.cs]}
+      test-impact: {task: Which tests exercise ComputeTotal (the fixture has none), term: ComputeTotal, kind: tests, expected_files: []}
+  react-typescript:
+    exts: [.ts, .tsx]
+    categories:
+      locate-feature: {task: Locate where items are fetched, term: fetchItems, kind: hits, expected_files: [src/ItemList.tsx, src/api.ts]}
+      caller-callee: {task: Who calls fetchItems, term: fetchItems, kind: hits, expected_files: [src/ItemList.tsx, src/api.ts]}
+      ui-service-dal: {task: Trace component to api, kind: chain, chain: [ItemList, fetchItems], expected_files: [src/ItemList.tsx, src/api.ts]}
+      change-impact: {task: Impact of changing the Item type, term: Item, kind: hits, expected_files: [src/ItemList.tsx, src/api.ts]}
+      root-cause: {task: Where is the network call made, term: fetch, kind: hits, expected_files: [src/api.ts]}
+      symbol-lookup: {task: Find ItemList, term: ItemList, kind: hits, expected_files: [src/ItemList.tsx]}
+      safe-refactor-plan: {task: Plan a refactor of fetchItems, term: fetchItems, kind: hits, expected_files: [src/ItemList.tsx, src/api.ts]}
+      test-impact: {task: Which tests exercise fetchItems (the fixture has none), term: fetchItems, kind: tests, expected_files: []}
+  python-api:
+    exts: [.py]
+    categories:
+      locate-feature: {task: Locate the order total route, term: get_order_total, kind: hits, expected_files: [app/routes.py]}
+      caller-callee: {task: Who calls compute_total, term: compute_total, kind: hits, expected_files: [app/routes.py, app/service.py, checks/sample_total_check.py]}
+      ui-service-dal: {task: Trace route to data, kind: chain, chain: [get_order_total, compute_total, LINES], expected_files: [app/routes.py, app/service.py]}
+      change-impact: {task: Impact of changing LINES, term: LINES, kind: hits, expected_files: [app/service.py]}
+      root-cause: {task: Why might the total be wrong (qty used), term: qty, kind: hits, expected_files: [app/service.py]}
+      symbol-lookup: {task: Find LINES, term: LINES, kind: hits, expected_files: [app/service.py]}
+      safe-refactor-plan: {task: Plan a refactor of compute_total, term: compute_total, kind: hits, expected_files: [app/routes.py, app/service.py, checks/sample_total_check.py]}
+      test-impact: {task: Which checks exercise compute_total, term: compute_total, kind: tests, expected_files: [checks/sample_total_check.py]}

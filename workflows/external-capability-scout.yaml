@@ -1,0 +1,45 @@
+id: external-capability-scout
+version: 1
+description: Manual, offline-first discovery of external capabilities. Runs on the approved local snapshot by default (shabi radar scan), checks sources against the allowlist, licence and recorded intake dispositions, classifies and compares candidates, reports capability gaps and stages candidate records. It never installs, activates, writes into agents/ or .claude/, or promotes anything automatically.
+triggers:
+- a periodic or ad-hoc review of upstream capabilities (skills, MCP servers, plugins, tools) is requested
+- a possible capability gap or an upstream rename, deprecation or licence change must be checked
+preconditions:
+- the offline radar snapshot exists, or the operator explicitly opts in to --online read-only discovery
+- no credentials are required and no scheduled job is installed without operator approval
+agents:
+- agent-system-architect
+- security
+skills:
+- source-provenance-research
+- security-review
+tools: []
+steps:
+- run-shabi-radar-scan-on-the-local-snapshot
+- fetch-only-allowlisted-sources-with-rate-bounds-and-cache
+- check-licence-and-recorded-intake-disposition
+- classify-and-compare-against-existing-registries
+- produce-the-capability-gap-report
+- stage-candidate-records-as-discovered
+- manual-independent-review-and-approval-outside-the-scout
+parallelizable_steps: []
+gates:
+- offline snapshot data is marked STALE and the scan states that no live check was made
+- every candidate carries url, pinned ref, licence and date, or is recorded as UNAVAILABLE or NOT_VERIFIED
+- candidate activation stays NONE; approval needs a different reviewer with a verified token
+- nothing is written into agents/, skills/, tools/ or .claude/ by the scout
+failure_handling:
+- if a source is unreachable or renamed record it as UNAVAILABLE or WATCH and continue
+- never retry with credentials or widen the allowlist automatically
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- radar scan output with the snapshot hash and STALE marking
+- capability gap report
+- candidate records from the hash-chained store
+outputs:
+- radar scan report
+- capability gap report
+- staged candidate records
+definition_of_done:
+- the scan completed on the local snapshot and its report states what was not verified
+- every candidate has a recommended status and no activation

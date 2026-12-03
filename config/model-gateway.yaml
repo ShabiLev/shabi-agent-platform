@@ -1,0 +1,36 @@
+version: 1
+description: >
+  Operational model-gateway configuration (src/shabi_platform/gateway_client.py). EVERYTHING IS DISABLED: no provider is configured, no endpoint is
+  contacted and no credential is read until the operator enables a provider here AND exports its credential in the named environment variable.
+  Only the environment-variable NAME is stored here, never a secret. Real-provider use needs the owner's explicit provider choice and spend
+  ceiling (owner action B3); nothing in this repository has contacted a real provider, and this file is NOT evidence that one works.
+# Local, client-side, fail-closed limits (per process; set ledger_path to persist the totals across runs). A limit on cost needs a configured
+# price for the model, otherwise the request is refused because its cost cannot be bounded. These limits are NOT a provider-side or
+# distributed budget: another process, another tool or the same API key used elsewhere bypasses them. A provider console budget is a separate
+# control and is not demonstrated here to be a hard enforcement boundary.
+budget:
+  max_requests: 20
+  max_total_tokens: 200000
+  max_cost_usd: 5.0
+  max_cost_per_request_usd: 1.0
+providers:
+  gateway_example:
+    enabled: false
+    description: Template only. Copy, then set base_url, allowed_hosts, models and (for cost limits) pricing.
+    protocol: openai-chat            # POST <base_url>/v1/chat/completions, GET <base_url>/v1/models
+    base_url: null                   # https://<host>[/prefix]; plain http only for an explicitly allowed loopback host
+    allowed_hosts: []                # exact host names; the endpoint host must be listed
+    allow_loopback: false
+    credential_env: SHABI_GATEWAY_API_KEY
+    models: []                       # allowlist of model ids that may be requested
+    timeout_seconds: 30
+    total_timeout_seconds: 120
+    max_retries: 2
+    backoff_seconds: 1.0
+    max_request_bytes: 200000
+    max_response_bytes: 1000000
+    max_output_tokens: 4096
+    allowed_data_classifications: [PUBLIC, INTERNAL]   # CONFIDENTIAL and above are never sent unless the operator lists them here
+    on_secret: block                 # block | redact: secret-shaped content in a request
+    fallback: []                     # ordered provider names; each fallback must ALSO pass policy (a caller-supplied decide) to be tried
+    pricing: {}                      # {model: {input_per_mtok_usd: N, output_per_mtok_usd: N}}

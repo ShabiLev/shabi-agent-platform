@@ -1,0 +1,86 @@
+id: release
+version: 2
+description: >
+  Release readiness workflow covering scope confirmation, versioning, full test
+  suite execution, independent QA and security validation, the optional
+  independent FlowProof gate, and a git/PR/CI loop that never skips hooks or
+  bypasses CI, through to post-release verification.
+triggers:
+  - "A release, deployment, or version publish is requested"
+  - "A set of feature/bug-fix work is ready to be packaged for release"
+preconditions:
+  - "Scope of the release is confirmed and frozen before versioning begins"
+agents:
+  - shabi-conductor
+  - release-manager
+  - senior-qa
+  - security
+skills:
+  - release-gating
+  - change-management
+  - security-review
+  - regression-analysis
+  - release-validation
+tools:
+  - github
+  - playwright
+  - strix
+  - skillui
+  - sbom
+steps:
+  - scope-confirmation
+  - version-update
+  - changelog-and-release-notes
+  - full-test-suite
+  - independent-qa
+  - browser-or-mobile-validation-if-applicable
+  - security-validation
+  - flowproof-if-enabled
+  - git-status-check
+  - commit-push-pr
+  - ci-validation-loop
+  - merge
+  - post-release-verification
+parallelizable_steps:
+  - ["independent-qa", "security-validation"]
+gates:
+  - release:version_update
+  - release:changelog
+  - full-test-suite
+  - independent-qa
+  - security-scan
+  - release:pull_request
+  - release:ci_green
+  - release:post_release_verification
+failure_handling:
+  - "If scope changes after scope-confirmation, restart from scope-confirmation rather than silently expanding the release"
+  - "If the full test suite fails, return to the originating feature/bug-fix workflow to fix the root cause; do not proceed to independent QA on a red suite"
+  - "If independent QA (release-authority decision) finds a blocking defect, the release is held; return to implementation and re-run affected steps before re-attempting release"
+  - "FlowProof, when enabled, is an independent external gate and is never trusted, simulated, or marked passing by this workflow itself; only FlowProof's own result may satisfy that gate"
+  - "If git-status-check finds unexpected or unintended changes, resolve them before committing; never commit unrelated or unreviewed changes"
+  - "If CI fails after push: inspect the failure, fix the root cause, re-test locally, and re-push; repeat until CI is green. Never skip hooks (--no-verify) or bypass CI checks to force a merge"
+  - "If post-release verification fails, treat the release as not done; roll back or hotfix per the incident workflow as appropriate"
+retry_policy: "Loop ci-validation-loop (inspect failure, fix root cause, re-test, re-push) until CI is green; escalate to shabi-conductor after three consecutive CI failures on the same issue."
+evidence:
+  - full-test-suite-result
+  - qa-verification-report
+  - security-scan-result
+  - flowproof-result-if-enabled
+  - ci-run-result
+  - post-release-verification-result
+outputs:
+  - "Confirmed and frozen release scope"
+  - "Version bump and changelog/release notes"
+  - "Full test suite results"
+  - "Independent QA and security validation reports"
+  - "Merged pull request with green CI"
+  - "Post-release verification result"
+definition_of_done:
+  - "Release scope is confirmed and was not silently expanded during the workflow"
+  - "Version is updated and changelog/release notes are written"
+  - "Full automated test suite passes"
+  - "Independent QA (senior-qa) has verified the release candidate and produced a verification report; a developer or automated 'tests pass' claim is never treated as sufficient on its own"
+  - "Security validation has run and any findings are resolved or explicitly accepted"
+  - "If FlowProof is enabled for the project, it has independently gated the release; this workflow does not simulate or assume its result"
+  - "Git status is clean and intentional; PR is raised and CI is green without skipped hooks or bypassed checks"
+  - "Change is merged and post-release verification confirms the release behaves as expected in the target environment"

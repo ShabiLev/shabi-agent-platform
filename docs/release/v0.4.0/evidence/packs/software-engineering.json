@@ -1,0 +1,95 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'feature', agents ['frontend', 'senior-qa', 'shabi-conductor', 'ui-ux']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools ['context7']; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow requirements-to-tdd: 3 agents, 5 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: [])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "2 requirements",
+      "gate": "every requirement has an ID and at least one acceptance criterion",
+      "id": "req-ids",
+      "ok": true
+    },
+    {
+      "detail": "tdd_evidence status VALID []",
+      "gate": "every new test has captured RED evidence",
+      "id": "red-green",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "the code reviewer is a different identity than the author",
+      "id": "reviewer-differs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "no existing test was weakened, skipped or deleted",
+      "id": "no-weakening",
+      "ok": true
+    },
+    {
+      "detail": "unresolved: []",
+      "gate": "unresolved open questions block implementation",
+      "id": "open-questions",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "c9b80f126aef7eb8dadc9f64545967a07733bc39260b6203c63bb4213cc1a3f9",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "Senior software engineer or engineering manager with production TDD and code-review experience, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "software-engineering",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [
+      "context7"
+    ],
+    "conductor_agents": [
+      "frontend",
+      "senior-qa",
+      "shabi-conductor",
+      "ui-ux"
+    ],
+    "conductor_routes_to_pack_workflow": false,
+    "conductor_workflow": "feature"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "requirements-to-tdd"
+}

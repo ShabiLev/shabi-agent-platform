@@ -1,0 +1,97 @@
+version: 1
+description: >
+  Registry-driven governance constants for v0.4.0 (data classification, trust
+  tiers, memory precedence, compression policy, model routing). Changing
+  behavior means editing this file, never adding vendor branches in Python.
+data_classification:
+  order: [PUBLIC, PRIVATE_PERSONAL, INTERNAL, CONFIDENTIAL, PRODUCTION_SENSITIVE, SECRET]
+  default: CONFIDENTIAL          # unknown/absent classification fails closed
+  egress_sensitive_from: INTERNAL # project_content egress is denied at or above this level
+trust_tiers:
+  order: [BLOCKED, EXPERIMENTAL, PILOT, VERIFIED, CORE]
+  default_allowed:
+    corporate: [CORE, VERIFIED]
+    private: [CORE, VERIFIED, PILOT, EXPERIMENTAL]
+  require_project_opt_in: [PILOT, EXPERIMENTAL]
+memory_precedence:
+  - user_instruction
+  - repository_source
+  - project_adapter
+  - canonical_registries
+  - approved_runtime_knowledge
+  - external_code_index
+  - external_memory
+  - unverified_observation
+compression:
+  default_mode: "off"
+  modes: ["off", lossless, lossy_low_risk]
+  bypass_classes:
+    - user_instruction
+    - policy
+    - code_under_review
+    - security_evidence
+    - release_evidence
+    - financial_reconciliation
+    - sql_validation_count
+    - mongo_reconciliation
+    - migration_validation
+    - destructive_preview
+    - stack_trace
+    - secret
+    - hash_or_signature
+    - test_failure
+  allowed_classes: [repetitive_log, json_list, search_result, duplicate_output, historical_tool_output]
+  # payload classes a plan evaluates (plan_context_policy); every class is decided by compression_decision
+  plan_context_classes: [user_instruction, policy, code_under_review, security_evidence, release_evidence, test_failure, stack_trace, repetitive_log, json_list, search_result, historical_tool_output]
+model_routing:
+  tiers: [economy, standard, high-reasoning, specialist]
+  tier_rank: {economy: 0, standard: 1, specialist: 2, high-reasoning: 3}
+  high_risk_min_tier: high-reasoning
+  tier_for_risk: {low: economy, medium: standard, high: high-reasoning}  # minimum tier a plan of that risk requests
+  denied_provider_kinds: [web_cookie, unknown]
+  allowed_provider_kinds: [api, local, self_hosted, gateway]
+  # Minimum tier for an explicit reasoning requirement (spec 15: reasoning requirement is evaluated and recorded).
+  reasoning_levels: {low: economy, standard: standard, high: high-reasoning}
+  # Provider fact policy (spec 15: region / retention / training-use). Fail closed: under the corporate profile an UNKNOWN
+  # or unapproved value is DENY. The project may replace the lists via model_routing.allowed_regions /
+  # allowed_retention / allowed_training_use; the defaults approve NO region (a corporate project must declare its
+  # approved regions) and only zero/short retention and no-training use.
+  fact_policy:
+    not_applicable_kinds: [local]
+    unknown_values: [unknown, unspecified, none_declared, n/a]
+    corporate:
+      allowed_regions: []
+      allowed_retention: [zero, none, zero_retention, ephemeral, 30d]
+      allowed_training_use: [none, no_training, no-training, opt_out_default, contractually_excluded]
+# Plan-time context/time budgets (W4b). Estimates use the local chars/4 estimator; NOT enforced at runtime.
+budgets:
+  default:
+    max_context_tokens_loaded_now: 30000
+    max_tokens_per_task: 400000
+    max_wall_clock_seconds: 3600
+    on_violation: warn
+  by_risk:
+    high: {max_wall_clock_seconds: 7200}
+# Read-only probe policy (P1-I-05). Applies to EVERY tool tier, including CORE/ungoverned tools: detect/version/health/
+# smoke/verify probes may only observe. Fail closed: a probe argv that matches any rule is refused (state BLOCKED)
+# and never executed.
+probe_policy:
+  # ALLOWLIST (round 8): argv[1:] must be EXACTLY one of these, or an exact per-tool `probe:` shape declared in the tool
+  # YAML that passes the stricter declared-shape check (no path-like / '=' / glued short-flag values, no script files, no
+  # config/install/download/run verbs). The deny lists below remain as defence in depth for declared shapes.
+  allowed_args: ["--version", "-V", "-v", "version", "--help", "-h", "help"]
+  # Round 9: a per-tool `probe:` map may only use these keys, and EVERY token of a declared argv must be in this POSITIVE allowlist
+  # (so `clean`, `reset`, `gc`, `deploy`, `--force`, `--yes`, `-m http.server`, `-`, `--exec-path`, `--server` are refused).
+  declared_probe_keys: [version, health, smoke, detect]
+  declared_allowed_tokens: ["--version", "-V", "-v", "version", "--help", "-h", "help", "-?", "/?", doctor, status, "--check", ping, list, ls, info]
+  deny_metachars: ["|", "&", ";", ">", "<", "`", "$(", "${", "\n", "\r", "^"]
+  deny_verbs: [install, uninstall, add, remove, rm, del, delete, erase, rmdir, rd, drop, truncate, write, set, put, post,
+               patch, push, pull, clone, apply, create, mkdir, touch, move, mv, copy, cp, rename, update, upgrade, init,
+               edit, kill, stop, start, restart, format, chmod, chown, exec, run, eval, tee, dd]
+  deny_flags: ["-o", "--output", "--out", "--outfile", "--output-file", "--write", "--save", "--log-file", "--logfile"]
+  deny_executables: [sh, bash, zsh, dash, ksh, fish, cmd, powershell, pwsh, wscript, cscript, mshta, env, xargs, sudo, runas]
+  deny_inline_code_flags: ["-c", "-e", "-command", "-encodedcommand", "--eval", "--command", "/c", "/k", "-r", "-x", "-p"]
+  # HOME/USERPROFILE/APPDATA/LOCALAPPDATA/XDG_* are deliberately NOT here: probes get an empty temp home.
+  env_allowlist: [PATH, PATHEXT, SYSTEMROOT, SYSTEMDRIVE, COMSPEC, WINDIR, TEMP, TMP, TMPDIR, PROGRAMFILES,
+                  "PROGRAMFILES(X86)", PROGRAMDATA, LANG, LC_ALL, JAVA_HOME, ANDROID_HOME, ANDROID_SDK_ROOT, NODE_PATH, VIRTUAL_ENV]
+  env_extra: {CI: "1", NO_COLOR: "1", GIT_OPTIONAL_LOCKS: "0", GIT_TERMINAL_PROMPT: "0", NO_UPDATE_NOTIFIER: "1", PYTHONDONTWRITEBYTECODE: "1"}

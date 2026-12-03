@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/runtime-event.schema.json",
+  "title": "Shabi Runtime Event",
+  "type": "object",
+  "required": ["schema_version", "event_id", "event_type", "session_id", "project_namespace", "timestamp", "payload", "metadata", "project_adapter", "task_id", "harness", "source", "evidence_refs", "status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "event_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "event_type": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"},
+    "session_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "project_namespace": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "payload": {"type": "object"},
+    "metadata": {"type": "object"}
+    ,"project_adapter": {"type": "string"}
+    ,"task_id": {"type": "string"}
+    ,"harness": {"type": "string"}
+    ,"source": {"type": "string"}
+    ,"evidence_refs": {"type": "array", "items": {"type": "string"}}
+    ,"status": {"type": "string"}
+  },
+  "additionalProperties": false
+}

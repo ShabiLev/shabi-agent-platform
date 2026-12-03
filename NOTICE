@@ -1,0 +1,18 @@
+Shabi Agent Platform
+Copyright 2026 Shabi Levanda
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes third-party material distributed in this repository under its own licence:
+
+  axe-core 4.14.0 (tests/browser/vendor/axe.min.js)
+    Copyright (c) 2015 - 2026 Deque Systems, Inc.
+    Licensed under the Mozilla Public License, version 2.0. The file is vendored unmodified, is used only by the browser tests and is not part
+    of the installed package. Its LICENSE, LICENSE-3RD-PARTY.txt and NOTICE stay beside it in tests/browser/vendor/ and govern that file;
+    the Apache-2.0 licence of this project does not apply to it. Source: https://github.com/dequelabs/axe-core
+
+Runtime and optional dependencies (for example PyYAML, jsonschema, cryptography and the optional document/browser libraries) are installed
+separately by the user from their own distributions under their own licences; they are not copied into this repository. See
+docs/THIRD_PARTY_LICENSES.md and docs/legal/THIRD_PARTY_INVENTORY.csv.
+
+Names of third-party projects mentioned in the documentation are trademarks of their respective owners; no endorsement is implied.

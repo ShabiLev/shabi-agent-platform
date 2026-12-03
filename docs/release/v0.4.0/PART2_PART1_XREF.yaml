@@ -1,0 +1,549 @@
+# CURATED Part II -> Part I cross-reference (P1-I-01). Hand-maintained; NOT generated from backlog evidence.
+# Derived by reading Part II (spec sections 0-50) against the Part I sections (A-S) and the backlog titles/acceptance.
+# relation: duplicates = Part II re-states the Part I requirement (one implementation must satisfy both);
+#           refines    = Part II adds detail/acceptance to the Part I requirement.
+# shared_artifact: repo file implementing/documenting the overlap. shared_terms: identifiers that appear in that file and
+# (at least one) in the title+acceptance of BOTH linked items. tests/test_round12_curated_xref.py fails if a link is removed,
+# a shared_artifact vanishes, or a term stops matching. Every Part II id is either linked or listed under standalone with a reason.
+schema: shabi-part2-part1-xref/2
+curated: true
+# Status reconciliation (round 14). A linked pair where one side is VERIFIED and the other is PARTIAL / NOT_STARTED / IMPLEMENTED_NOT_VERIFIED is
+# only allowed when it is listed here with a REASON read from the two backlog acceptances. resolution `scope_disjoint` is legal only for a
+# `refines` link and states why the unmet side's remaining clause is NOT part of the verified side's acceptance (nothing is promoted or
+# downgraded to make the matrix agree). A `duplicates` link can never be scope_disjoint: both items must carry the same status, so those
+# conflicts are fixed by verifying (or re-opening) the items, not listed. tests/test_round12_curated_xref.py requires this mapping to equal
+# the actual set of conflicts, so an entry must be deleted when the unmet side is verified.
+status_reconciliations:
+  P1-I-04|P2-13-01:
+    resolution: scope_disjoint
+    reason: >-
+      P1-I-04 acceptance is bypass of compression for critical classes plus source verification of index claims, both independently verified;
+      P2-13-01 adds probe-corpus breadth and plausible-but-different detection, which P1-I-04 does not state. The unmet probe breadth is
+      tracked on P2-13-01 (PARTIAL) and is not a clause of P1-I-04.
+  P2-4-01|P1-R-04:
+    resolution: scope_disjoint
+    reason: >-
+      P2-4-01 acceptance is that TOOL_GOVERNANCE.md and CONTEXT_INTELLIGENCE.md describe the seven invariants (verified); P1-R-04 is unmet only
+      because VERSION, pyproject, README and CHANGELOG are bumped at release time, which no clause of P2-4-01 requires.
+  P2-41-01|P1-R-04:
+    resolution: scope_disjoint
+    reason: >-
+      P2-41-01 acceptance is that each listed doc describes the v0.4.0 features accurately (doc test, verified). P1-R-04 additionally requires the
+      version metadata to be synchronized, which is deferred to the release-time bump; the doc-content part is satisfied and the version part is
+      outside P2-41-01. Relation corrected from duplicates to refines for this reason.
+# Round 15: the 14 links that were labelled `duplicates` although the Part II item adds a clause beyond the Part I acceptance (a pilot, a live
+# run, an independent verdict, an activation decision). Each is a `refines` link; the reason names the extra clause. tests/test_round12_curated_xref.py
+# requires every entry here to be a refines link and a `duplicates` link to never join items with different statuses.
+relation_rationale:
+  P1-N-12|P2-12.1-01: >-
+    P1-N-12 requires a disposition record (pinned ref, licence, date, decision) for the Headroom/TokView upstreams, which exists and is verified; P2-12.1-01 additionally requires the pilot pre-checks (advisory review incl. CCR exposure, pin, local security check), which need the external pilot (B1). Disposition is a subset of the pilot clause set.
+  P1-N-13|P2-17-01: >-
+    P1-N-13 is the disposition record for LiteLLM/OmniRoute (verified); P2-17-01 additionally requires digest pin plus signature verification evidence, which needs gateway credentials and a pilot (B3). The prohibited-version denial is implemented and tested; the pin evidence is the external clause.
+  P1-N-16|P2-22-01: >-
+    P1-N-16 is the disposition of OpenMontage (verified, decision: candidate, disabled); P2-22-01 is the optional media tool/workflow definition that stays CANDIDATE_DISABLED by decision, so it is intentionally not activated; the disposition does not require activation.
+  P1-R-01|P2-38-01: >-
+    P1-R-01 requires each test layer to have an automated test or a documented NOT VERIFIED (verified, Linux layer documented NOT VERIFIED); P2-38-01 requires every layer to map to named executed test files, and its Linux layer needs a Linux runner (B6).
+  P2-38-02|P1-C-03: >-
+    P2-38-02 acceptance is a diff review of tests/ against the base showing additions or justified edits only (verified); P1-C-03 additionally requires the full suite green at the exact head, which is not yet satisfied (recorded failures were environmental flakes, hosted CI blocked by B6). The diff-review clause is a subset of P1-C-03.
+  P1-R-03|P2-44-01: >-
+    P1-R-03 requires distinct deterministic and optional-pilot jobs (verified); P2-44-01 additionally requires pinned actions and packages and exact-head CI. Actions are now SHA-pinned (tests/test_round15_workflow_pins.py); package pinning needs a Linux-resolved lock and hosted CI evidence (B6).
+  P1-S-03|P2-47-01: >-
+    P1-S-03 requires the validator to refuse GO when any mandatory item is incomplete (verified); P2-47-01 requires the actual independent verdict record for the candidate SHA, which only a distinct independent reviewer or the owner can produce (B5).
+  P1-I-05|P2-7-01: >-
+    P1-I-05 requires introspection to run only declared read-only probes and never alter policy (verified); P2-7-01 additionally requires live introspection of a real MCP server, which needs an owner-approved isolated pilot (B1).
+  P1-N-10|P2-8.1-01: >-
+    P1-N-10 is the disposition record for codebase-memory-mcp and serena (verified); P2-8.1-01 additionally requires the pinned version and checksum plus install-effect inspection from a real pilot (B1).
+  P1-N-10|P2-8.2-01: >-
+    P1-N-10 is the disposition record (verified); P2-8.2-01 additionally requires a live forbidden-edit rejection against a running Serena pilot with read_only=true as the default (B1).
+  P1-N-11|P2-8.3-01: >-
+    P1-N-11 is the disposition record for Graft/Repomix (verified); P2-8.3-01 keeps Graft EXPERIMENTAL and CANDIDATE_DISABLED by decision, so the disposition does not require activation.
+  P1-N-11|P2-8.4-01: >-
+    P1-N-11 is the disposition record (verified); P2-8.4-01 additionally requires a pilot of Repomix with the security scan flag asserted on a real run (B1).
+  P1-R-04|P2-42-01: >-
+    Both are unmet (PARTIAL and NOT_STARTED) because the version bump is staged at release time; P1-R-04 also covers the docs updates that are done, so P2-42-01, the synchronized bump, is the remaining clause of P1-R-04.
+  P1-R-05|P2-43-01: >-
+    Both are unmet: P1-R-05 awaits an independent full-diff review (B5); P2-43-01 additionally requires a clean diff --check and a secret scan record at the exact candidate.
+links:
+  P2-0-01:
+  - part1: P1-B-01
+    relation: refines
+    shared_artifact: src/shabi_platform/phase0.py
+    shared_terms: [remote, branch]
+  P2-0-02:
+  - part1: P1-B-02
+    relation: duplicates
+    shared_artifact: src/shabi_platform/capability_scout.py
+    shared_terms: [overlap, 'pr #3']
+  P2-1-02:
+  - part1: P1-A-02
+    relation: refines
+    shared_artifact: src/shabi_platform/core.py
+    shared_terms: [adapter]
+  - part1: P1-A-03
+    relation: refines
+    shared_artifact: src/shabi_platform/routing.py
+    shared_terms: [registr]
+  P2-1-03:
+  - part1: P1-A-03
+    relation: duplicates
+    shared_artifact: src/shabi_platform/routing.py
+    shared_terms: [vendor]
+  P2-10-01:
+  - part1: P1-I-06
+    relation: duplicates
+    shared_artifact: src/shabi_platform/observability/tokens.py
+    shared_terms: [provider, cache, reasoning]
+  P2-10-02:
+  - part1: P1-I-06
+    relation: duplicates
+    shared_artifact: src/shabi_platform/observability/tokens.py
+    shared_terms: [estimate, unavailable, estimated]
+  P2-10.1-01:
+  - part1: P1-N-12
+    relation: duplicates
+    shared_artifact: src/shabi_platform/tokview_adapter.py
+    shared_terms: [tokview]
+  P2-11-01:
+  - part1: P1-B-04
+    relation: refines
+    shared_artifact: src/shabi_platform/benchmark_ab.py
+    shared_terms: [fixture]
+  - part1: P1-Q-02
+    relation: refines
+    shared_artifact: src/shabi_platform/benchmark_ab.py
+    shared_terms: [fixture, regression]
+  P2-11-02:
+  - part1: P1-Q-02
+    relation: refines
+    shared_artifact: src/shabi_platform/benchmark.py
+    shared_terms: [known]
+  P2-11-03:
+  - part1: P1-Q-03
+    relation: duplicates
+    shared_artifact: src/shabi_platform/benchmark_ab.py
+    shared_terms: [variant, identical]
+  P2-11-04:
+  - part1: P1-Q-04
+    relation: refines
+    shared_artifact: src/shabi_platform/benchmark_ab.py
+    shared_terms: [failures]
+  P2-11-05:
+  - part1: P1-Q-07
+    relation: duplicates
+    shared_artifact: src/shabi_platform/benchmark_ab.py
+    shared_terms: [regression, worsens, disable, criteria]
+  P2-12-01:
+  - part1: P1-I-04
+    relation: duplicates
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [compression, critical]
+  P2-12-02:
+  - part1: P1-I-04
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [critical, evidence]
+  P2-12.1-01:
+  - part1: P1-N-12
+    relation: refines
+    shared_artifact: tools/headroom.yaml
+    shared_terms: [headroom]
+  P2-12.1-02:
+  - part1: P1-N-12
+    relation: refines
+    shared_artifact: tools/headroom.yaml
+    shared_terms: [headroom]
+  P2-13-01:
+  - part1: P1-I-04
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [classes]
+  P2-14-01:
+  - part1: P1-I-07
+    relation: refines
+    shared_artifact: src/shabi_platform/model_gateway.py
+    shared_terms: [provider]
+  P2-15-01:
+  - part1: P1-I-07
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [provider, policy]
+  P2-15-02:
+  - part1: P1-I-07
+    relation: duplicates
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [silent, provider, fallback]
+  P2-16-01:
+  - part1: P1-H-08
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [external]
+  P2-17-01:
+  - part1: P1-N-13
+    relation: refines
+    shared_artifact: tools/litellm.yaml
+    shared_terms: [litellm]
+  P2-17-02:
+  - part1: P1-N-13
+    relation: refines
+    shared_artifact: tools/litellm.yaml
+    shared_terms: [litellm]
+  P2-18-01:
+  - part1: P1-N-13
+    relation: duplicates
+    shared_artifact: tools/omniroute.yaml
+    shared_terms: [omniroute]
+  P2-19-01:
+  - part1: P1-M-01
+    relation: duplicates
+    shared_artifact: src/shabi_platform/radar/discovery.py
+    shared_terms: [discovery, workflow]
+  P2-19-02:
+  - part1: P1-N-14
+    relation: duplicates
+    shared_artifact: tools/agency-agents.yaml
+    shared_terms: ['agency agents', bulk]
+  - part1: P1-M-04
+    relation: refines
+    shared_artifact: src/shabi_platform/radar/report.py
+    shared_terms: [auto]
+  P2-2-01:
+  - part1: P1-D3-03
+    relation: refines
+    shared_artifact: src/shabi_platform/review_roles.py
+    shared_terms: [consolidation]
+  P2-2-02:
+  - part1: P1-A1-05
+    relation: duplicates
+    shared_artifact: src/shabi_platform/review_roles.py
+    shared_terms: [independent, distinct]
+  - part1: P1-R-06
+    relation: refines
+    shared_artifact: src/shabi_platform/release_gate.py
+    shared_terms: [independent]
+  P2-20-01:
+  - part1: P1-M-02
+    relation: refines
+    shared_artifact: src/shabi_platform/radar/gaps.py
+    shared_terms: [overlap, record, license]
+  P2-21-01:
+  - part1: P1-N-15
+    relation: duplicates
+    shared_artifact: tools/claude-mem.yaml
+    shared_terms: ['claude mem']
+  P2-22-01:
+  - part1: P1-N-16
+    relation: refines
+    shared_artifact: tools/openmontage.yaml
+    shared_terms: [openmontage, media]
+  P2-23-01:
+  - part1: P1-N-15
+    relation: duplicates
+    shared_artifact: tools/gitnexus.yaml
+    shared_terms: [gitnexus]
+  P2-25-01:
+  - part1: P1-J-03
+    relation: duplicates
+    shared_artifact: src/shabi_platform/migration.py
+    shared_terms: [migrat, v1, schema]
+  P2-26-01:
+  - part1: P1-A-03
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [tool]
+  P2-26-02:
+  - part1: P1-D1-09
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: ['read only', read-only]
+  P2-29-01:
+  - part1: P1-E-07
+    relation: refines
+    shared_artifact: src/shabi_platform/tool_runtime.py
+    shared_terms: [change, version]
+  P2-29-02:
+  - part1: P1-I-05
+    relation: refines
+    shared_artifact: src/shabi_platform/tool_runtime.py
+    shared_terms: [tools]
+  P2-3-02:
+  - part1: P1-A-05
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [evidence]
+  - part1: P1-I-04
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [evidence]
+  P2-30-01:
+  - part1: P1-J-04
+    relation: duplicates
+    shared_artifact: src/shabi_platform/doctor_report.py
+    shared_terms: [doctor]
+  P2-31-01:
+  - part1: P1-K-05
+    relation: refines
+    shared_artifact: src/shabi_platform/adapters/sync.py
+    shared_terms: [adapter, generated]
+  P2-32-02:
+  - part1: P1-N-10
+    relation: refines
+    shared_artifact: tools/serena.yaml
+    shared_terms: [serena]
+  P2-33-01:
+  - part1: P1-N-10
+    relation: refines
+    shared_artifact: tools/codebase-memory.yaml
+    shared_terms: ['codebase memory', pilot]
+  P2-34-01:
+  - part1: P1-N-10
+    relation: refines
+    shared_artifact: tools/serena.yaml
+    shared_terms: [serena]
+  P2-35-01:
+  - part1: P1-N-12
+    relation: refines
+    shared_artifact: tools/headroom.yaml
+    shared_terms: [headroom]
+  P2-36-01:
+  - part1: P1-I-07
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [provider]
+  P2-37-01:
+  - part1: P1-I-08
+    relation: refines
+    shared_artifact: src/shabi_platform/intake.py
+    shared_terms: [license, intake, source]
+  P2-37-02:
+  - part1: P1-N-00
+    relation: refines
+    shared_artifact: src/shabi_platform/intake.py
+    shared_terms: [intake, license, source]
+  P2-38-01:
+  - part1: P1-R-01
+    relation: refines
+    shared_artifact: docs/release/v0.4.0/TEST_LAYERS.md
+    shared_terms: [layers]
+  P2-38-02:
+  - part1: P1-C-03
+    relation: refines
+    shared_artifact: docs/release/v0.4.0/TEST_LAYERS.md
+    shared_terms: [tests]
+  P2-39-01:
+  - part1: P1-Q-06
+    relation: refines
+    shared_artifact: src/shabi_platform/behavior_eval.py
+    shared_terms: [malicious]
+  P2-39-02:
+  - part1: P1-R-06
+    relation: duplicates
+    shared_artifact: docs/release/v0.4.0/QA_REPORT.md
+    shared_terms: [qa, independent]
+  P2-4-01:
+  - part1: P1-R-04
+    relation: refines
+    shared_artifact: docs/TOOL_GOVERNANCE.md
+    shared_terms: [docs]
+  P2-4.1-01:
+  - part1: P1-Q-04
+    relation: duplicates
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [vendor]
+  P2-4.2-01:
+  - part1: P1-I-04
+    relation: duplicates
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [source]
+  P2-4.2-02:
+  - part1: P1-I-04
+    relation: duplicates
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [memory, canonical]
+  P2-4.3-01:
+  - part1: P1-I-03
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [scope, tools]
+  P2-4.4-01:
+  - part1: P1-D1-09
+    relation: refines
+    shared_artifact: src/shabi_platform/profiles.py
+    shared_terms: ['read only', read-only]
+  P2-4.5-01:
+  - part1: P1-I-04
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: [source]
+  P2-4.6-01:
+  - part1: P1-H-08
+    relation: refines
+    shared_artifact: src/shabi_platform/artifacts/egress.py
+    shared_terms: [confidential, egress]
+  P2-4.7-02:
+  - part1: P1-E-03
+    relation: refines
+    shared_artifact: src/shabi_platform/intake.py
+    shared_terms: [provenance]
+  P2-41-01:
+  - part1: P1-R-04
+    relation: refines
+    shared_artifact: docs/ARCHITECTURE.md
+    shared_terms: [docs, readme, architecture]
+  P2-42-01:
+  - part1: P1-R-04
+    relation: refines
+    shared_artifact: docs/VERSIONING.md
+    shared_terms: [version]
+  P2-43-01:
+  - part1: P1-R-05
+    relation: refines
+    shared_artifact: docs/RELEASE_PROCESS.md
+    shared_terms: [pr, branch]
+  P2-44-01:
+  - part1: P1-R-03
+    relation: refines
+    shared_artifact: docs/RELEASE_PROCESS.md
+    shared_terms: [ci]
+  P2-44-02:
+  - part1: P1-I-08
+    relation: duplicates
+    shared_artifact: docs/release/v0.4.0/PUBLIC_READINESS_SUMMARY.md
+    shared_terms: [live, compatibility]
+  P2-45-01:
+  - part1: P1-R-06
+    relation: refines
+    shared_artifact: docs/release/v0.4.0/ROLES.md
+    shared_terms: [security, independent, review]
+  P2-46-01:
+  - part1: P1-R-06
+    relation: refines
+    shared_artifact: docs/release/v0.4.0/ROLES.md
+    shared_terms: ['code review', independent, review]
+  P2-47-01:
+  - part1: P1-S-03
+    relation: refines
+    shared_artifact: src/shabi_platform/release_gate.py
+    shared_terms: [verdict, go, mandatory]
+  - part1: P1-R-09
+    relation: refines
+    shared_artifact: src/shabi_platform/release_gate.py
+    shared_terms: [gate, flowproof]
+  P2-48-01:
+  - part1: P1-R-08
+    relation: duplicates
+    shared_artifact: docs/RELEASE_PROCESS.md
+    shared_terms: [tag, release]
+  P2-49-01:
+  - part1: P1-S-01
+    relation: duplicates
+    shared_artifact: src/shabi_platform/final_report.py
+    shared_terms: [report, final]
+  - part1: P1-S-02
+    relation: duplicates
+    shared_artifact: src/shabi_platform/final_report.py
+    shared_terms: [sha, report]
+  P2-5-02:
+  - part1: P1-D1-02
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [unknown, fail]
+  P2-50-01:
+  - part1: P1-S-03
+    relation: refines
+    shared_artifact: src/shabi_platform/final_report.py
+    shared_terms: [mandatory, verified]
+  P2-6-01:
+  - part1: P1-A-06
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [pilot]
+  P2-6-02:
+  - part1: P1-E-07
+    relation: refines
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [version]
+  P2-7-01:
+  - part1: P1-I-05
+    relation: refines
+    shared_artifact: src/shabi_platform/tool_runtime.py
+    shared_terms: [tools]
+  P2-7-02:
+  - part1: P1-N-18
+    relation: duplicates
+    shared_artifact: tools/mcp-inspector.yaml
+    shared_terms: [inspector]
+  P2-7-04:
+  - part1: P1-N-18
+    relation: refines
+    shared_artifact: tools/mcp-inspector.yaml
+    shared_terms: [spec]
+  - part1: P1-K-08
+    relation: refines
+    shared_artifact: docs/HARNESS_VENDOR_DOCS.md
+    shared_terms: [current]
+  P2-8-01:
+  - part1: P1-A-03
+    relation: refines
+    shared_artifact: src/shabi_platform/routing.py
+    shared_terms: [vendor]
+  P2-8.1-01:
+  - part1: P1-N-10
+    relation: refines
+    shared_artifact: tools/codebase-memory.yaml
+    shared_terms: ['codebase memory']
+  P2-8.1-04:
+  - part1: P1-I-04
+    relation: refines
+    shared_artifact: src/shabi_platform/context_policy.py
+    shared_terms: ['source verif', source]
+  P2-8.2-01:
+  - part1: P1-N-10
+    relation: refines
+    shared_artifact: tools/serena.yaml
+    shared_terms: [serena]
+  P2-8.2-02:
+  - part1: P1-N-10
+    relation: refines
+    shared_artifact: tools/serena.yaml
+    shared_terms: [serena]
+  P2-8.2-03:
+  - part1: P1-I-04
+    relation: duplicates
+    shared_artifact: src/shabi_platform/governance.py
+    shared_terms: [memory, canonical]
+  P2-8.3-01:
+  - part1: P1-N-11
+    relation: refines
+    shared_artifact: tools/graft.yaml
+    shared_terms: [graft]
+  P2-8.3-02:
+  - part1: P1-N-11
+    relation: refines
+    shared_artifact: tools/graft.yaml
+    shared_terms: [graft]
+  P2-8.4-01:
+  - part1: P1-N-11
+    relation: refines
+    shared_artifact: tools/repomix.yaml
+    shared_terms: [repomix]
+standalone:
+  P2-1-01: 'Self-hosting requirement (build v0.4.0 with the central platform: stored Conductor plan); the evidence is a process record and no Part I item states it.'
+  P2-13-02: Per-class token-reduction measurement and automatic rejection of a failing compressor class (Part II 13); P1-Q-05/P1-Q-07 share no concrete term with it.
+  P2-14-02: Model tier mapping (economy/standard/high-reasoning/specialist) in config has no Part I counterpart.
+  P2-24-01: The nine policy topics mapped to policies/registry.yaml (Part II 24) are a Part II-only policy inventory.
+  P2-27-01: '`shabi broker` five-state explain output (Part II 27) has no Part I counterpart.'
+  P2-28-01: The 16 security-scanner checks (Part II 28) are Part II-only; Part I has no scanner-rule requirement.
+  P2-28-02: NOT_VERIFIED reporting for regex-unenforceable scan checks (Part II 28) is Part II-only.
+  P2-3-01: Part II 3.1 enumerates the 13 capability verbs (discover..audit) of the tool-governance layer; no Part I item lists or tests those verbs.
+  P2-32-01: Windows first-class validation list (Part II 32) is Part II-only; P1-D4-05 covers worktrees only.
+  P2-4.3-02: Deferred-tool listing (Part II 4.3/27) and progressive disclosure of skill bodies (P1-I-02/P1-E-09) are different mechanisms; their acceptance texts share no concrete term, so no link is asserted.
+  P2-4.7-01: Pinning, unpinned-npx-exec and floating-tag denial exist only in Part II (4.7/28); Part I has no item on unpinned execution.
+  P2-40-01: Per-pilot-tool index/latency/footprint measurements (Part II 40) are Part II-only.
+  P2-41-02: TOOL_GOVERNANCE.md / CONTEXT_INTELLIGENCE.md / TOKEN_EFFICIENCY.md topic sections (Part II 41) are Part II-specific docs; P1-R-04 names other docs.
+  P2-5-01: tool.schema.json governance block (Part II 5) has no Part I counterpart; Part I items cover skills/plugins, not tool definitions.
+  P2-7-03: Conformance-run evidence for a real MCP server is a Part II artifact; P1-N-18 records only the upstream disposition of the MCP Inspector.
+  P2-8.1-02: Health/uninstall documentation for the Codebase Memory pilot; subordinate to P2-8.1-01 and has no Part I acceptance wording of its own.
+  P2-8.1-03: Windows/C#/TS/Python pilot validation for Codebase Memory; subordinate to P2-8.1-01 and has no Part I acceptance wording of its own.
+  P2-9-01: Codebase-intelligence task tags (Part II 9) have no Part I counterpart.
+  P2-9-02: Codebase-intelligence provider routing matrix (Part II 9) has no Part I counterpart; documented in ADR-codebase-routing.md.
+  P2-9-03: Never co-loading Codebase Memory + Serena + Graft is a Part II-only broker rule.

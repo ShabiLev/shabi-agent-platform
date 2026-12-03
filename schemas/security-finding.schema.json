@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/security-finding.schema.json",
+  "title": "Shabi Security Finding",
+  "type": "object",
+  "required": ["schemaVersion", "ruleId", "severity", "category", "path", "line", "fingerprint", "message", "remediation"],
+  "properties": {
+    "schemaVersion": {"const": 1}, "ruleId": {"type": "string", "pattern": "^[A-Z0-9_-]+$"},
+    "severity": {"enum": ["critical", "high", "medium", "low"]}, "category": {"type": "string"},
+    "path": {"type": "string", "minLength": 1}, "line": {"type": "integer", "minimum": 1},
+    "fingerprint": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "message": {"type": "string", "minLength": 1}, "remediation": {"type": "string", "minLength": 1}
+  }, "additionalProperties": false
+}

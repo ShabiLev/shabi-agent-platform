@@ -1,0 +1,8 @@
+# Fixtures are hash-pinned (MANIFEST.json + .artifact.json checksums): never let git rewrite line endings.
+tests/fixtures/** -text
+# Vendored third-party files are hash-pinned (the pin is checked in tests): never let git rewrite line endings.
+tests/browser/vendor/** -text
+# Intentional whitespace in hash-pinned third-party files, fixtures that test whitespace handling, and a patch file (patch context lines carry a leading space).
+tests/fixtures/** -whitespace
+tests/browser/vendor/** -whitespace
+launch/release/*.patch -whitespace

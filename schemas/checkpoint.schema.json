@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/checkpoint.schema.json",
+  "title": "Shabi Runtime Checkpoint",
+  "type": "object",
+  "required": ["schema_version", "checkpoint_id", "session_id", "project_namespace", "created_at", "label", "context", "git"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "checkpoint_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "session_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "project_namespace": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "label": {"type": "string", "maxLength": 256},
+    "context": {"type": "object"},
+    "git": {"type": "object"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+id: flow-diagram
+version: 1
+title: Flow diagram
+description: Directed graph rendered to SVG with Mermaid source.
+kind: diagram
+formats:
+- svg
+- mmd
+languages:
+- en
+- he
+input: graph

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Installed by `shabi hooks-install`. Enforces the `before_commit` lifecycle
+# hook rules (hooks/git.yaml, hooks/security.yaml) before a commit is allowed.
+#
+# This is a client-side git hook: it runs only in this clone, can be bypassed
+# with `git commit --no-verify`, and is not a substitute for server-side
+# branch protection.
+set -e
+
+BRANCH=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+
+SCAN_OUTPUT_FILE=$(mktemp)
+if shabi security-scan . >"$SCAN_OUTPUT_FILE" 2>&1; then
+  SECRETS_FOUND=false
+else
+  # NOT_VERIFIED (e.g. an unreadable file was skipped) is treated the same as
+  # FAILED here: fail closed rather than assume a skipped file is safe.
+  SECRETS_FOUND=true
+fi
+
+CONTEXT=$(printf '{"branch": "%s", "secrets_found": %s}' "$BRANCH" "$SECRETS_FOUND")
+
+DECISION_FILE=$(mktemp)
+if ! shabi hook check before_commit --context "$CONTEXT" >"$DECISION_FILE" 2>&1; then
+  echo "Commit blocked by Shabi lifecycle hooks (before_commit):" >&2
+  cat "$DECISION_FILE" >&2
+  if [ "$SECRETS_FOUND" = "true" ]; then
+    echo "--- shabi security-scan output ---" >&2
+    cat "$SCAN_OUTPUT_FILE" >&2
+  fi
+  rm -f "$SCAN_OUTPUT_FILE" "$DECISION_FILE"
+  exit 1
+fi
+
+rm -f "$SCAN_OUTPUT_FILE" "$DECISION_FILE"
+exit 0

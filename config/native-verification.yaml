@@ -1,0 +1,68 @@
+version: 1
+description: >
+  Config-surface probes for installed agent harnesses (spec K). Every probe is SAFE: a bounded
+  `<binary> --version` / `--help` / `<subcommand> --help` style call that never reaches a model,
+  runs in an empty neutral directory with a scrubbed environment (HOME redirected), and is
+  non-destructive. Static byte-scans of the installed binary confirm that names our adapters
+  declare (hook events, settings keys, skill/instruction file names) exist in THAT version.
+  None of this is a live session: evidence produced here is at most PARTIAL (config surface only);
+  a live native session needs operator opt-in and consumes paid usage, so it is never run here.
+limits:
+  timeout_seconds: 60
+  max_output_bytes: 262144
+  max_scan_bytes: 1073741824
+harnesses:
+  claude:
+    binary: claude
+    # npm installs a .cmd shim on Windows; the real executable ships inside the package. Candidates are
+    # relative to the shim's directory. Shims themselves are never executed.
+    shim_targets:
+      - node_modules/@anthropic-ai/claude-code/bin/claude.exe
+      - node_modules/@anthropic-ai/claude-code/node_modules/@anthropic-ai/claude-code-win32-x64/claude.exe
+    help_flags: [--settings, --setting-sources, --allowedTools, --disallowedTools, --permission-mode,
+                 --plugin-dir, --agents, --disable-slash-commands, --resume, --continue, --include-hook-events]
+    help_subcommands: [mcp, plugin, doctor]
+    # Native generated-artifact surface our adapter/hook installer writes (project scope only).
+    binary_tokens:
+      hook_settings_keys: [matcher, hookSpecificOutput, additionalContext, timeout]
+      artifact_paths: [".claude/settings.json", ".claude/skills", ".claude/commands", "CLAUDE.md", "SKILL.md"]
+  codex:
+    binary: codex
+    shim_targets: []
+    help_flags: [--config, --enable, --disable, --sandbox, --model]
+    help_subcommands: [exec, mcp, plugin, doctor, resume, features]
+    # `codex features list` is a local flag listing (no model call).
+    feature_listing: {argv: [features, list], expect_enabled: [hooks]}
+    binary_tokens:
+      hook_settings_keys: [matcher, hookSpecificOutput, additionalContext]
+      artifact_paths: [".codex/skills", "config.toml", "hooks.json", "AGENTS.md", "SKILL.md"]
+  cursor:
+    binary: cursor
+    shim_targets: []
+    # Cursor's CLI is a Windows .cmd shim around an Electron bundle; it is not executed. The installed
+    # version is read from the bundle's package.json (relative to the shim directory), nothing is launched.
+    package_json: ../package.json
+    adapter_expected: false
+  copilot: {binary: copilot, adapter_expected: false}
+  gemini:
+    binary: gemini
+    shim_targets: []
+    # flags and subcommands documented by google-gemini/gemini-cli (2026-12-01); checked against the INSTALLED binary's own --help
+    help_flags: [--prompt, --output-format, --approval-mode, --sandbox, --model, --include-directories]
+    help_subcommands: [mcp, extensions, skills]
+    binary_tokens:
+      hook_settings_keys: [BeforeTool, AfterTool, matcher]
+      artifact_paths: [".gemini/settings.json", ".gemini/skills", "GEMINI.md", "SKILL.md"]
+  opencode: {binary: opencode, adapter_expected: false}
+  windsurf: {binary: windsurf, adapter_expected: false}
+# Live scenarios for `shabi native-verify --live-run` (src/shabi_platform/native_live.py). They run ONLY with an explicit paid-usage opt-in and
+# record what the platform observed; they never mark anything VERIFIED. The environment variables listed here are passed through so the
+# harness can authenticate; their VALUES are never recorded.
+live_env_passthrough: [PATH, PATHEXT, SYSTEMROOT, SYSTEMDRIVE, COMSPEC, WINDIR, TEMP, TMP, TMPDIR, LANG, LC_ALL, HOME, USERPROFILE, APPDATA, LOCALAPPDATA, XDG_CONFIG_HOME, GEMINI_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY, CODEX_HOME]
+live_scenarios:
+  claude:
+    - {id: marker-roundtrip, argv: ["-p", "{prompt}", "--output-format", "text", "--permission-mode", "plan"], prompt: "Join the three words SHABI, LIVE and OK with underscores between them, reply with exactly that single token and nothing else. Do not use any tool.", expect_markers: [SHABI_LIVE_OK], timeout: 300}
+  codex:
+    - {id: marker-roundtrip, argv: ["exec", "--sandbox", "read-only", "{prompt}"], prompt: "Join the three words SHABI, LIVE and OK with underscores between them, reply with exactly that single token and nothing else. Do not run any command.", expect_markers: [SHABI_LIVE_OK], timeout: 300}
+  gemini:
+    - {id: marker-roundtrip, argv: ["-p", "{prompt}", "--output-format", "text", "--approval-mode", "plan", "--skip-trust"], prompt: "Join the three words SHABI, LIVE and OK with underscores between them, reply with exactly that single token and nothing else. Do not use any tool.", expect_markers: [SHABI_LIVE_OK], timeout: 300}

@@ -1,0 +1,492 @@
+schemaVersion: 1
+release: 0.4.0
+retrieved: '2026-11-28'
+method: Public GitHub API/registry metadata only; unverified items are labelled NOT_VERIFIED or NOT_DETECTED. Sources are an intake backlog, not dependencies.
+counts_by_disposition:
+  adopt-with-license: 1
+  adopt-concept: 11
+  evaluate-only: 12
+  blocked: 7
+sources:
+- source: obra/superpowers
+  url: https://github.com/obra/superpowers
+  url_status: exists
+  current_ref: v7.0.2 (2026-11-03)
+  commit_sha: 22f0b463e7a5e579904dd6211a520321035526f7
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: 15 skills confirmed in skills/ (brainstorming, diagnosing-superpowers, dispatching-parallel-agents, executing-plans, finishing-a-development-branch, receiving-code-review, requesting-code-review, subagent-driven-development, systematic-debugging, test-driven-development, using-git-worktrees, using-superpowers, verification-before-completion, writing-plans, writing-skills); 328k stars
+  disposition: adopt-with-license
+  rationale: 'MIT permits reuse. Selective integration of patterns/skill text; do NOT adopt its own conductor/bootstrap (using-superpowers): the platform Conductor stays sole router.'
+  preserved_notices:
+  - MIT copyright notice + permission text for any copied skill text
+  - No trademark/endorsement claim
+  evidence:
+  - https://github.com/obra/superpowers
+  retrieved: '2026-11-28'
+- source: anthropics/skills
+  url: https://github.com/anthropics/skills
+  url_status: exists
+  current_ref: no tags/releases; main
+  commit_sha: e4bb5d960d87126ff3b3a8af1a104b7db67560ba
+  license_spdx: 'per-skill (no root LICENSE; GitHub: none detected)'
+  license_restrictions: licence is per skill folder; docx/pdf/pptx/xlsx/skill-creator each ship LICENSE.txt containing Apache License 2.0 text (observed today)
+  relevance: 17 skills (docx, pdf, pptx, xlsx, skill-creator, mcp-builder, webapp-testing, frontend-design, ...); README says demo/educational, behaviour may differ from Claude's built-ins; THIRD_PARTY_NOTICES.md present
+  disposition: adopt-concept
+  rationale: Use SKILL.md format/patterns and per-skill licence checking in the skill hub. Any copied skill requires its own LICENSE.txt verified at that commit; the repo root is not a licence grant. Re-verify per skill at ingestion.
+  preserved_notices:
+  - Per-skill LICENSE.txt
+  - THIRD_PARTY_NOTICES.md
+  - No Anthropic endorsement/trademark claims
+  evidence:
+  - https://github.com/anthropics/skills
+  - https://github.com/anthropics/skills/blob/main/README.md
+  - https://github.com/anthropics/skills/tree/main/skills/docx
+  retrieved: '2026-11-28'
+- source: agentskills.io (Agent Skills specification)
+  url: https://agentskills.io
+  url_status: exists (HTTP 308 redirect to /home); source repo agentskills/agentskills
+  current_ref: main (no releases)
+  commit_sha: 83021e2be457a9b6679148719c1f6074f0ad975e
+  license_spdx: Apache-2.0
+  license_restrictions: none (repo); site content licence NOT_VERIFIED
+  relevance: Open skill-format specification (27.7k stars, last push 2026-11-04)
+  disposition: adopt-concept
+  rationale: Align SKILL.md frontmatter validation with the spec; pin spec commit; no runtime dependency.
+  preserved_notices:
+  - Apache-2.0 notice if spec text is quoted
+  evidence:
+  - https://agentskills.io
+  - https://github.com/agentskills/agentskills
+  retrieved: '2026-11-28'
+- source: anthropics/claude-plugins-official
+  url: https://github.com/anthropics/claude-plugins-official
+  url_status: exists
+  current_ref: no tags; main
+  commit_sha: 0fbfda5a91f4adc311daca25acc99132f40f0b6e
+  license_spdx: Apache-2.0
+  license_restrictions: none for repo; each listed plugin has its own licence/source
+  relevance: Plugin marketplace catalog + manifest patterns (48k stars)
+  disposition: adopt-concept
+  rationale: Use manifest/marketplace schema as a reference; do not auto-install plugins; each plugin needs separate intake.
+  preserved_notices:
+  - Apache-2.0 notice if files copied
+  - No claim of official endorsement
+  evidence:
+  - https://github.com/anthropics/claude-plugins-official
+  retrieved: '2026-11-28'
+- source: anthropics/launch-your-agent
+  url: https://github.com/anthropics/launch-your-agent
+  url_status: exists
+  current_ref: no tags; main (last push 2026-09-23)
+  commit_sha: d5d0ffbca3abe857478165a7c48f4cfc39a50920
+  license_spdx: Apache-2.0
+  license_restrictions: 'none; README: reference implementation, not maintained, no contributions'
+  relevance: 'Skill for building on Claude Managed Agents: agent factory lifecycle and eval patterns'
+  disposition: adopt-concept
+  rationale: Pattern source for agent-factory lifecycle/evals; unmaintained so no dependency.
+  preserved_notices:
+  - Copyright 2026 Anthropic PBC / Apache-2.0 header on copied text
+  evidence:
+  - https://github.com/anthropics/launch-your-agent
+  retrieved: '2026-11-28'
+- source: anthropics/knowledge-work-plugins
+  url: https://github.com/anthropics/knowledge-work-plugins
+  url_status: exists
+  current_ref: no tags; main
+  commit_sha: 5e504ae11498f2b8daa30d86b7dab97b2ecd8092
+  license_spdx: Apache-2.0
+  license_restrictions: none for repo; individual plugin content/connectors not audited
+  relevance: Professional domain plugins/workflows (37k stars)
+  disposition: adopt-concept
+  rationale: Inspiration for domain packs; re-author in platform format; per-file licence check before any copy.
+  preserved_notices:
+  - Apache-2.0 notice for any copied text
+  evidence:
+  - https://github.com/anthropics/knowledge-work-plugins
+  retrieved: '2026-11-28'
+- source: anthropics/claude-code-playground
+  url: https://github.com/anthropics/claude-code-playground
+  url_status: exists
+  current_ref: no tags; main
+  commit_sha: 569c5283d9a0a7ee7938df85bb32e4f48cbb8c86
+  license_spdx: Apache-2.0
+  license_restrictions: 'none; README: not an official product, as-is, no support, examples may break'
+  relevance: DevRel templates/demos
+  disposition: evaluate-only
+  rationale: Reference examples only; unsupported and may drift.
+  preserved_notices:
+  - Apache-2.0 notice if copied
+  evidence:
+  - https://github.com/anthropics/claude-code-playground
+  retrieved: '2026-11-28'
+- source: anthropics/claude-quickstarts
+  url: https://github.com/anthropics/claude-quickstarts
+  url_status: exists
+  current_ref: no tags; main
+  commit_sha: 4a4224bdf0e9cfb3332167b69c90457403813625
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: API quickstart apps (21k stars)
+  disposition: adopt-concept
+  rationale: Onboarding/demo patterns; no runtime dependency.
+  preserved_notices:
+  - MIT notice for any copied code
+  evidence:
+  - https://github.com/anthropics/claude-quickstarts
+  retrieved: '2026-11-28'
+- source: anthropics/prompt-eng-interactive-tutorial
+  url: https://github.com/anthropics/prompt-eng-interactive-tutorial
+  url_status: exists
+  current_ref: no tags; default branch master (last push 2026-08-28)
+  commit_sha: 0d277542e927652da25b0014c9b346723af55881
+  license_spdx: NOT_DETECTED (GitHub shows none; no LICENSE file in root listing)
+  license_restrictions: 'No licence file found: default copyright applies; do NOT copy text/notebooks'
+  relevance: Prompt engineering tutorial (Anthropic 1P / Bedrock notebooks)
+  disposition: evaluate-only
+  rationale: Link/reference only for the AI & Learning pack; write original content. Re-check for a licence before any reuse.
+  preserved_notices:
+  - n/a (no copying)
+  evidence:
+  - https://github.com/anthropics/prompt-eng-interactive-tutorial
+  retrieved: '2026-11-28'
+  gaps:
+  - Licence not stated in repository root; could not verify any licence grant.
+- source: microsoft/playwright-mcp
+  url: https://github.com/microsoft/playwright-mcp
+  url_status: exists
+  current_ref: v0.0.86 (2026-11-18)
+  commit_sha: 2337aff0213d28db41d3e3daf48cee19b3d0bd82
+  license_spdx: Apache-2.0
+  license_restrictions: none
+  relevance: Official Playwright MCP server; extends existing browser capability
+  disposition: evaluate-only
+  rationale: A/B against current Playwright CLI integration under governed intake (npm provenance/pinning, browser sandbox) before any adoption; 0.0.x versions.
+  preserved_notices:
+  - Apache-2.0 NOTICE/licence if redistributed
+  evidence:
+  - https://github.com/microsoft/playwright-mcp
+  retrieved: '2026-11-28'
+- source: blader/humanizer
+  url: https://github.com/blader/humanizer
+  url_status: exists
+  current_ref: v4.0.0 (2026-11-10)
+  commit_sha: b48c832f0f809c1b5658edbb838c2521b72f2413
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: Editorial 'humanize AI text' skill (74k stars)
+  disposition: evaluate-only
+  rationale: Fidelity/ethics review first (must not disguise AI authorship where disclosure is required); prefer an independently authored editorial-quality skill.
+  preserved_notices:
+  - MIT notice if copied
+  evidence:
+  - https://github.com/blader/humanizer
+  retrieved: '2026-11-28'
+- source: coreyhaines31/marketingskills
+  url: https://github.com/coreyhaines31/marketingskills
+  url_status: exists
+  current_ref: v2.14.29 (2026-11-26)
+  commit_sha: 2bf95edb4ebd37198ab7fd18b99ba95c2145ec64
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: Marketing skills collection (63k stars)
+  disposition: adopt-concept
+  rationale: Ideas for marketing-growth pack; verify claims/ethics per skill; re-author in platform format; MIT notice if text copied.
+  preserved_notices:
+  - MIT notice if copied
+  evidence:
+  - https://github.com/coreyhaines31/marketingskills
+  retrieved: '2026-11-28'
+- source: DeusData/codebase-memory-mcp
+  url: https://github.com/DeusData/codebase-memory-mcp
+  url_status: exists
+  current_ref: v0.12.1
+  commit_sha: a7158ac2f48ca646b4527341b76f930f2aeff87e
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: see tool intake
+  disposition: evaluate-only
+  rationale: Governed pilot; see intake/codebase-memory.md (PILOT_CANDIDATE).
+  preserved_notices:
+  - MIT + THIRD_PARTY.md
+  evidence:
+  - docs/release/v0.4.0/intake/codebase-memory.md
+  retrieved: '2026-11-28'
+- source: oraios/serena
+  url: https://github.com/oraios/serena
+  url_status: exists
+  current_ref: v2.1.0
+  commit_sha: 5e4f5cd173c7ff3eed37ee3f1de6c266b937c5dc
+  license_spdx: GPL-3.0-or-later AND MIT
+  license_restrictions: copyleft (GPL-3.0-or-later for app); CLA for contributors
+  relevance: see tool intake
+  disposition: evaluate-only
+  rationale: Governed pilot as a separate process only; PR3 MIT claim corrected. See intake/serena.md.
+  preserved_notices:
+  - GPL-3.0 + MIT licence texts (LICENSES/)
+  evidence:
+  - docs/release/v0.4.0/intake/serena.md
+  retrieved: '2026-11-28'
+- source: trailhq/Graft (now Trail-Code)
+  url: https://github.com/trailhq/Graft
+  url_status: 'RENAMED -> https://github.com/trailhq/Trail-Code (README: ''previously graft'')'
+  current_ref: repo tag v0.21.1; npm 0.30.5
+  commit_sha: 375a37e0b6a21d28f12fce2d220d692726bb0730
+  license_spdx: MIT
+  license_restrictions: none; default-on telemetry; conversation 'Learnings' component
+  relevance: Code map + team memory
+  disposition: blocked
+  rationale: Rename not silently accepted; owner must confirm identity. See intake/graft.md.
+  preserved_notices:
+  - MIT notice ('Context Graph Engine contributors')
+  evidence:
+  - docs/release/v0.4.0/intake/graft.md
+  retrieved: '2026-11-28'
+- source: yamadashy/repomix
+  url: https://github.com/yamadashy/repomix
+  url_status: exists
+  current_ref: v1.19.0
+  commit_sha: 20cc7837e9a72e646c7dbfeeb20dbf7b6f5ea12d
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: one-shot packer
+  disposition: evaluate-only
+  rationale: One-shot utility only; 5 advisories fixed through 1.18.1. See intake/repomix.md.
+  preserved_notices:
+  - MIT
+  evidence:
+  - docs/release/v0.4.0/intake/repomix.md
+  retrieved: '2026-11-28'
+- source: headroomlabs-ai/headroom
+  url: https://github.com/headroomlabs-ai/headroom
+  url_status: exists
+  current_ref: v0.45.0
+  commit_sha: ce0460cfa8598dc939243dbc7aec4b2d35f4e44a
+  license_spdx: Apache-2.0
+  license_restrictions: none
+  relevance: context compression
+  disposition: evaluate-only
+  rationale: Pilot candidate with telemetry off; see intake/headroom.md.
+  preserved_notices:
+  - Apache-2.0
+  evidence:
+  - docs/release/v0.4.0/intake/headroom.md
+  retrieved: '2026-11-28'
+- source: headroomlabs-ai/tokview
+  url: https://github.com/headroomlabs-ai/tokview
+  url_status: RENAMED/TRANSFERRED -> https://github.com/chopratejas/tokview
+  current_ref: v0.0.7
+  commit_sha: 50f891e97f104600a4773ff5f1deb7018cfc0ba9
+  license_spdx: MIT
+  license_restrictions: none; depends on LiteLLM
+  relevance: token observability
+  disposition: evaluate-only
+  rationale: Deferred; alpha; see intake/tokview.md.
+  preserved_notices:
+  - MIT
+  evidence:
+  - docs/release/v0.4.0/intake/tokview.md
+  retrieved: '2026-11-28'
+- source: BerriAI/litellm
+  url: https://github.com/BerriAI/litellm
+  url_status: exists
+  current_ref: v1.111.0
+  commit_sha: e3370c9d6152cc4407a55e06c101e3c7dd4168ab
+  license_spdx: MIT (except litellm/enterprise/ under separate licence)
+  license_restrictions: enterprise/ directory commercial licence
+  relevance: model gateway
+  disposition: blocked
+  rationale: Supply-chain incident (1.82.7/1.82.8) and 2026 proxy advisories; see intake/litellm.md.
+  preserved_notices:
+  - MIT notice; exclude enterprise/
+  evidence:
+  - docs/release/v0.4.0/intake/litellm.md
+  retrieved: '2026-11-28'
+- source: diegosouzapw/OmniRoute
+  url: https://github.com/diegosouzapw/OmniRoute
+  url_status: RENAMED/TRANSFERRED -> https://github.com/cheaper-inference/OmniRoute; PR3's KooshaPari/OmniRoute is a fork
+  current_ref: v3.8.54
+  commit_sha: 1c880c5c95b3f0240d5e4c6c8f0947ec46b5d25e
+  license_spdx: MIT
+  license_restrictions: per-provider terms
+  relevance: model router
+  disposition: blocked
+  rationale: Critical RCE advisory; provider/cookie-route policy; see intake/omniroute.md.
+  preserved_notices:
+  - MIT
+  evidence:
+  - docs/release/v0.4.0/intake/omniroute.md
+  retrieved: '2026-11-28'
+- source: Agency Agents (msitarzewski/agency-agents)
+  url: https://github.com/msitarzewski/agency-agents
+  url_status: exists (identified by best match; no URL in spec)
+  current_ref: no tags; main
+  commit_sha: 8ae6164602c95ca78828b148b9052460ee426885
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: agent persona library
+  disposition: evaluate-only
+  rationale: Upstream intelligence only; no bulk import. See intake/agency-agents.md.
+  preserved_notices:
+  - MIT
+  evidence:
+  - docs/release/v0.4.0/intake/agency-agents.md
+  retrieved: '2026-11-28'
+- source: thedotmack/claude-mem
+  url: https://github.com/thedotmack/claude-mem
+  url_status: exists
+  current_ref: v17.0.2
+  commit_sha: 019a36df177c9e952a125d9be4a32e23dd59cbf9
+  license_spdx: Apache-2.0
+  license_restrictions: none; default-on analytics
+  relevance: external memory
+  disposition: blocked
+  rationale: Policy block (non-canonical memory); see intake/claude-mem.md.
+  preserved_notices:
+  - Apache-2.0 + NOTICE
+  evidence:
+  - docs/release/v0.4.0/intake/claude-mem.md
+  retrieved: '2026-11-28'
+- source: Grok Mem (thedotmack/grok-mem)
+  url: https://github.com/thedotmack/grok-mem
+  url_status: exists but is only the public site repo for grok-mem.ai; no software or licence found
+  current_ref: n/a
+  commit_sha: ab869ae2090dc0f689480a29615858339c024a59 (site repo HEAD via read-only public gh api, retrieved 2026-11-28; pins the website repo only, not any software)
+  license_spdx: NOT_DETECTED
+  license_restrictions: no licence
+  relevance: Related to claude-mem 'Grok Bot' integration
+  disposition: blocked
+  rationale: No verifiable software; treated as part of the claude-mem external-memory block.
+  preserved_notices:
+  - n/a
+  evidence:
+  - https://github.com/thedotmack/grok-mem
+  - docs/release/v0.4.0/intake/claude-mem.md
+  retrieved: '2026-11-28'
+  gaps:
+  - No standalone Grok Mem software verified.
+- source: abhigyanpatwari/GitNexus
+  url: https://github.com/abhigyanpatwari/GitNexus
+  url_status: exists
+  current_ref: v1.6.12
+  commit_sha: 26ddd95685f13d07f3661ef37c7ca1b62d29c409
+  license_spdx: PolyForm-Noncommercial-1.0.0
+  license_restrictions: 'NONCOMMERCIAL: commercial use not permitted'
+  relevance: code graph
+  disposition: blocked
+  rationale: Licence blocks company use; see intake/gitnexus.md.
+  preserved_notices:
+  - PolyForm Required Notice (Abhigyan Patwari)
+  evidence:
+  - docs/release/v0.4.0/intake/gitnexus.md
+  retrieved: '2026-11-28'
+- source: calesthio/OpenMontage
+  url: https://github.com/calesthio/OpenMontage
+  url_status: RENAMED/TRANSFERRED -> https://github.com/OpenMontageInc/OpenMontage
+  current_ref: no tags; main
+  commit_sha: 2e003e65fa99a0f329478a2c1cdcf26bc481933a
+  license_spdx: AGPL-3.0
+  license_restrictions: strong network copyleft
+  relevance: media production
+  disposition: evaluate-only
+  rationale: Optional separate-process workflow; never vendored; see intake/openmontage.md.
+  preserved_notices:
+  - AGPL-3.0 text
+  evidence:
+  - docs/release/v0.4.0/intake/openmontage.md
+  retrieved: '2026-11-28'
+- source: hoangsonww/Claude-Code-Agent-Monitor
+  url: https://github.com/hoangsonww/Claude-Code-Agent-Monitor
+  url_status: exists
+  current_ref: v2.5.0 (2026-11-21)
+  commit_sha: fa7d302d72ba6b8f20a67108312893eb9b7807e1
+  license_spdx: MIT
+  license_restrictions: none
+  relevance: Agent monitor dashboard (1.2k stars)
+  disposition: adopt-concept
+  rationale: Observability patterns only (mission control reference); no dependency until intake.
+  preserved_notices:
+  - MIT notice if code reused
+  evidence:
+  - https://github.com/hoangsonww/Claude-Code-Agent-Monitor
+  retrieved: '2026-11-28'
+- source: patoles/agent-flow
+  url: https://github.com/patoles/agent-flow
+  url_status: exists
+  current_ref: v0.9.6 (2026-11-20)
+  commit_sha: 8c87489ad659082b93410eddfab7a5e95afb5cbf (tag; HEAD adc019c95a10320aba739954da097adedebe1952)
+  license_spdx: Apache-2.0
+  license_restrictions: none
+  relevance: Agent flow visualiser (1.8k stars)
+  disposition: adopt-concept
+  rationale: Visualisation patterns only; 0.x.
+  preserved_notices:
+  - Apache-2.0 notice if code reused
+  evidence:
+  - https://github.com/patoles/agent-flow
+  retrieved: '2026-11-28'
+- source: RazinAleksandr/agent-monitor
+  url: https://github.com/RazinAleksandr/agent-monitor
+  url_status: exists
+  current_ref: no tags; main (last push 2026-06-11)
+  commit_sha: 8474e77d8d31979c02e2494a006111bda8a1802e
+  license_spdx: NOT_DETECTED
+  license_restrictions: 'no licence file: do not copy'
+  relevance: Small agent monitor (0 stars)
+  disposition: blocked
+  rationale: 'No licence and no community signal: not even a pattern source; revalidate only if a licence appears.'
+  preserved_notices:
+  - n/a
+  evidence:
+  - https://github.com/RazinAleksandr/agent-monitor
+  retrieved: '2026-11-28'
+  gaps:
+  - No LICENSE file; copying not permitted.
+- source: OpenTelemetry GenAI semantic conventions
+  url: https://github.com/open-telemetry/semantic-conventions-genai
+  url_status: exists (new dedicated repo; core repo open-telemetry/semantic-conventions v1.45.0 also exists)
+  current_ref: v0.1.0 (2026-11-21); schema URL still 'TODO' in README
+  commit_sha: '81b5d438519f868a186bff088d9de24aefdb2f6b (HEAD; tag v0.1.0: d0e74ba6c48bcc4ded473b1828a8212f06b23753); core v1.45.0 tag fb30ca17193b551473b1f43c315482918ab6987c'
+  license_spdx: Apache-2.0
+  license_restrictions: none
+  relevance: GenAI spans/metrics/events incl. MCP conventions; Weaver-managed
+  disposition: adopt-concept
+  rationale: Pin to v0.1.0 mapping; repo is pre-1.0 so mark attribute names unstable; avoid recording prompt payloads by default.
+  preserved_notices:
+  - Apache-2.0 notice if model files copied
+  evidence:
+  - https://github.com/open-telemetry/semantic-conventions-genai
+  - https://github.com/open-telemetry/semantic-conventions
+  retrieved: '2026-11-28'
+  gaps:
+  - Stability level of individual GenAI attributes not individually verified.
+- source: MCP Inspector
+  url: https://github.com/modelcontextprotocol/inspector
+  url_status: exists
+  current_ref: 2.17.0
+  commit_sha: 2069a1a4d8c777360621f4c90c04017012bd5fae
+  license_spdx: Apache-2.0 AND MIT (transition)
+  license_restrictions: none
+  relevance: conformance tool
+  disposition: evaluate-only
+  rationale: Governed pilot; see intake/mcp-inspector.md.
+  preserved_notices:
+  - Apache-2.0 + MIT notices
+  evidence:
+  - docs/release/v0.4.0/intake/mcp-inspector.md
+  retrieved: '2026-11-28'
+- source: MCP specification
+  url: https://github.com/modelcontextprotocol/modelcontextprotocol
+  url_status: exists
+  current_ref: release 2026-07-28 (spec revision tag)
+  commit_sha: fdc75bd0668db05f5b43e4fc76c2e5aa54296a42 (HEAD; tag 2026-07-28 object 5f5440bb26a62e2cf3440b92da5a667efa03b267)
+  license_spdx: 'Apache-2.0 for new contributions / MIT legacy / CC-BY-4.0 docs (GitHub: NOASSERTION)'
+  license_restrictions: none
+  relevance: Protocol spec revision 2026-07-28
+  disposition: adopt-concept
+  rationale: Conformance target; pin the dated revision.
+  preserved_notices:
+  - Apache-2.0/MIT/CC-BY-4.0 attribution per LICENSE
+  evidence:
+  - https://github.com/modelcontextprotocol/modelcontextprotocol/releases/tag/2026-07-28
+  retrieved: '2026-11-28'

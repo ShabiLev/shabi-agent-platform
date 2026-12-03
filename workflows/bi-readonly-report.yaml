@@ -1,0 +1,52 @@
+id: bi-readonly-report
+version: 1
+description: Produces a Business Intelligence report from read-only queries with cardinality checks, type-safe query rules and independent count verification before numbers are published.
+triggers:
+- a report or KPI query is requested
+- a report total changed after a query change
+- a reconciliation shows duplicates or missing rows
+preconditions:
+- a read-only data path is confirmed
+- no real customer data or private schema is placed in public fixtures
+agents:
+- sql
+- mongodb
+- data-quality-reconciliation
+skills:
+- cardinality-analysis
+- type-safe-queries
+- sql-server-reporting
+- mongodb-reporting
+- data-integrity-testing
+- metabase-reporting
+steps:
+- confirm-read-only-access-and-environment
+- inventory-types-collations-and-grain
+- write-type-safe-parameterized-queries
+- measure-join-fan-out-and-orphans
+- run-bounded-sample-and-independent-counts
+- assemble-report-with-query-references
+- independent-count-verification
+- final-evidence
+parallelizable_steps: []
+gates:
+- all queries are read-only; any write statement stops the workflow
+- row counts before and after each join are recorded
+- user-supplied values are parameterized, never concatenated
+- report totals agree with independent base-table counts or differences are explained
+- no private schema or customer data is used in public fixtures
+failure_handling:
+- if only a writable connection exists without an approved read-only path, stop and report
+- if totals disagree, return to the cardinality step and explain the difference before publishing
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- query text and results per count
+- join-by-join cardinality table
+- read-only access statement
+outputs:
+- report with query references
+- cardinality report
+definition_of_done:
+- counts reconcile with independent checks
+- all queries are read-only
+- an independent verification is recorded

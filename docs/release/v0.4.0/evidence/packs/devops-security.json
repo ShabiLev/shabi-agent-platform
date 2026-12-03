@@ -1,0 +1,102 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'platform-runtime-change', agents ['agent-system-architect', 'devops', 'release-manager', 'security', 'senior-qa', 'shabi-conductor', 'solution-architect']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools []; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow security-review: 2 agents, 4 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: ['risk-analysis'])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "scanned ['dev.example.test', 'staging.example.test'] within authorized ['dev.example.test', 'staging.example.test']",
+      "gate": "review scope and authorized targets must be confirmed",
+      "id": "scope-authorized",
+      "ok": true
+    },
+    {
+      "detail": "unvalidated findings []",
+      "gate": "every finding must be validated",
+      "id": "findings-validated",
+      "ok": true
+    },
+    {
+      "detail": "all secret-like variables are references",
+      "gate": "every finding must be validated",
+      "id": "env-secrets-hygiene",
+      "ok": true
+    },
+    {
+      "detail": "missing required variables []; undeclared differences []",
+      "gate": "every finding must be validated",
+      "id": "env-parity",
+      "ok": true
+    },
+    {
+      "detail": "one artifact promoted unchanged, prod approver is not the author, rollback recorded, no hand edit",
+      "gate": "critical confirmed findings block release",
+      "id": "env-promotion",
+      "ok": true
+    },
+    {
+      "detail": "computed RELEASE, stated RELEASE",
+      "gate": "critical confirmed findings block release",
+      "id": "release-decision",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "d6377d595f3763f8517114d0131413df68accb8a44c927eceb8c14f5590436ff",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "DevOps or platform engineer with application-security experience in environment promotion and secrets handling, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "devops-security",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [],
+    "conductor_agents": [
+      "agent-system-architect",
+      "devops",
+      "release-manager",
+      "security",
+      "senior-qa",
+      "shabi-conductor",
+      "solution-architect"
+    ],
+    "conductor_routes_to_pack_workflow": false,
+    "conductor_workflow": "platform-runtime-change"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "security-review"
+}

@@ -1,0 +1,36 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "8e272dbca8327030f3fc569dae46855b9743eb147002f0946b258c8d1e8e274f"
+  },
+  "direction": "ltr",
+  "format": "pptx",
+  "kind": "presentation",
+  "language": "en",
+  "path": "deck-en.pptx",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "1695fc6758c587af3c61c28241389c8d128cf7c15709a6fbc2e275e5d0442969",
+    "tool_versions": {
+      "lxml": "6.1.3",
+      "pptx": "1.0.2",
+      "python": "3.13.13"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 35007,
+  "template": "status-deck",
+  "title": "Status",
+  "validation": {
+    "not_verified": [
+      "visual_layout"
+    ],
+    "status": "PASS"
+  },
+  "version": 3,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

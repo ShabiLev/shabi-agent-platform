@@ -1,0 +1,46 @@
+# Provenance: ported from PR #3 (origin/feat/v0.4.0-context-intelligence-tool-governance) commit 5178351,
+# file benchmarks/v0.4.0/manifest.yaml, unchanged. Results remain NOT_VERIFIED.
+# Consumed by src/shabi_platform/benchmark_ab.py (live A/B record contract); the offline
+# routing benchmark (shabi benchmark) reads only benchmarks/v0.4.0/projects and /scenarios.
+schemaVersion: 1
+release: 0.4.0
+repository_state_required: true
+acceptance_criteria_required: true
+variants: [BASELINE, CBM, SERENA, ROUTED]
+optional_variants: [GRAFT]
+workloads:
+  - shape: legacy-csharp
+    fixture: sanitized-or-local-manifest
+    tasks: [locate-feature, caller-callee, ui-service-dal-trace, change-impact, test-impact]
+  - shape: react-typescript
+    fixture: sanitized-or-local-manifest
+    tasks: [locate-feature, symbol-reference, ui-api-trace, root-cause, safe-refactor-plan]
+  - shape: python-api
+    fixture: sanitized-or-local-manifest
+    tasks: [route-discovery, caller-callee, change-impact, root-cause, test-impact]
+  - shape: shabi-platform
+    fixture: repository
+    tasks: [routing-trace, registry-impact, symbol-reference, safe-refactor-plan, test-impact]
+measurements:
+  - correct
+  - source_files
+  - symbols
+  - call_chain
+  - unsupported_high_risk_claims
+  - false_graph_edges
+  - tool_calls
+  - files_read
+  - input_tokens
+  - output_tokens
+  - tool_result_tokens
+  - time_to_first_source_ms
+  - wall_clock_ms
+  - crashes
+  - timeouts
+  - windows_failures
+adoption:
+  correctness_regression_allowed: false
+  unsupported_high_risk_claims_allowed: 0
+  live_pilot_required: true
+  windows_required: true
+results: NOT_VERIFIED

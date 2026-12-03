@@ -1,0 +1,72 @@
+schemaVersion: 2
+project:
+  name: SQL Metabase Reporting
+  type: [data, reporting]
+  description: >
+    SQL Server KPI reporting stack with Metabase dashboards and scheduled
+    Hebrew RTL HTML email reports for business stakeholders.
+repository:
+  url: "https://example.local/sql-metabase-reporting.git"
+  localPath: "C:/projects/sql-metabase-reporting"
+  defaultBranch: main
+platform:
+  version: "0.4.0rc1"
+languages:
+  code: [sql]
+  ui: [he, en]
+  documentation: [en, he]
+directionality:
+  rtl: true
+  ltr: true
+technology:
+  database: ["sql-server"]
+capabilities:
+  database_sqlserver: true
+  metabase: true
+  rtl_hebrew: true
+  browser_testing: false
+  security_testing: false
+  database_mongodb: false
+tools:
+  sqlcmd: true
+  context7: true
+  playwright: false
+  skillui: false
+  strix: false
+  github: false
+environments:
+  dev:
+    description: Local/dev SQL Server instance with sample data
+  staging:
+    description: Reporting instance mirroring production schema
+  prod:
+    description: Production reporting database (read-only access for reports)
+data:
+  tenancy: multi-tenant
+  classification: internal
+  reconciliation: false
+quality:
+  unit_tests: optional
+  integration_tests: required
+  e2e_tests: false
+  browser_verification: optional
+  security_scan: optional
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false
+project_conventions:
+  stored_procedure_prefix: usp_
+  report_email_charset: UTF-8
+  html_email_direction: rtl
+known_risks:
+  - Hebrew collation and RTL HTML rendering can break across email clients.
+  - KPI stored procedures depend on correct date-window and IsDeleted filtering logic.
+  - Metabase dashboard queries must stay in sync with underlying schema changes.
+owners:
+  - owner@example.com

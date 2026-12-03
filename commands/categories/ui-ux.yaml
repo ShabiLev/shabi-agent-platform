@@ -1,0 +1,57 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: ui-ux
+  description: Review a rendered interface for usability, accessibility, consistency, and responsive behavior.
+  implementation_type: workflow-command
+  syntax: /command <interface-or-flow> [--platform value] [--format report]
+  arguments: {subject: required, flags: [project, repo, env, platform, format, depth, scope, output]}
+  when_to_use: [When a web or mobile interface requires rendered UX and interaction validation.]
+  when_not_to_use: [When no renderable interface or representative evidence is available.]
+  prompt_template: "Review the complete rendered interface for {subject}. Reuse the design system; verify desktop, tablet and phone layouts, overflow, navigation, keyboard, focus, labels, contrast, touch targets, loading/empty/error/disabled/success states, RTL/LTR and reduced motion as relevant. Produce {format} with screenshots or equivalent evidence and explicit unverified areas."
+  capabilities: {agents: [ui-ux, senior-qa, accessibility-i18n-rtl], skills: [usability-review, ui-consistency, browser-verification, accessibility-testing], tools: [playwright], workflow: feature}
+  expected_output: [A severity-ranked UI/UX report with reproduction evidence, impact, and focused recommendations.]
+  guardrails: [Do not claim responsive or browser behavior from source inspection alone.]
+  examples: [/ui-review tenant dashboard]
+  related_commands: [mobile-check, accessibility]
+  output_formats: [report, markdown, checklist, table, json]
+  tags: [ui, ux, browser, accessibility]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: ui-review
+    description: Perform a full rendered UI and usability review of a defined flow.
+    examples: [/ui-review tenant dashboard]
+    related_commands: [design-review, accessibility, responsive]
+  - <<: *defaults
+    name: mobile-check
+    description: Verify the entire interface across phone, tablet, and desktop interaction surfaces.
+    prompt_template: "Inspect the entire interface for {subject}, not only the current page. Verify phone, tablet and desktop widths; overflow; navigation; tables; forms; modals; dropdowns; font sizes; touch targets; sticky elements; scroll behavior; keyboard/focus; RTL/LTR; loading, empty and error states. Use a real rendered browser or device where enabled and output {format} evidence."
+    examples: [/mobile-check customer portal]
+    related_commands: [responsive, browser-matrix, accessibility]
+  - <<: *defaults
+    name: responsive
+    description: Validate layout and interaction behavior across representative viewport boundaries.
+    examples: [/responsive admin dashboard]
+    related_commands: [mobile-check, browser-matrix, navigation-review]
+  - <<: *defaults
+    name: design-review
+    description: Assess hierarchy, consistency, clarity, interaction affordances, and product fit.
+    examples: [/design-review onboarding flow]
+    related_commands: [ui-review, dashboard-review, table-review]
+  - <<: *defaults
+    name: dashboard-review
+    description: Review dashboard hierarchy, metric semantics, filters, states, and actionability.
+    examples: [/dashboard-review operations dashboard]
+    related_commands: [dashboard, table-review, ui-review]
+  - <<: *defaults
+    name: table-review
+    description: Review data tables for semantics, density, sorting, filtering, states, and responsiveness.
+    examples: [/table-review tenant transactions]
+    related_commands: [dashboard-review, mobile-check, sql-report]
+  - <<: *defaults
+    name: navigation-review
+    description: Validate information architecture, route predictability, back behavior, and focus order.
+    examples: [/navigation-review admin portal]
+    related_commands: [ui-review, responsive, repo-map]

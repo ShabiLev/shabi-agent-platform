@@ -1,0 +1,32 @@
+id: qa-report
+version: 1
+title: QA report
+description: 'QA report: scope, results, defects, risks and an explicit list of checks
+  that were not run.'
+kind: qa-report
+formats:
+- docx
+- pdf
+- md
+- html
+languages:
+- en
+- he
+input: blocks
+required_sections:
+  en:
+  - Summary
+  - Scope
+  - Test Results
+  - Defects
+  - Risks
+  - Not Verified
+  - Conclusion
+  he:
+  - תקציר
+  - היקף
+  - תוצאות בדיקה
+  - ליקויים
+  - סיכונים
+  - לא אומת
+  - מסקנה

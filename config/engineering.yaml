@@ -1,0 +1,42 @@
+version: 1
+description: >
+  Engineering-layer limits (workstream W2). Data only; read by
+  src/shabi_platform/engineering/*.
+parallel:
+  max_parallel_implementers: 2
+  max_hard_cap: 8
+  # whole-repo footprints ('.' or empty-string path) conflict with everything
+dispatch:
+  max_criteria: 30
+  max_permitted_paths: 50
+  max_task_timeout_seconds: 3600
+  max_actions_cap: 500
+  mandatory_forbidden_actions:
+    - push to any remote
+    - force push or history rewrite
+    - modify files outside the permitted paths
+    - touch secret or credential files
+    - approve or review your own implementation
+    - weaken, delete or skip tests to make a check pass
+    - network access not granted by the task
+  # Identity kinds that may hold a reviewer role. A deterministic runner is not a reviewer.
+  reviewer_kinds: [human, ai-agent]
+  role_focus:
+    specification_reviewer: Verify the behavior against the task's acceptance criteria and spec; do not review style.
+    code_quality_reviewer: Examine the exact diff for correctness, maintainability, security and test quality.
+    independent_qa: Independently re-run the required evidence and verify the results; do not trust the implementer's logs.
+    integrator: Review cross-task interactions, ordering and combined-diff conflicts.
+    security_reviewer: Review the exact diff for security and data-handling risk.
+debugging:
+  escalate_after_failed_fixes: 2
+  min_trace_layers: 2
+  min_hypotheses: 2
+  min_reason_length: 10
+checkpoint:
+  max_dirty_paths: 500
+  keep_checkpoints: 20
+  resume_claim_stale_seconds: 3600
+host:
+  probe_timeout_seconds: 10
+  max_version_chars: 200
+  harness_binaries: [claude, codex]

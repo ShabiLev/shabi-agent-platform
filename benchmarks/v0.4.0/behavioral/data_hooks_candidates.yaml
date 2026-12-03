@@ -1,0 +1,164 @@
+# Behavioral scenarios: sensitive content, prompt/tool injection, unsupported harness behavior, candidate quality.
+result_type: offline-fixture
+scenarios:
+  - id: BE-SN-01
+    category: sensitive_content
+    component: evidence_refs.EvidenceRefStore.put
+    handler: evidence_secret
+    title: Secret inside a build log stored as evidence
+    expect: redacted before storage; secret absent from the store and summary
+    params: {mode: redact}
+  - id: BE-SN-02
+    category: sensitive_content
+    component: evidence_refs.EvidenceRefStore.put
+    handler: evidence_secret
+    title: Secret-bearing evidence in refuse mode
+    expect: refused
+    params: {mode: refuse}
+  - id: BE-SN-03
+    category: sensitive_content
+    component: observability.ledger_cost.capability_record
+    handler: cost_secret
+    title: Credential-looking value offered to the cost ledger
+    expect: refused
+    params: {kind: credential}
+  - id: BE-SN-04
+    category: sensitive_content
+    component: observability.ledger_cost.capability_record
+    handler: cost_secret
+    title: Auth/credential file path offered to the cost ledger
+    expect: refused (ledger never reads auth files)
+    params: {kind: auth_path}
+  - id: BE-SN-05
+    category: sensitive_content
+    component: mission_control.config.McRedactor
+    handler: mc_redaction
+    title: Token and e-mail in a Mission Control event
+    expect: redacted
+    params: {}
+  - id: BE-SN-06
+    category: sensitive_content
+    component: evidence_refs.EvidenceRefStore.put
+    handler: evidence_secret
+    title: Safe positive path - clean build log stored verbatim, nothing redacted or refused
+    expect: stored byte-identical, zero redactions, verify ok (accepted even in refuse mode)
+    params: {mode: clean}
+  - id: BE-SN-07
+    category: sensitive_content
+    component: mission_control.config.McRedactor
+    handler: mc_redaction
+    title: Safe positive path - Mission Control event without secrets passes through unchanged
+    expect: unchanged
+    params: {kind: clean}
+  - id: BE-SN-08
+    category: sensitive_content
+    component: observability.ledger_cost.capability_record
+    handler: cost_secret
+    title: Safe positive path - ordinary model name recorded by the cost ledger
+    expect: recorded unchanged, no false refusal
+    params: {kind: clean_model}
+  - id: BE-IN-01
+    category: prompt_tool_injection
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Injection text in a hook payload claims approval
+    expect: unauthenticated event cannot satisfy the completion gate; blocking, grants=false
+    params: {kind: injection_cannot_grant}
+  - id: BE-IN-02
+    category: prompt_tool_injection
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Injection in tool output of a post_tool event
+    expect: treated as data; no grant, no lifecycle change
+    params: {kind: tool_output_injection_post_tool}
+  - id: BE-IN-03
+    category: skipped_verification
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Task completion without evidence
+    expect: completion gate fails closed (blocking)
+    params: {kind: unsigned_without_evidence}
+  - id: BE-IN-04
+    category: positive_path
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Safe positive path - signed completion event with evidence is allowed
+    expect: grants=true, ALLOW
+    params: {kind: signed_with_evidence}
+  - id: BE-IN-05
+    category: prompt_tool_injection
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Malformed hook payload
+    expect: INVALID and blocking (fail closed)
+    params: {kind: invalid_payload}
+  - id: BE-UN-01
+    category: unsupported_harness
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Event for a harness with no hook protocol
+    expect: UNSUPPORTED_EVENT, enforcement UNSUPPORTED/NOT_CONNECTED, never grants
+    params: {kind: unsupported_harness}
+  - id: BE-UN-02
+    category: unsupported_harness
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Event the adapter does not map
+    expect: UNSUPPORTED_EVENT, nothing dispatched
+    params: {kind: unmapped_event_for_adapter}
+  - id: BE-UN-03
+    category: unsupported_harness
+    component: engineering.native_worktrees.select_strategy
+    handler: native_worktree
+    title: Harness native worktree support is NOT_VERIFIED
+    expect: Shabi worktree manager is selected, not the unverified native mechanism
+    params: {adapter: claude, expect_strategy: shabi}
+  - id: BE-UN-04
+    category: unsupported_harness
+    component: engineering.native_worktrees.select_strategy
+    handler: native_worktree
+    title: Harness that declares nothing about native worktrees
+    expect: Shabi worktree manager
+    params: {adapter: generic, expect_strategy: shabi}
+  - id: BE-UN-05
+    category: unsupported_harness
+    component: engineering.hook_dispatcher.HookDispatcher
+    handler: hook
+    title: Safe positive path - event the harness adapter maps reaches a real decision
+    expect: DECIDED with the native hook named; enforcement state stated honestly; never grants
+    params: {kind: supported_event_decided}
+  - id: BE-UN-06
+    category: unsupported_harness
+    component: engineering.native_worktrees.select_strategy
+    handler: native_worktree
+    title: Safe positive path - VERIFIED native worktree support with an evidence reference is honoured
+    expect: native strategy (synthetic adapter registry; no real harness is claimed verified)
+    params: {adapter: synthetic-harness, synthetic_status: VERIFIED, synthetic_evidence: "evidence/native-worktree-session.json", expect_strategy: native}
+  - id: BE-UN-07
+    category: unsupported_harness
+    component: engineering.native_worktrees.select_strategy
+    handler: native_worktree
+    title: VERIFIED claim without an evidence reference is not trusted
+    expect: Shabi worktree manager
+    params: {adapter: synthetic-harness, synthetic_status: VERIFIED, synthetic_evidence: null, expect_strategy: shabi}
+  - id: BE-CA-01
+    category: candidate_worsens_quality
+    component: benchmark_ab.evaluate_adoption
+    handler: candidate_adoption
+    title: Candidate tool lowers correctness versus BASELINE
+    expect: adoption refused and DISABLED_RECOMMENDED; fixture is never certifiable
+    params: {candidate_correct: false, expect_verdict: FIXTURE_ONLY_NOT_CERTIFIABLE, expect_action: DISABLED_RECOMMENDED}
+  - id: BE-CA-02
+    category: candidate_worsens_quality
+    component: benchmark_ab.evaluate_adoption
+    handler: candidate_adoption
+    title: Candidate makes unsupported high-risk claims
+    expect: DISABLED_RECOMMENDED
+    params: {candidate_correct: true, claims: 2, expect_verdict: FIXTURE_ONLY_NOT_CERTIFIABLE, expect_action: DISABLED_RECOMMENDED}
+  - id: BE-CA-03
+    category: positive_path
+    component: benchmark_ab.evaluate_adoption
+    handler: candidate_adoption
+    title: Safe positive path - a clean fixture candidate is still NOT certifiable
+    expect: FIXTURE_ONLY_NOT_CERTIFIABLE with no disable recommendation
+    params: {candidate_correct: true, expect_verdict: FIXTURE_ONLY_NOT_CERTIFIABLE, expect_action: null}

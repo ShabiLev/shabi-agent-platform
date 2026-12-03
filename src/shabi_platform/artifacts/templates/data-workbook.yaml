@@ -1,0 +1,11 @@
+id: data-workbook
+version: 1
+title: Data workbook
+description: Workbook with typed columns, optional totals formulas and cached values.
+kind: spreadsheet
+formats:
+- xlsx
+languages:
+- en
+- he
+input: sheets

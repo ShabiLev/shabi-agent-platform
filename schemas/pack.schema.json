@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/pack.schema.json",
+  "title": "Shabi Professional Domain Pack Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "summary", "maturity", "dependencies", "optional_tools", "install", "triggers",
+               "agents", "skills", "workflows", "gaps", "risks", "permissions", "representative_workflow", "source_evidence", "tests"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "summary": {"type": "string", "minLength": 20},
+    "maturity": {"enum": ["DRAFT", "TESTED"]},
+    "dependencies": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}, "uniqueItems": true},
+    "optional_packs": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"}, "uniqueItems": true},
+    "optional_tools": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "install": {
+      "type": "object", "additionalProperties": false,
+      "required": ["default_profiles", "default_enabled"],
+      "properties": {
+        "default_profiles": {"type": "array", "items": {"type": "string"}},
+        "default_enabled": {"type": "boolean"}
+      }
+    },
+    "triggers": {
+      "type": "object", "additionalProperties": false, "required": ["tags"],
+      "properties": {"tags": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}}
+    },
+    "agents": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "skills": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "workflows": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "gaps": {"type": "array", "items": {"type": "string", "minLength": 5}},
+    "risks": {"type": "array", "items": {"type": "string", "minLength": 5}, "minItems": 1},
+    "examples": {"type": "array", "items": {"type": "string"}},
+    "tests": {"type": "array", "items": {"type": "string", "pattern": "^tests/[A-Za-z0-9_./-]+[.]py$"}, "minItems": 1, "uniqueItems": true},
+    "evidence": {
+      "type": "array", "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["kind", "reviewer", "ref", "date"],
+        "properties": {
+          "kind": {"const": "independent-review"},
+          "reviewer": {"type": "string", "minLength": 3},
+          "ref": {"type": "string", "minLength": 3},
+          "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+        }
+      }
+    },
+    "permissions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["write_access", "auto_publish", "auto_send", "financial_transactions", "requires_explicit_approval_for", "authorized_targets_only"],
+      "properties": {
+        "write_access": {"enum": ["read-only", "propose-only"]},
+        "auto_publish": {"const": false},
+        "auto_send": {"const": false},
+        "financial_transactions": {"const": false},
+        "requires_explicit_approval_for": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "authorized_targets_only": {"const": true},
+        "independent_review_required": {"type": "boolean"},
+        "send_requires_explicit_approval": {"const": true}
+      }
+    },
+    "representative_workflow": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["workflow"],
+         "properties": {"workflow": {"type": "string"}}},
+        {"type": "object", "additionalProperties": false, "required": ["dry_run", "plan"],
+         "properties": {"dry_run": {"const": true}, "plan": {"type": "array", "items": {"type": "string"}, "minItems": 2}}}
+      ]
+    },
+    "source_evidence": {
+      "type": "object", "additionalProperties": false, "required": ["origin", "license", "verified", "notes"],
+      "properties": {
+        "origin": {"type": "string", "minLength": 3},
+        "license": {"type": "string", "minLength": 1},
+        "verified": {"type": "boolean"},
+        "notes": {"type": "string"},
+        "reported_license": {"type": "string", "minLength": 1},
+        "license_evidence": {
+          "type": "object", "additionalProperties": false, "required": ["source", "retrieved", "origin", "verified"],
+          "properties": {
+            "source": {"type": "string", "minLength": 3},
+            "retrieved": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "commit_sha": {"type": "string"},
+            "origin": {"type": "string", "minLength": 3},
+            "verified": {"type": "boolean"},
+            "note": {"type": "string"}
+          }
+        }
+      }
+    },
+    "functional_evidence": {
+      "type": "object", "additionalProperties": false, "required": ["path", "command"],
+      "properties": {"path": {"type": "string", "minLength": 3}, "command": {"type": "string", "minLength": 3}}
+    },
+    "expert_review": {
+      "type": "object", "additionalProperties": false, "required": ["status", "required_reviewer_qualification"],
+      "properties": {
+        "status": {"enum": ["PENDING_EXPERT_REVIEW"]},
+        "required_reviewer_qualification": {"type": "string", "minLength": 10},
+        "tracking": {"type": "string"}
+      }
+    }
+  }
+}

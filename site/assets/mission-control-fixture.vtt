@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Mission Control opens on the project and its progress: one of three tasks verified (fixture data).
+
+00:00:04.000 --> 00:00:16.000
+Each task's detail is opened in turn: state, owner, tool calls, errors, retries and tokens.
+
+00:00:16.000 --> 00:00:21.000
+The catalog panel lists registry entries as text only.

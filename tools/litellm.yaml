@@ -1,0 +1,48 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: litellm
+type:
+- gateway
+purpose:
+- model-routing
+detect:
+  commands:
+  - litellm
+platform_required: false
+relevance:
+  tool_ids:
+  - litellm
+installation:
+  provider: docker
+risk:
+  level: medium
+permissions:
+  filesystem: scoped
+  network: allowed
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: BLOCKED
+  maturity: 'blocked: see docs/release/v0.4.0/intake/dispositions.yaml'
+  capability: model-gateway
+  license:
+    spdx: MIT
+    restriction: none
+  source_repository: https://github.com/BerriAI/litellm
+  version_policy: unknown
+  tested_version: null
+  locality: unknown
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities: []
+  write_capabilities: []
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  prohibited_versions:
+  - 1.82.7
+  - 1.82.8
+  known_limitations:
+  - Never floating latest; verify signature/digest; no public proxy

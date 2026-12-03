@@ -1,0 +1,9 @@
+release smoke check (synthetic)
+GET /health -> HTTP/1.1 200 in 12 ms
+GET /api/items -> HTTP/1.1 200 in 31 ms
+GET /api/items/9 -> HTTP/1.1 404 in 9 ms
+POST /api/orders -> HTTP/1.1 201 in 77 ms
+POST /api/orders -> HTTP/1.1 409 in 41 ms
+GET /api/report -> HTTP/1.1 503 in 3012 ms
+retry GET /api/report status=200 attempt 2
+summary status=503 first attempt, status=200 after retry, 1 failure

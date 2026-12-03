@@ -1,0 +1,52 @@
+id: visual-qa-review
+version: 1
+description: Reviews a built UI for visual consistency, accessibility and RTL correctness with evidence from the rendered interface, and states honestly which checks could not be run.
+triggers:
+- a UI change needs visual QA
+- accessibility or Hebrew RTL layout needs checking
+- a design must be compared to the implementation
+preconditions:
+- a runnable build or rendered pages are available
+- the design reference or style rules are available
+agents:
+- ui-ux
+- accessibility-i18n-rtl
+- frontend
+skills:
+- visual-quality-review
+- accessibility-testing
+- accessibility-rtl-review
+- ui-consistency
+- browser-verification
+tools:
+- playwright
+steps:
+- collect-design-reference-and-target-pages
+- render-pages-and-capture-screenshots
+- check-visual-consistency-against-reference
+- check-accessibility-contrast-focus-and-labels
+- check-rtl-direction-and-mixed-content
+- record-defects-with-severity-and-screenshots
+- independent-review
+- final-evidence
+parallelizable_steps: []
+gates:
+- only screenshots actually captured from the rendered interface are claimed as evidence
+- checks that could not be run are listed as NOT RUN with the reason
+- RTL review is mandatory when Hebrew content is present
+- accessibility findings cite the specific element and criterion
+failure_handling:
+- if the build cannot render, report the blocker; do not describe how the UI would look
+- if a defect is fixed, re-capture the screenshot as evidence
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- captured screenshots with page references
+- defect list with severity
+- NOT RUN list
+outputs:
+- visual QA report
+- defect list
+definition_of_done:
+- every claimed check has captured evidence
+- unrun checks are listed
+- an independent review is recorded

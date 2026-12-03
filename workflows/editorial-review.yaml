@@ -1,0 +1,44 @@
+id: editorial-review
+version: 1
+description: Reviews a human or model rewrite against its source with the deterministic editorial fidelity checker (numbers, quotes, citations, identifiers, language and direction), falling back to the original on any violation.
+triggers:
+- a text needs clearer or more natural wording
+- Hebrew or mixed Hebrew and English text needs tightening with direction preserved
+- a rewrite must be checked for added claims
+preconditions:
+- the source text and audience are provided by the user
+agents:
+- technical-documentation
+- accessibility-i18n-rtl
+skills:
+- communication-editorial-quality
+- documentation-accuracy-review
+- accessibility-rtl-review
+steps:
+- receive-source-text-and-audience
+- extract-protected-tokens
+- obtain-rewrite-from-human-or-model
+- run-deterministic-fidelity-check
+- fall-back-to-original-on-violation
+- human-review-of-result
+- final-evidence
+parallelizable_steps: []
+gates:
+- protected tokens (numbers, quotations, citations, identifiers) must be unchanged
+- language and direction of the source must be preserved
+- added numbers, quotations, citations or new proper nouns are violations
+- on any violation the original text is returned unchanged
+- no claim is made about bypassing AI-text detection
+failure_handling:
+- if the check reports a violation, return the original and list what could not be safely improved
+- if the rewrite is empty or not text, return the original
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- fidelity check result with token comparison
+- language and direction check result
+outputs:
+- suggested text or the original with explanation
+- change summary
+definition_of_done:
+- the checker passed or the original was returned
+- a human reviewed the result before use

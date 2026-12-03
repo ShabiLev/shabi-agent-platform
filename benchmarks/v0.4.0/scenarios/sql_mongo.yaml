@@ -1,0 +1,45 @@
+scenarios:
+- id: sql-001-sqlserver-report
+  domain: sql-mongo
+  kind: regular
+  project: data-open
+  task: Write a SQL Server report with a date window and validation counts
+  expect:
+    agents_include:
+    - sql
+    - dba
+    - senior-qa
+    skills_include:
+    - sql-server-reporting
+    workflow: database-change
+    gates_include:
+    - data-safety
+- id: sql-002-mongo-aggregation
+  domain: sql-mongo
+  kind: regular
+  project: data-open
+  task: Create MongoDB aggregation for orders and receipts per tenant and export to CSV
+  expect:
+    agents_include:
+    - mongodb
+    - dba
+    agents_exclude:
+    - sql
+    skills_include:
+    - mongodb-reporting
+    workflow: database-change
+    gates_include:
+    - data-safety
+- id: sql-003-sql-duplicates-skills
+  domain: sql-mongo
+  kind: regular
+  project: data-open
+  task: Debug the SQL stored procedure that returns duplicate rows in the KPI report
+  expect:
+    agents_include:
+    - sql
+    skills_include:
+    - sql-server-reporting
+    - data-integrity-testing
+    classification_include:
+    - sql

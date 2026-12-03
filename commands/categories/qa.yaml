@@ -1,0 +1,146 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: qa
+  description: Apply a focused senior-QA method to the supplied scope.
+  implementation_type: workflow-command
+  syntax: /command <subject> [--platform value] [--scope value] [--format report]
+  arguments: {subject: required, flags: [project, repo, env, platform, format, depth, scope, output, priority]}
+  when_to_use: [When test design, verification, quality risk, or release evidence is required.]
+  when_not_to_use: [When the request is only for implementation with no QA deliverable.]
+  prompt_template: "Apply the named QA method to {subject}. Establish scope and acceptance criteria, cover happy, negative, boundary, integration and regression risks as applicable, identify evidence and traceability, and produce {format}. Never claim an unexecuted test passed."
+  capabilities: {agents: [senior-qa], skills: [test-design, test-evidence-collection], tools: [], workflow: feature}
+  expected_output: [A risk-prioritized QA artifact with coverage, evidence requirements, and explicit gaps.]
+  guardrails: [Separate planned, executed, passed, failed, blocked, and not-run checks.]
+  examples: [/qa checkout feature]
+  related_commands: [testplan, coverage]
+  output_formats: [report, markdown, checklist, table, json]
+  tags: [qa, testing, evidence]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: qa
+    description: Select and apply the appropriate QA strategy for a product or change.
+    examples: [/qa checkout feature]
+    related_commands: [testplan, riskbased, coverage]
+  - <<: *defaults
+    name: testplan
+    aliases: [test-plan]
+    description: Create a scoped risk-based test plan with entry and exit criteria.
+    examples: [/testplan checkout --platform mobile --priority critical]
+    related_commands: [testcases, riskbased, coverage]
+  - <<: *defaults
+    name: testcases
+    aliases: [test-cases]
+    description: Design traceable test cases with preconditions, data, steps, and outcomes.
+    examples: [/testcases refund workflow]
+    related_commands: [testplan, test-data, acceptance]
+  - <<: *defaults
+    name: regression
+    description: Define and assess regression coverage around a proposed or completed change.
+    capabilities: {agents: [senior-qa], skills: [regression-analysis, test-evidence-collection], tools: [], workflow: feature}
+    examples: [/regression authentication changes]
+    related_commands: [smoke, coverage, testplan]
+  - <<: *defaults
+    name: smoke
+    description: Build a minimal high-signal smoke suite for critical system viability.
+    examples: [/smoke production deployment]
+    related_commands: [sanity, regression, release-readiness]
+  - <<: *defaults
+    name: sanity
+    description: Define a narrow confirmation suite for a specific fix or changed area.
+    examples: [/sanity payment retry fix]
+    related_commands: [smoke, regression, acceptance]
+  - <<: *defaults
+    name: exploratory
+    description: Design time-boxed exploratory charters with risks, heuristics, and evidence.
+    capabilities: {agents: [senior-qa], skills: [exploratory-testing, test-evidence-collection], tools: [], workflow: feature}
+    examples: [/exploratory new tenant onboarding]
+    related_commands: [bughunt, riskbased, coverage]
+  - <<: *defaults
+    name: coverage
+    description: Map requirements and risks to existing tests and expose meaningful gaps.
+    capabilities: {agents: [senior-qa], skills: [test-coverage-analysis], tools: [], workflow: feature}
+    examples: [/coverage checkout service]
+    related_commands: [testplan, regression, riskbased]
+  - <<: *defaults
+    name: riskbased
+    aliases: [risk-based]
+    description: Prioritize testing by likelihood, impact, detectability, and change exposure.
+    capabilities: {agents: [senior-qa], skills: [risk-analysis, test-design], tools: [], workflow: feature}
+    examples: [/riskbased release v2.4.0]
+    related_commands: [risk, testplan, coverage]
+  - <<: *defaults
+    name: acceptance
+    description: Derive testable acceptance criteria and identify ambiguous business rules.
+    examples: [/acceptance loyalty redemption]
+    related_commands: [testcases, testplan, decision]
+  - <<: *defaults
+    name: release-readiness
+    description: Evaluate release readiness against scope, evidence, risks, rollback, and monitoring.
+    capabilities: {agents: [release-manager, senior-qa, security], skills: [release-gating, release-validation, security-review], tools: [github], workflow: release}
+    prompt_template: "Assess release readiness for {subject}. Verify version, scope, changelog, exact test evidence, independent review, security, CI, migration/rollback, monitoring and post-release checks. Return PASS, FAIL, BLOCKED, or NOT VERIFIED per gate in {format}; never infer green status."
+    examples: [/release-readiness v2.4.0]
+    related_commands: [pr-ready, ci-check, release-notes]
+  - <<: *defaults
+    name: bughunt
+    aliases: [bug-hunt]
+    description: Investigate a flow systematically for reproducible defects and adjacent risks.
+    capabilities: {agents: [senior-qa], skills: [exploratory-testing, negative-testing, boundary-testing], tools: [], workflow: bug-fix}
+    examples: [/bughunt login flow]
+    related_commands: [rootcause, exploratory, reproduce]
+  - <<: *defaults
+    name: defect-analysis
+    description: Analyze defect patterns, impact, escape points, and prevention opportunities.
+    examples: [/defect-analysis payment defects Q2]
+    related_commands: [rootcause, bughunt, coverage]
+  - <<: *defaults
+    name: test-data
+    description: Design privacy-safe deterministic test data for positive and negative scenarios.
+    capabilities: {agents: [senior-qa, data-quality-reconciliation], skills: [test-design, data-integrity-testing], tools: [], workflow: feature}
+    examples: [/test-data multi-tenant billing]
+    related_commands: [testcases, api-negative, sql-validation]
+  - <<: *defaults
+    name: api-testpack
+    aliases: [api-test-pack]
+    description: Build a reusable API test pack spanning contract, negative, auth, and reliability checks.
+    capabilities: {agents: [api-test-automation-engineer, senior-qa], skills: [api-testing, contract-testing, negative-testing, api-postman-automation], tools: [postman, newman], workflow: api-contract-change}
+    examples: [/api-testpack orders API]
+    related_commands: [api-test, api-contract, api-negative]
+  - <<: *defaults
+    name: mobile-test
+    description: Design mobile validation across lifecycle, permissions, devices, and interruptions.
+    capabilities: {agents: [mobile-qa, senior-qa], skills: [mobile-qa-testing, regression-analysis], tools: [adb], workflow: mobile-feature}
+    examples: [/mobile-test notification reader]
+    related_commands: [mobile-check, compatibility, regression]
+  - <<: *defaults
+    name: browser-matrix
+    description: Define browser and viewport coverage from user, risk, and support evidence.
+    capabilities: {agents: [senior-qa, ui-ux], skills: [browser-verification, risk-analysis], tools: [playwright], workflow: feature}
+    examples: [/browser-matrix customer portal]
+    related_commands: [compatibility, responsive, mobile-check]
+  - <<: *defaults
+    name: compatibility
+    description: Plan compatibility validation across supported platforms, versions, and devices.
+    examples: [/compatibility Android 12-16]
+    related_commands: [browser-matrix, mobile-test, responsive]
+  - <<: *defaults
+    name: performance-test
+    description: Design measurable load, latency, throughput, endurance, and recovery tests.
+    capabilities: {agents: [performance-observability, senior-qa], skills: [performance-reliability-engineering, performance-smoke], tools: [], workflow: performance-investigation}
+    examples: [/performance-test transaction API]
+    related_commands: [api-load, mongo-performance, sql-optimize]
+  - <<: *defaults
+    name: security-review
+    description: Review authorized scope for security regressions, exposure, and missing controls.
+    capabilities: {agents: [security, senior-qa], skills: [security-review], tools: [codeql], workflow: security-review}
+    examples: [/security-review authentication change]
+    related_commands: [secret-scan, dependency-audit, api-auth]
+  - <<: *defaults
+    name: accessibility
+    aliases: [a11y]
+    description: Assess semantic, keyboard, focus, contrast, and assistive-technology behavior.
+    capabilities: {agents: [accessibility-i18n-rtl, ui-ux], skills: [accessibility-testing, accessibility-rtl-review], tools: [playwright], workflow: feature}
+    examples: [/accessibility checkout form]
+    related_commands: [ui-review, mobile-check, responsive]

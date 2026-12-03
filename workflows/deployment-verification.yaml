@@ -1,0 +1,56 @@
+id: deployment-verification
+version: 1
+description: "Confirms that a deployed artifact matches the intended release, smoke-tests critical paths in the real environment, and verifies logs, metrics, and rollback readiness before sign-off."
+triggers:
+  - "a deployment to a staging or production environment has just completed"
+preconditions:
+  - "the intended release version/artifact is known and identifiable"
+  - "the deployed environment is reachable for smoke testing and log/metric inspection"
+  - "a rollback mechanism exists for the target environment"
+agents:
+  - release-manager
+  - devops
+  - senior-qa
+skills:
+  - release-validation
+  - release-gating
+  - observability-engineering
+  - test-evidence-collection
+tools:
+  - docker
+  - github
+  - curl
+  - playwright
+steps:
+  - identify-deployment-target-and-intended-version
+  - confirm-deployed-artifact-matches-intended-release
+  - smoke-test-critical-paths-in-the-deployed-environment
+  - check-logs-and-metrics-post-deploy
+  - check-error-rates-post-deploy
+  - confirm-rollback-path-is-ready
+  - sign-off
+  - final-evidence
+parallelizable_steps:
+  - ["check-logs-and-metrics-post-deploy", "check-error-rates-post-deploy"]
+gates:
+  - "deployed artifact/version must match the intended release before smoke testing proceeds"
+  - "rollback path must be confirmed ready before sign-off is given"
+  - "sign-off is withheld if error rates or critical-path smoke tests show regressions"
+failure_handling:
+  - "if the deployed artifact does not match the intended release, halt and escalate to release-manager before further verification"
+  - "if smoke tests fail or error rates spike, trigger the rollback path and report the failure"
+retry_policy: "one re-verification pass after any corrective action (redeploy or rollback); repeated failure escalates to the incident workflow"
+evidence:
+  - "artifact/version confirmation against the release manifest"
+  - "smoke test results for critical paths"
+  - "post-deploy logs and metrics snapshot"
+  - "error-rate comparison pre/post deploy"
+  - "rollback readiness confirmation"
+outputs:
+  - "deployment verification sign-off record"
+definition_of_done:
+  - "deployed artifact/version was confirmed to match the intended release"
+  - "critical-path smoke tests passed in the real deployed environment"
+  - "post-deploy logs and metrics were reviewed with no unexplained error-rate increase"
+  - "rollback path was confirmed ready"
+  - "sign-off was recorded with supporting evidence"

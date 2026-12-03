@@ -1,0 +1,74 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: debugging
+  description: Investigate a failure using reproducible evidence and explicit hypotheses.
+  implementation_type: workflow-command
+  syntax: /command <symptom> [--env value] [--format report]
+  arguments: {subject: required, flags: [project, repo, env, platform, format, depth, scope, output]}
+  when_to_use: [When behavior is failing, intermittent, unexplained, or environment-dependent.]
+  when_not_to_use: [When no symptom or investigation target has been identified.]
+  prompt_template: "Investigate {subject}. Reproduce or establish evidence, build a timeline, trace affected layers and callers, test evidence for and against each hypothesis, identify the most likely verified cause, define the smallest fix and regression tests, and produce {format}."
+  capabilities: {agents: [incident-root-cause-investigator, senior-qa], skills: [root-cause-analysis, test-evidence-collection], tools: [], workflow: bug-fix}
+  expected_output: [A reproducible evidence trail, ranked hypotheses, root-cause assessment, fix direction, and regression risks.]
+  guardrails: [Never state an unverified hypothesis as the root cause or hide a symptom with suppression.]
+  examples: [/debug intermittent payment failure]
+  related_commands: [rootcause, reproduce]
+  output_formats: [report, markdown, table, json, diagram]
+  tags: [debugging, evidence, root-cause]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: debug
+    description: Select and execute the appropriate evidence-driven debugging path.
+    examples: [/debug intermittent payment failure]
+    related_commands: [rootcause, error-trace, reproduce]
+  - <<: *defaults
+    name: rootcause
+    aliases: [root-cause, rca]
+    description: Perform a structured root-cause investigation from symptom through verification.
+    prompt_template: "Perform structured root-cause analysis for {subject}. Cover: Symptom; Evidence; Reproduction; Timeline; Affected layers; Potential causes; Evidence for and against each; Most likely root cause; Verification method; Minimal fix; Regression risk; Required tests. Mark facts, observations, inferences, hypotheses, and recommendations distinctly. Output {format}."
+    examples: [/rootcause intermittent payment failure]
+    related_commands: [debug, log-analysis, reproduce]
+  - <<: *defaults
+    name: log-analysis
+    description: Correlate structured logs into a timeline while protecting sensitive data.
+    capabilities: {agents: [incident-root-cause-investigator, performance-observability], skills: [root-cause-analysis, observability-engineering], tools: [], workflow: incident}
+    examples: [/log-analysis checkout timeout]
+    related_commands: [error-trace, rootcause, timeline]
+  - <<: *defaults
+    name: error-trace
+    description: Trace an error from surface symptom through call paths and state transitions.
+    examples: [/error-trace NullReference in payment worker]
+    related_commands: [log-analysis, debug, repo-xray]
+  - <<: *defaults
+    name: reproduce
+    description: Build the smallest deterministic reproduction with prerequisites and evidence capture.
+    capabilities: {agents: [senior-qa, incident-root-cause-investigator], skills: [exploratory-testing, root-cause-analysis], tools: [], workflow: bug-fix}
+    examples: [/reproduce duplicate notification prompt]
+    related_commands: [debug, bughunt, regression]
+  - <<: *defaults
+    name: bisect
+    description: Isolate the change that introduced a regression using safe Git bisection evidence.
+    capabilities: {agents: [incident-root-cause-investigator], skills: [root-cause-analysis, regression-analysis], tools: [github], workflow: bug-fix}
+    examples: [/bisect login regression]
+    related_commands: [reproduce, regression, commit]
+  - <<: *defaults
+    name: dependency-check
+    description: Determine whether dependency versions, compatibility, or advisories explain a failure.
+    capabilities: {agents: [devops, security], skills: [dependency-upgrade, current-documentation], tools: [context7], workflow: dependency-upgrade}
+    examples: [/dependency-check Android build failure]
+    related_commands: [dependency-audit, config-check, env-check]
+  - <<: *defaults
+    name: config-check
+    description: Compare effective configuration across layers and identify unsafe or missing values.
+    capabilities: {agents: [devops, security], skills: [configuration-secrets-management], tools: [], workflow: bug-fix}
+    examples: [/config-check staging API]
+    related_commands: [env-check, dependency-check, secret-scan]
+  - <<: *defaults
+    name: env-check
+    description: Validate runtime prerequisites and environment drift without exposing secrets.
+    capabilities: {agents: [devops], skills: [configuration-secrets-management], tools: [], workflow: bug-fix}
+    examples: [/env-check CI Windows runner]
+    related_commands: [config-check, dependency-check, repo-health]

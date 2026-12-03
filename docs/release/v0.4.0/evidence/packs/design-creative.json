@@ -1,0 +1,101 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'feature', agents ['accessibility-i18n-rtl', 'senior-qa', 'shabi-conductor', 'ui-ux']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools []; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow visual-qa-review: 3 agents, 5 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: ['browser-verification'])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "4 unique named tokens with valid unique hex values",
+      "gate": "accessibility findings cite the specific element and criterion",
+      "id": "tokens-valid",
+      "ok": true
+    },
+    {
+      "detail": "computed WCAG ratios: paragraph text=17.4, primary button label=10.04, page heading=10.04; failing: []",
+      "gate": "accessibility findings cite the specific element and criterion",
+      "id": "contrast-pairs",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "gate": "accessibility findings cite the specific element and criterion",
+      "id": "findings-cite-element",
+      "ok": true
+    },
+    {
+      "detail": "Hebrew font coverage declared, RTL reviewed, logo mirroring rule stated, type scale strictly increasing",
+      "gate": "rtl review is mandatory when hebrew content is present",
+      "id": "typography-hebrew",
+      "ok": true
+    },
+    {
+      "detail": "claimed ['brand-guide.md']; produced ['brand-guide.md']; artifact engine create=PASS validate=PASS; no screenshots or images are claimed",
+      "gate": "only screenshots actually captured from the rendered interface are claimed as evidence",
+      "id": "claimed-assets-exist",
+      "ok": true
+    },
+    {
+      "detail": "NOT RUN: ['generative-image', 'rendered-screenshots']",
+      "gate": "checks that could not be run are listed as not run with the reason",
+      "id": "not-run-listed",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "1ddbdd237421ed208c411285994526eb9113cb03080bf7631d8b878ad90c45f9",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "Brand or product designer with accessibility and Hebrew RTL typography experience, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [
+    "Generative image and video production is NOT_CONNECTED (interface only; no provider installed or evaluated); brand-identity produces specifications and designer briefs, not generated assets"
+  ],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "design-creative",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [],
+    "conductor_agents": [
+      "accessibility-i18n-rtl",
+      "senior-qa",
+      "shabi-conductor",
+      "ui-ux"
+    ],
+    "conductor_routes_to_pack_workflow": false,
+    "conductor_workflow": "feature"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "visual-qa-review"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/instinct.schema.json",
+  "type": "object",
+  "required": ["schemaVersion", "id", "project", "statement", "observationIds", "confidence", "confidenceBreakdown", "status"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^ins-[a-f0-9]{16}$"},
+    "project": {"type": "string"},
+    "statement": {"type": "string"},
+    "observationIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "confidenceBreakdown": {"type": "object"},
+    "status": {"enum": ["QUARANTINED", "SUPPORTED", "CONFLICTED", "SUPERSEDED"]}
+  },
+  "additionalProperties": false
+}

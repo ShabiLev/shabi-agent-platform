@@ -1,0 +1,7 @@
+balance movement report (synthetic)
+account A delta +250 (increase) previous -40 current +210
+account B delta -125 (decrease) previous 300 current 175
+account C delta -0.05 (rounding) previous 10.00 current 9.95
+account D delta +0.00 (none) previous 77 current 77
+temperature reading -7 C outside, +21 C inside, difference +28
+net change for the period: -35 units across 4 accounts

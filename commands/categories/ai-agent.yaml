@@ -1,0 +1,119 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: ai-agent
+  description: Design or review an AI capability using the registry-driven agent platform.
+  implementation_type: agent-command
+  syntax: /command <subject> [--format report]
+  arguments: {subject: required, flags: [project, repo, env, platform, format, depth, scope, output]}
+  when_to_use: [When agents, skills, prompts, tools, context, memory, or automation need structured design or review.]
+  when_not_to_use: [When a conventional deterministic implementation fully satisfies the requirement.]
+  prompt_template: "Analyze {subject} as an AI/agent capability. Define objective, inputs, outputs, boundaries, invocation, capability composition, tools, permissions, evidence, evaluation, failure behavior, security, cost and maintainability. Reuse the central registries and output {format}; do not hard-code routing or claim unsupported native behavior."
+  capabilities: {agents: [agent-system-architect, shabi-conductor, senior-qa], skills: [agent-skill-authoring, task-decomposition, test-evidence-collection], tools: [], workflow: agent-system-change}
+  expected_output: [A registry-compatible capability design or review with evaluation and operational evidence requirements.]
+  guardrails: [Do not create parallel capability systems or grant hidden destructive authority.]
+  examples: [/agent-design release evidence reviewer]
+  related_commands: [agent-review, workflow]
+  output_formats: [report, markdown, checklist, table, json, yaml, diagram, code]
+  tags: [agent, ai, workflow, prompt]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: agent
+    description: Select the appropriate agent design, review, or execution capability.
+    examples: [/agent investigate release risk]
+    related_commands: [agent-design, agent-review, workflow]
+  - <<: *defaults
+    name: agent-design
+    description: Design a bounded agent as a composition of existing skills, tools, and policies.
+    examples: [/agent-design incident evidence reviewer]
+    related_commands: [agent-review, tool-map, workflow]
+  - <<: *defaults
+    name: agent-review
+    description: Review an agent contract for overlap, authority, evidence, safety, and testability.
+    examples: [/agent-review senior-qa]
+    related_commands: [agent-design, context-audit, security-review]
+  - <<: *defaults
+    name: prompt
+    description: Create a clear bounded prompt with inputs, outputs, constraints, and evaluation criteria.
+    implementation_type: custom-prompt
+    capabilities: {agents: [agent-system-architect], skills: [agent-skill-authoring], tools: [], workflow: agent-system-change}
+    examples: [/prompt SQL query reviewer]
+    related_commands: [prompt-review, prompt-optimize, agent-design]
+  - <<: *defaults
+    name: prompt-review
+    description: Review a prompt for ambiguity, unsupported claims, safety, context, and evaluability.
+    capabilities: {agents: [agent-system-architect, senior-qa], skills: [agent-skill-authoring, test-design], tools: [], workflow: agent-system-change}
+    examples: [/prompt-review root cause prompt]
+    related_commands: [prompt, prompt-optimize, context-audit]
+  - <<: *defaults
+    name: prompt-optimize
+    description: Improve a prompt while preserving intent and adding measurable success criteria.
+    capabilities: {agents: [agent-system-architect, senior-qa], skills: [agent-skill-authoring, test-design], tools: [], workflow: agent-system-change}
+    examples: [/prompt-optimize API test prompt]
+    related_commands: [prompt-review, prompt, agent-design]
+  - <<: *defaults
+    name: workflow
+    description: Design a gated multi-step workflow with failure handling and evidence contracts.
+    examples: [/workflow release validation]
+    related_commands: [automation, agent-design, flowchart]
+  - <<: *defaults
+    name: automation
+    description: Design safe idempotent automation with retries, observability, and human gates.
+    capabilities: {agents: [agent-system-architect, devops], skills: [task-decomposition, autonomous-execution-governance], tools: [], workflow: autonomous-project-execution}
+    examples: [/automation nightly API regression]
+    related_commands: [workflow, tool-map, risk]
+  - <<: *defaults
+    name: tool-map
+    description: Map task needs to registered tools, permissions, availability, and fallbacks.
+    examples: [/tool-map release workflow]
+    related_commands: [agent-design, workflow, env-check]
+  - <<: *defaults
+    name: context-audit
+    description: Audit context sources for relevance, staleness, contradictions, leakage, and overload.
+    capabilities: {agents: [knowledge-architect, agent-system-architect], skills: [knowledge-ingestion-graph, agent-skill-authoring], tools: [], workflow: agent-system-change}
+    examples: [/context-audit project instructions]
+    related_commands: [memory-check, prompt-review, repo-map]
+  - <<: *defaults
+    name: memory-check
+    description: Review memory use for provenance, staleness, conflicts, scope, and privacy.
+    capabilities: {agents: [knowledge-architect, security], skills: [knowledge-ingestion-graph, security-review], tools: [], workflow: agent-system-change}
+    examples: [/memory-check release history]
+    related_commands: [context-audit, security-review, status]
+  - <<: *defaults
+    name: tool-intake
+    description: Run the external-tool intake report (`shabi intake`) for a candidate tool - license, pinning, permissions, telemetry, isolation need, disposition.
+    capabilities: {agents: [security, agent-system-architect], skills: [security-review, autonomous-execution-governance], tools: [], workflow: external-capability-scout}
+    examples: [/tool-intake candidate MCP server]
+    related_commands: [tool-audit, tool-explain, capability-scout]
+  - <<: *defaults
+    name: tool-audit
+    description: Audit registered tools for governance state, verification freshness, and policy blocks (`shabi tools-status`, `shabi doctor`).
+    capabilities: {agents: [security, devops], skills: [security-review, autonomous-execution-governance], tools: [], workflow: platform-runtime-change}
+    examples: [/tool-audit all governed tools]
+    related_commands: [tool-intake, tool-explain, tool-map]
+  - <<: *defaults
+    name: codebase-benchmark
+    description: Plan the offline codebase-intelligence benchmark (`shabi benchmark`); live certification is never claimed.
+    capabilities: {agents: [performance-observability, senior-qa], skills: [observability-engineering], tools: [], workflow: performance-investigation}
+    examples: [/codebase-benchmark repository navigation]
+    related_commands: [token-report, repo-map, tool-audit]
+  - <<: *defaults
+    name: token-report
+    description: Report token usage by source (native, estimate, or UNAVAILABLE) from the ledger (`shabi token-report`).
+    capabilities: {agents: [performance-observability], skills: [observability-engineering], tools: [], workflow: performance-investigation}
+    examples: [/token-report last session]
+    related_commands: [codebase-benchmark, context-audit, tool-audit]
+  - <<: *defaults
+    name: tool-explain
+    description: Explain why a tool is selected, deferred, or denied for a task and which governance state applies (`shabi broker`).
+    capabilities: {agents: [agent-system-architect, security], skills: [autonomous-execution-governance], tools: [], workflow: agent-system-change}
+    examples: [/tool-explain release workflow]
+    related_commands: [tool-map, tool-audit, tool-intake]
+  - <<: *defaults
+    name: capability-scout
+    description: Scout external capabilities for a need, as a read-only proposal that never installs or enables anything.
+    capabilities: {agents: [knowledge-architect, security], skills: [security-review], tools: [], workflow: external-capability-scout}
+    examples: [/capability-scout code navigation tool]
+    related_commands: [tool-intake, tool-explain, tool-map]

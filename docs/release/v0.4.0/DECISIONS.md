@@ -1,0 +1,1 @@
+| 1 | 2026-11-29T07:29:57Z | closure-agent | Feature freeze for the release-candidate closure: implement only what a requirement's acceptance criteria demand; hosted CI (B6) is blocked and is not investigated. | f93a4968ee9303dd |

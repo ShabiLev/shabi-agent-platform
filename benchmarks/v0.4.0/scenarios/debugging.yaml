@@ -1,0 +1,55 @@
+scenarios:
+- id: dbg-001-api-timeout
+  domain: debugging
+  kind: regular
+  project: web-open
+  task: Debug the intermittent timeout in the checkout API endpoint
+  expect:
+    agents_include:
+    - backend
+    - performance-observability
+    - senior-qa
+    workflow: bug-fix
+    skills_include:
+    - root-cause-analysis
+    classification_include:
+    - bug-fix
+- id: dbg-002-ui-bug
+  domain: debugging
+  kind: regular
+  project: web-open
+  task: Fix the bug where the login button does not respond
+  expect:
+    workflow: bug-fix
+    skills_include:
+    - root-cause-analysis
+    - regression-analysis
+    agents_include:
+    - senior-qa
+- id: dbg-003-bluetooth-crash
+  domain: debugging
+  kind: regular
+  project: mobile-open
+  task: Fix the crash when the Bluetooth headset disconnects during speech
+  expect:
+    agents_include:
+    - android-mobile
+    - mobile-qa
+    - voice-bluetooth-integration
+    classification_include:
+    - bluetooth
+    - bug-fix
+    workflow: bug-fix
+- id: dbg-004-sql-duplicates
+  domain: debugging
+  kind: regular
+  project: data-open
+  task: Debug the SQL stored procedure that returns duplicate rows in the KPI report
+  expect:
+    agents_include:
+    - sql
+    - dba
+    gates_include:
+    - data-safety
+    workflow: bug-fix
+    risk: medium

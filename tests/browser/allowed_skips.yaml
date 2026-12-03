@@ -1,0 +1,5 @@
+# Explicit, documented list of browser tests that MAY skip in CI, per browser. Anything not listed here that is skipped fails the gate
+# (tests/browser/check_evidence.py). Add an entry only with a reason that names the engine limitation; empty means "no skips allowed".
+chromium: {}
+firefox: {}
+webkit: {}

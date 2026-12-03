@@ -1,0 +1,436 @@
+schemaVersion: 1
+release: 0.4.0
+retrieved: '2026-11-28'
+method: Read-only queries of public GitHub API (gh api), npm registry JSON, PyPI JSON and official docs; no third-party code installed, downloaded-and-run or executed. tested_version is untouched (it means our own test).
+tools:
+- id: codebase-memory
+  name: codebase-memory-mcp
+  version: v0.12.1 (PyPI codebase-memory-mcp 0.12.1 also exists)
+  release_date: '2026-10-16'
+  commit_sha: a7158ac2f48ca646b4527341b76f930f2aeff87e (tag v0.12.1)
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/DeusData/codebase-memory-mcp
+  repo_status: exists (matches claim)
+  disposition: PILOT_CANDIDATE
+  blockers: []
+  pilot_conditions:
+  - Pin v0.12.1 (zip sha256 + cosign bundle verified); never auto-update
+  - Manual unzip; do NOT run the installer that edits client configs
+  - Run in isolation (read-only mount of target repo, cache dir outside repo, daemon UI not exposed)
+  - Do not enable the persisted graph.db.zst snapshot in git
+  telemetry_default: 'None (README: ''collects no telemetry''; SECURITY.md: no source/env/usage metrics sent).'
+  advisories_checked:
+  - GHSA-8xwq-xv2x-853r high heap overflow on artifact import (fixed 0.9.0)
+  - GHSA-vpgh-g3jg-ggx9 high stack OOB write in query_graph (fixed 0.9.0)
+  - GHSA-2vj2-hwgx-6f23 medium git option injection in detect_changes (fixed 0.9.0)
+  - GHSA-r2qv-x3rg-p49m medium UI process-kill route ownership check on Windows (fixed 0.10.0)
+  - GHSA-cjhf-76h2-4hwg medium gitignore glob catastrophic backtracking (fixed 0.10.0). All published 2026-11-17; v0.12.1 is above every fixed version.
+  not_verified:
+  - Real behaviour under Windows isolation (own test)
+  - Cosign bundle verification not run (no third-party code/tools executed)
+  evidence:
+  - https://github.com/DeusData/codebase-memory-mcp
+  - https://github.com/DeusData/codebase-memory-mcp/releases/tag/v0.12.1
+  - https://github.com/DeusData/codebase-memory-mcp/blob/main/SECURITY.md
+  - https://github.com/DeusData/codebase-memory-mcp/security/advisories
+  - https://pypi.org/project/codebase-memory-mcp/0.12.1/
+  retrieved: '2026-11-28'
+- id: serena
+  name: Serena (oraios/serena, PyPI serena-agent)
+  version: v2.1.0 (PyPI serena-agent 2.1.0)
+  release_date: '2026-10-19'
+  commit_sha: 5e4f5cd173c7ff3eed37ee3f1de6c266b937c5dc (tag v2.1.0)
+  license_spdx: GPL-3.0-or-later AND MIT
+  license_restriction: none
+  repo_url: https://github.com/oraios/serena
+  repo_status: exists (matches claim)
+  disposition: PILOT_CANDIDATE
+  blockers: []
+  pilot_conditions:
+  - Pin serena-agent==2.1.0 with --require-hashes
+  - Set SERENA_USAGE_REPORTING=false
+  - stdio only; dashboard disabled; read_only project mode first
+  - 'Isolated worktree copy of repo; GPL: run as a separate process only, never import/bundle'
+  telemetry_default: Anonymous usage reporting ON by default at each start (version, OS, interface, backend, dashboard/context flags); opt out with SERENA_USAGE_REPORTING=false (docs/01-about/070_privacy.md).
+  advisories_checked:
+  - GHSA-pp25-4cg4-qcr9 CRITICAL SSTI in mode/context prompt rendering -> RCE (serena-agent <=1.6.1, fixed 1.7.0)
+  - GHSA-pp6p-xvxf-8hhx high RCE via pickle deserialization of LSP symbol cache (<=1.7.1, fixed 2.0.0)
+  - GHSA-37h2-6p4f-mp3q high unauthenticated Flask dashboard / DNS rebinding -> memory poisoning (<1.5.2, fixed 1.5.2)
+  not_verified:
+  - Attestation/signature (none found)
+  - Integrity of language-server binaries downloaded at runtime
+  evidence:
+  - https://github.com/oraios/serena
+  - https://github.com/oraios/serena/blob/main/LICENSE
+  - https://github.com/oraios/serena/blob/main/docs/01-about/070_privacy.md
+  - https://github.com/oraios/serena/security/advisories
+  - https://pypi.org/project/serena-agent/2.1.0/
+  retrieved: '2026-11-28'
+- id: graft
+  name: Graft -> renamed Trail-Code (trailhq/Trail-Code, 'previously graft')
+  version: Repo tag v0.21.1 (no GitHub Releases); npm @trailhq/trail-code latest 0.30.5. Repo tag and npm version DISAGREE (unexplained).
+  release_date: repo created 2026-07-03; tag date NOT_VERIFIED
+  commit_sha: 375a37e0b6a21d28f12fce2d220d692726bb0730 (tag v0.21.1)
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/trailhq/Trail-Code
+  repo_status: 'RENAMED: github.com/trailhq/Graft redirects to trailhq/Trail-Code; README says ''Trail-code (previously graft), by Trail''. NOT silently adopted: owner must confirm this is the intended ''Graft''. Other unrelated ''graft'' repos exist (e.g. AEndrix03/Graft Apache-2.0 local memory; amaar-mc/graft MIT) and were NOT assumed to be the intended project.'
+  disposition: BLOCKED
+  blockers:
+  - 'Project identity: renamed to Trail-Code; owner must confirm it is the intended ''Graft'' before intake continues'
+  - Default-on telemetry and conversation-capturing Learnings component conflict with no-memory-authority policy
+  - Repo tag (0.21.1) vs npm (0.30.5) inconsistency unexplained
+  pilot_conditions: []
+  telemetry_default: Anonymous usage stats ON by default (opt-out `trail telemetry disable`; TELEMETRY.md).
+  advisories_checked:
+  - None published via GitHub advisories API (empty/unavailable; not proof of safety)
+  not_verified:
+  - MCP transport/auth
+  - Windows support
+  - Whether Trail-Code is the project the owner meant
+  evidence:
+  - https://github.com/trailhq/Trail-Code
+  - https://github.com/trailhq/Trail-Code/blob/main/README.md
+  - https://www.npmjs.com/package/@trailhq/trail-code
+  - https://registry.npmjs.org/@trailhq/trail-code/latest
+  retrieved: '2026-11-28'
+- id: repomix
+  name: Repomix
+  version: v1.19.0 (npm repomix 1.19.0)
+  release_date: '2026-11-08'
+  commit_sha: 20cc7837e9a72e646c7dbfeeb20dbf7b6f5ea12d (tag v1.19.0)
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/yamadashy/repomix
+  repo_status: exists (matches claim)
+  disposition: PILOT_CANDIDATE
+  blockers: []
+  pilot_conditions:
+  - Exact pin >=1.19.0 via lockfile; --ignore-scripts
+  - One-shot CLI only; no --mcp, no --remote; secret scan left ON
+  - Never pack untrusted repos outside an isolated copy (GHSA-4p5g)
+  - Output stays local; treat as transient
+  telemetry_default: 'CLI: none (docs privacy.md). The website uses Google Analytics (irrelevant to the CLI).'
+  advisories_checked:
+  - GHSA-9mm9-rqhj-j5mx high command injection via --remote-branch (<1.14.1)
+  - GHSA-hwpp-h97w-2h3j medium attach_packed_output bypasses secret scan (<=1.14.0, fixed 1.14.1)
+  - GHSA-w8cw-mgw9-74h7 medium cleartext credential exposure in URL logging (<=1.17.0, fixed 1.18.0)
+  - GHSA-rpmv-562j-qxrv low MCP file tools claimed protections not implemented (<=1.17.0, fixed 1.18.0)
+  - GHSA-4p5g-gh74-q524 high executes repo-level git config helpers (gpg.program, diff.external) (>=0.2.41,<1.18.1, fixed 1.18.1); relevant when packing untrusted repos
+  not_verified:
+  - Windows own test
+  evidence:
+  - https://github.com/yamadashy/repomix
+  - https://github.com/yamadashy/repomix/security/advisories
+  - https://registry.npmjs.org/repomix/latest
+  - https://github.com/yamadashy/repomix/blob/main/website/client/src/en/guide/privacy.md
+  retrieved: '2026-11-28'
+- id: headroom
+  name: Headroom (headroom-ai)
+  version: v0.45.0 (PyPI headroom-ai 0.45.0; npm headroom-ai 0.45.0)
+  release_date: '2026-11-22'
+  commit_sha: ce0460cfa8598dc939243dbc7aec4b2d35f4e44a (tag v0.45.0)
+  license_spdx: Apache-2.0
+  license_restriction: none
+  repo_url: https://github.com/headroomlabs-ai/headroom
+  repo_status: exists (PR3 had source null; org headroomlabs-ai verified; created 2026-01-07)
+  disposition: PILOT_CANDIDATE
+  blockers: []
+  pilot_conditions:
+  - Pin 0.45.0 with hashes; HEADROOM_OFFLINE=1 and DO_NOT_TRACK=1
+  - Compression benchmark must prove exactness (spec s12-13) before any enablement; no memory authority
+  - MCP/retrieval tool disabled or scoped; proxy mode only in isolation
+  - Not for corporate profile until retrieval-store semantics are verified
+  telemetry_default: 'Anonymous beacon ON by default (ratios, counters, provider/model IDs, OS/arch; no prompts). Disable: HEADROOM_BEACON=off / HEADROOM_TELEMETRY=off / DO_NOT_TRACK=1 / HEADROOM_OFFLINE=1.'
+  advisories_checked:
+  - GHSA-8g49-pg6g-xgrf medium arbitrary file read in headroom_read MCP tool (>=0.5.20,<0.43.0, fixed 0.43.0); plausibly the 'previously disclosed CCR exposure' noted in tools/headroom.yaml, mapping NOT_VERIFIED
+  - GHSA-h46j-26q3-rggf high Cross-Site WebSocket Hijacking (0.23.0, fixed 0.35.0)
+  not_verified:
+  - Mapping of the 'CCR exposure' note to a specific advisory
+  - MCP transport/auth
+  - Persistence format/location
+  - Exactness of compression (own benchmark)
+  evidence:
+  - https://github.com/headroomlabs-ai/headroom
+  - https://github.com/headroomlabs-ai/headroom/releases/tag/v0.45.0
+  - https://github.com/headroomlabs-ai/headroom/security/advisories
+  - https://pypi.org/project/headroom-ai/0.45.0/
+  - https://registry.npmjs.org/headroom-ai/latest
+  retrieved: '2026-11-28'
+- id: tokview
+  name: tokview (PyPI token-viewer)
+  version: v0.0.7 (PyPI token-viewer 0.0.7; command `tokview`)
+  release_date: '2026-06-01'
+  commit_sha: 50f891e97f104600a4773ff5f1deb7018cfc0ba9 (tag v0.0.7)
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/chopratejas/tokview
+  repo_status: 'TRANSFERRED/RENAMED: headroomlabs-ai/tokview (PR3 claim) redirects to chopratejas/tokview (same repo; owner differs from the headroomlabs-ai org). Recorded; common ownership not assumed.'
+  disposition: DEFERRED
+  blockers: []
+  pilot_conditions:
+  - Re-evaluate after LiteLLM intake and a >=0.1 release; if piloted, require LiteLLM pinned with hashes and localhost bind
+  - Do not depend on it for token observability until platform-native accounting (spec s10) is shown insufficient
+  telemetry_default: 'None (README: no account, cloud service, or telemetry).'
+  advisories_checked:
+  - 'None published for tokview itself; transitive: see litellm intake (many 2026 advisories)'
+  not_verified:
+  - Windows support
+  - Which LiteLLM version a fresh install resolves to
+  evidence:
+  - https://github.com/chopratejas/tokview
+  - https://pypi.org/project/token-viewer/0.0.7/
+  - https://github.com/chopratejas/tokview/blob/main/README.md
+  - https://github.com/chopratejas/tokview/blob/main/pyproject.toml
+  retrieved: '2026-11-28'
+- id: litellm
+  name: LiteLLM
+  version: v1.111.0 (PyPI litellm 1.111.0; Rust-core wheels)
+  release_date: '2026-11-25'
+  commit_sha: e3370c9d6152cc4407a55e06c101e3c7dd4168ab (tag v1.111.0)
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/BerriAI/litellm
+  repo_status: exists (matches claim)
+  disposition: BLOCKED
+  blockers:
+  - 'Policy: corporate profile denies (tools/litellm.yaml corporate-blocked); only an isolated private-lab pilot is conceivable'
+  - March 2026 PyPI supply-chain compromise (1.82.7/1.82.8) and 2026 critical proxy advisories require hash-pinned, signature-verified install and no public proxy binding
+  - No isolation runtime yet to hold provider credentials safely
+  - enterprise/ directory licensing must be excluded
+  pilot_conditions:
+  - Hash-pinned (PyPI sha256 / cosign-verified image digest), version >=1.111.0, never 1.82.7/1.82.8, never floating latest
+  - Re-pull advisory list at pilot time
+  - Unblock = private lab only, localhost bind, no enterprise features
+  telemetry_default: NOT_VERIFIED (README grep found no statement; proxy has configurable callbacks/logging integrations).
+  advisories_checked:
+  - 'SUPPLY-CHAIN INCIDENT 2026-03-24: PyPI releases 1.82.7 and 1.82.8 were malicious (credential stealer; 1.82.7 payload in proxy_server.py, 1.82.8 also litellm_init.pth). Live from 10:39 UTC for ~40 min before PyPI quarantine (official post uses 10:39-16:00 UTC as the exposure window). PyPI-only: the official ghcr.io/berriai/litellm image and GitHub source installs were NOT affected; Docker images built with unpinned pip in the window WERE. Per vendor/third-party reports the attacker (TeamPCP) obtained a PyPI publish token via a prior Trivy CI compromise. Vendor audited v1.78.0-v1.82.6 as clean; v1.83.0 was the first release from CI/CD v2. Verified 2026-11-28: PyPI JSON lists NO files for 1.82.7, 1.82.8 or 1.82.9 (removed). Exfil indicators: models.litellm[.]cloud, checkmarx[.]zone.'
+  - '2026 GHSAs (first 12 returned by API): critical GHSA-w4c7-34wj-hqm8 unauthenticated file read leaks master key on Enterprise proxy (fixed 1.103.10/1.104.8/1.105.6/1.106.5); critical GHSA-7hp6-4w63-5g45 privilege escalation to proxy admin via salt key reuse (fixed 1.100.4+); high GHSA-m8fp-3f3g-j5p7 deployment poisoning via client api_base (<1.103.0); high GHSA-2rwg-2wh4-7c4f secret exfiltration via Azure Entra params (fixed 1.106.9/1.108.6/1.109.1/1.110.0-rc.2); plus medium/low (SSRF, plaintext passwords, tenant data reads). v1.111.0 is above the fixed versions shown, but the list is truncated and must be re-pulled at pilot time.'
+  not_verified:
+  - Telemetry defaults
+  - MCP gateway auth
+  - Windows wheel availability
+  - Advisory list beyond the first 12 returned
+  evidence:
+  - https://github.com/BerriAI/litellm
+  - https://docs.litellm.ai/blog/security-update-march-2026
+  - https://github.com/BerriAI/litellm/security/advisories
+  - https://pypi.org/pypi/litellm/json
+  - https://github.com/BerriAI/litellm/blob/main/LICENSE
+  - https://github.com/BerriAI/litellm/issues/24518
+  - https://research.jfrog.com/post/litellm-compromised-teampcp/
+  retrieved: '2026-11-28'
+- id: omniroute
+  name: OmniRoute
+  version: v3.8.54 (npm omniroute 3.8.54; fork KooshaPari has v3.9.0, not upstream)
+  release_date: '2026-11-17'
+  commit_sha: 1c880c5c95b3f0240d5e4c6c8f0947ec46b5d25e (tag v3.8.54)
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/cheaper-inference/OmniRoute
+  repo_status: 'RENAMED/TRANSFERRED: spec names diegosouzapw/OmniRoute, which GitHub resolves to cheaper-inference/OmniRoute (npm package `omniroute` points there). The PR3 claim URL KooshaPari/OmniRoute is a FORK of it (created 2026-05-01; its v3.9.0 tag sits on an agent branch) and is NOT the canonical project. Canonical = cheaper-inference/OmniRoute.'
+  disposition: BLOCKED
+  blockers:
+  - 'Policy: deny unknown providers, unknown-retention free providers and cookie routes (spec s18)'
+  - Critical RCE advisory in 2026; ACP custom agents
+  - Repo identity moved; PR3 URL was a fork
+  - No isolation runtime
+  pilot_conditions:
+  - Unblock only for private lab with provider allowlist, localhost bind, ACP disabled, exact pin >=3.8.54 with digest
+  telemetry_default: Fork README says 'no telemetry' (claim; not verified on canonical).
+  advisories_checked:
+  - GHSA-hf57-cqmx-p4gr CRITICAL ACP custom-agent RCE (<3.8.49, fixed 3.8.49), published 2026-09-03
+  not_verified:
+  - Telemetry on canonical repo
+  - Windows test
+  - Whether the ownership move diegosouzapw -> cheaper-inference is authorised (GitHub redirect only)
+  evidence:
+  - https://github.com/cheaper-inference/OmniRoute
+  - https://github.com/diegosouzapw/OmniRoute (redirect)
+  - https://github.com/KooshaPari/OmniRoute (fork)
+  - https://registry.npmjs.org/omniroute/latest
+  - https://github.com/cheaper-inference/OmniRoute/security/advisories
+  retrieved: '2026-11-28'
+- id: agency-agents
+  name: Agency Agents (msitarzewski/agency-agents)
+  version: No releases or tags; pin by commit 8ae6164602c95ca78828b148b9052460ee426885 (main, 2026-11-09)
+  release_date: 2026-11-09 (commit)
+  commit_sha: 8ae6164602c95ca78828b148b9052460ee426885
+  license_spdx: MIT
+  license_restriction: none
+  repo_url: https://github.com/msitarzewski/agency-agents
+  repo_status: 'exists. PR3 had source null; spec names ''Agency Agents'' without a URL, so identification is by best match: owner should confirm.'
+  disposition: DEFERRED
+  blockers: []
+  pilot_conditions:
+  - Metadata-only scouting per spec s19; no bulk import; re-author any adopted pattern independently
+  telemetry_default: None (no runtime code).
+  advisories_checked:
+  - No advisories (0 in API)
+  not_verified:
+  - Whether this is the repo the owner meant
+  evidence:
+  - https://github.com/msitarzewski/agency-agents
+  - https://api.github.com/repos/msitarzewski/agency-agents/commits/main
+  retrieved: '2026-11-28'
+- id: gitnexus
+  name: GitNexus
+  version: v1.6.12 (npm gitnexus 1.6.12)
+  release_date: '2026-09-12'
+  commit_sha: 26ddd95685f13d07f3661ef37c7ca1b62d29c409 (tag v1.6.12)
+  license_spdx: PolyForm-Noncommercial-1.0.0
+  license_restriction: noncommercial
+  repo_url: https://github.com/abhigyanpatwari/GitNexus
+  repo_status: exists (PR3 had source null)
+  disposition: BLOCKED
+  blockers:
+  - 'License PolyForm Noncommercial: commercial use not approved'
+  pilot_conditions:
+  - Unblock only with a commercial licence or strictly non-commercial personal context; otherwise implement the capability independently
+  telemetry_default: NOT_VERIFIED
+  advisories_checked:
+  - No GitHub advisories published (0)
+  not_verified:
+  - Telemetry
+  - Persistence format
+  evidence:
+  - https://github.com/abhigyanpatwari/GitNexus
+  - https://github.com/abhigyanpatwari/GitNexus/blob/main/LICENSE
+  - https://registry.npmjs.org/gitnexus/latest
+  - https://polyformproject.org/licenses/noncommercial/1.0.0
+  retrieved: '2026-11-28'
+- id: claude-mem
+  name: claude-mem (thedotmack/claude-mem); Grok Mem is a related project by the same author
+  version: v17.0.2 (npm claude-mem 17.0.2)
+  release_date: '2026-11-26'
+  commit_sha: 019a36df177c9e952a125d9be4a32e23dd59cbf9 (tag v17.0.2)
+  license_spdx: Apache-2.0
+  license_restriction: none
+  repo_url: https://github.com/thedotmack/claude-mem
+  repo_status: 'exists (PR3 source null). ''Grok Mem'': only thedotmack/grok-mem (public site repo for grok-mem.ai, no licence, 1 star) found; claude-mem has a ''Grok Bot'' integration. No standalone Grok Mem software verified.'
+  disposition: BLOCKED
+  blockers:
+  - 'Policy spec s21: external memory must be non-canonical and disabled by default; it captures all session content including potentially private data'
+  - Default-on analytics; hosted-provider default for Grok Bot
+  - Installer modifies agent configs broadly
+  pilot_conditions:
+  - Only via reviewed candidate import path; re-evaluate after platform memory/privacy controls exist
+  telemetry_default: Anonymous usage analytics ON by default.
+  advisories_checked:
+  - No GitHub advisories published (0)
+  not_verified:
+  - MCP transport/auth
+  - Windows own test
+  - Any standalone 'Grok Mem' software
+  evidence:
+  - https://github.com/thedotmack/claude-mem
+  - https://github.com/thedotmack/claude-mem/blob/main/NOTICE
+  - https://registry.npmjs.org/claude-mem/latest
+  - https://github.com/thedotmack/grok-mem
+  retrieved: '2026-11-28'
+- id: openmontage
+  name: OpenMontage
+  version: No releases or tags; pin by commit 2e003e65fa99a0f329478a2c1cdcf26bc481933a (main, 2026-11-16)
+  release_date: 2026-11-16 (commit)
+  commit_sha: 2e003e65fa99a0f329478a2c1cdcf26bc481933a
+  license_spdx: AGPL-3.0
+  license_restriction: none
+  repo_url: https://github.com/OpenMontageInc/OpenMontage
+  repo_status: 'RENAMED/TRANSFERRED: PR3 URL calesthio/OpenMontage redirects to OpenMontageInc/OpenMontage (same repo; org-owned now).'
+  disposition: DEFERRED
+  blockers: []
+  pilot_conditions:
+  - 'Optional media workflow, not a release dependency (spec s22); AGPL-3.0: separate process only, never vendor; corporate coding profiles stay disabled'
+  telemetry_default: NOT_VERIFIED
+  advisories_checked:
+  - No GitHub advisories published (0)
+  not_verified:
+  - Telemetry
+  - MCP surface
+  - Windows support
+  - AGPL only vs or-later
+  evidence:
+  - https://github.com/OpenMontageInc/OpenMontage
+  - https://github.com/OpenMontageInc/OpenMontage/blob/main/LICENSE
+  - https://github.com/calesthio/OpenMontage (redirect)
+  retrieved: '2026-11-28'
+- id: mcp-inspector
+  name: MCP Inspector (@modelcontextprotocol/inspector)
+  version: 2.17.0 (npm @modelcontextprotocol/inspector; GitHub release 2.17.0; v2 line, v2-alpha-N tags also exist)
+  release_date: '2026-11-27'
+  commit_sha: 2069a1a4d8c777360621f4c90c04017012bd5fae (commit from git ref lookup of 2.17.0)
+  license_spdx: Apache-2.0 AND MIT
+  license_restriction: none
+  repo_url: https://github.com/modelcontextprotocol/inspector
+  repo_status: exists (official MCP org)
+  disposition: PILOT_CANDIDATE
+  blockers: []
+  pilot_conditions:
+  - Pin exactly 2.17.0 (or newer reviewed) via lockfile integrity; --ignore-scripts
+  - Run only against servers we operate or trusted fixtures, in isolation with no real secrets
+  - localhost bind with auth token on; never expose the proxy
+  - CLI (--cli) smoke mode preferred for CI
+  telemetry_default: NOT_VERIFIED (none mentioned in README).
+  advisories_checked:
+  - GHSA-q978-78c7-phqw high remote MCP server can execute code on the user's machine (2.0.0-2.11.0, fixed 2.12.0)
+  - GHSA-wmjf-2m46-2352 high missing authentication for critical function (<=1.0.2, fixed 1.0.3)
+  - 10+ further medium/low in Oct-Nov 2026 (SSRF, CSP escape, server.json import, DoS), all fixed <=2.17.0 (e.g. GHSA-v2gx-m79c-pvxj fixed 2.17.0 on 2026-11-27)
+  not_verified:
+  - Telemetry
+  - Windows own test
+  - Annotated tag object for 2.17.0
+  evidence:
+  - https://github.com/modelcontextprotocol/inspector
+  - https://github.com/modelcontextprotocol/inspector/security/advisories
+  - https://registry.npmjs.org/@modelcontextprotocol/inspector/latest
+  - https://github.com/modelcontextprotocol/inspector/blob/main/LICENSE
+  retrieved: '2026-11-28'
+registry_effects:
+  note: Registry-side effect of each upstream source disposition. effect none means the disposition changes no agent/skill/tool/pack registry entry and nothing is auto-promoted; any adoption is a separate, reviewed registry change (radar approval is not an activation).
+  entries:
+  - source: anthropics/skills
+    effect: none
+    reason: concept only (SKILL.md format and per-skill licence checking); no skill text copied into registries/skills
+  - source: agentskills.io (Agent Skills specification)
+    effect: none
+    reason: concept only; skill standard is already reflected in docs/SKILL_STANDARD.md, no registry change
+  - source: anthropics/claude-plugins-official
+    effect: none
+    reason: evaluate-only plugin catalog patterns; no registry change
+  - source: anthropics/launch-your-agent
+    effect: none
+    reason: evaluate-only factory lifecycle and evaluation patterns; no registry change
+  - source: anthropics/knowledge-work-plugins
+    effect: none
+    reason: concept only; maps to domain packs (P1-G) which are authored and registered separately
+  - source: anthropics/claude-code-playground
+    effect: none
+    reason: evaluate-only; no registry change
+  - source: anthropics/claude-quickstarts
+    effect: none
+    reason: evaluate-only templates/orchestration patterns; no registry change
+  - source: anthropics/prompt-eng-interactive-tutorial
+    effect: none
+    reason: evaluate-only candidate for the AI and Learning pack; no registry change
+  - source: microsoft/playwright-mcp
+    effect: none
+    reason: evaluate-only; direct Playwright stays the browser backend
+  - source: blader/humanizer
+    effect: none
+    reason: evaluate-only candidate for P1-G-08; no registry change
+  - source: coreyhaines31/marketingskills
+    effect: none
+    reason: concept only candidate for P1-G-08; no registry change
+  - source: hoangsonww/Claude-Code-Agent-Monitor
+    effect: none
+    reason: reference only; no registry change
+  - source: patoles/agent-flow
+    effect: none
+    reason: reference only; no registry change
+  - source: RazinAleksandr/agent-monitor
+    effect: none
+    reason: blocked; no registry change
+  - source: OpenTelemetry GenAI semantic conventions
+    effect: none
+    reason: reference only (attribute names pre-1.0); no registry change

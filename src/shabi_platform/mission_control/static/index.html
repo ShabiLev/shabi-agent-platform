@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mission Control</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<a class="skip" href="#main" id="skip-link">Skip to content</a>
+<header class="top" role="banner">
+  <h1 id="app-title">Mission Control</h1>
+  <div class="top-controls">
+    <span id="conn" class="badge" role="status"></span>
+    <label for="lang" id="lang-label">Language</label>
+    <select id="lang">
+      <option value="en">English</option>
+      <option value="he">עברית</option>
+    </select>
+    <label class="inline"><input type="checkbox" id="auto" checked> <span id="auto-label">Auto-refresh</span></label>
+    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="catalog-btn" aria-expanded="false" aria-controls="catalog-section">Catalog</button>
+  </div>
+</header>
+<div id="demo-banner" class="demo-banner" role="status" hidden></div>
+<div id="offline-banner" class="offline-banner" role="alert" hidden></div>
+<div class="layout">
+  <nav id="projects-nav" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <ul id="projects" class="plain"></ul>
+  </nav>
+  <main id="main" tabindex="-1">
+    <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="state" class="state" hidden></div>
+    <section id="summary" aria-labelledby="summary-h" hidden>
+      <h2 id="summary-h">Summary</h2>
+      <div id="summary-body" class="cards"></div>
+    </section>
+    <section id="tasks-section" aria-labelledby="tasks-h" hidden>
+      <h2 id="tasks-h">Tasks</h2>
+      <form id="filters" role="search" aria-labelledby="tasks-h" class="filters">
+        <label for="f-session" id="l-session">Session</label>
+        <select id="f-session"></select>
+        <label for="f-status" id="l-status">Status</label>
+        <select id="f-status"></select>
+        <label for="f-q" id="l-q">Search</label>
+        <input id="f-q" type="search" maxlength="200" autocomplete="off">
+      </form>
+      <div class="table-wrap" role="region" id="table-region" tabindex="0" aria-labelledby="tasks-h">
+        <table id="tasks-table">
+          <caption id="tasks-caption" class="sr-only"></caption>
+          <thead><tr id="tasks-head"></tr></thead>
+          <tbody id="tasks-body"></tbody>
+        </table>
+      </div>
+      <p id="pager" class="pager"></p>
+    </section>
+    <section id="detail" aria-labelledby="detail-h" tabindex="-1" hidden>
+      <h2 id="detail-h">Task detail</h2>
+      <div id="detail-body"></div>
+    </section>
+    <section id="catalog-section" aria-labelledby="catalog-h" tabindex="-1" hidden>
+      <h2 id="catalog-h">Capability catalog</h2>
+      <p id="catalog-note" class="muted"></p>
+      <form id="catalog-filters" role="search" aria-labelledby="catalog-h" class="filters">
+        <label for="c-q" id="l-cq">Search</label>
+        <input id="c-q" type="search" maxlength="100" autocomplete="off">
+      </form>
+      <div id="catalog-body"></div>
+    </section>
+  </main>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

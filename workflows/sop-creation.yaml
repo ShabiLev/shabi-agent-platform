@@ -1,0 +1,50 @@
+id: sop-creation
+version: 1
+description: Authors a standard operating procedure and checklist from evidence of how the process really runs, verified by a dry walkthrough with someone who did not write it.
+triggers:
+- a recurring operational task needs a written procedure
+- a postmortem produced a new procedure
+- a handover requires a checklist
+preconditions:
+- the process owner and an independent walkthrough participant are identified
+- evidence about how the process currently runs is available
+agents:
+- knowledge-architect
+- devops
+skills:
+- sop-authoring
+- workflow-analysis
+- knowledge-transfer
+- change-management
+steps:
+- define-process-boundary-and-owner
+- collect-evidence-of-current-process
+- map-current-steps-and-handoffs
+- draft-sop-with-checks-stop-points-and-rollback
+- verify-commands-on-current-system
+- dry-walkthrough-by-independent-person
+- fix-gaps-and-version-the-sop
+- final-evidence
+parallelizable_steps: []
+gates:
+- every step has an expected result and a check
+- every destructive step has a stop point and a rollback action
+- commands cited were verified on the current system
+- an independent person completed the walkthrough or the questions raised were fixed
+- the SOP documents human steps and never executes them
+failure_handling:
+- if the walkthrough raises questions, fix the SOP and repeat the walkthrough
+- if a command cannot be verified, remove it or mark it UNVERIFIED
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- evidence list of the current process
+- walkthrough notes
+- command verification log
+outputs:
+- SOP
+- checklist
+- walkthrough record
+definition_of_done:
+- SOP and checklist are versioned with owner
+- walkthrough questions are all resolved
+- verification log is attached

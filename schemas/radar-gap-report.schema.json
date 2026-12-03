@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/radar-gap-report.schema.json",
+  "title": "Capability Radar gap report (candidate-only; no recommendation becomes active automatically)",
+  "type": "object",
+  "required": ["schema", "areas", "upstream_comparison", "summary", "method", "activation", "report_sha256"],
+  "properties": {
+    "schema": {"const": "radar-gap-report/1"},
+    "areas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "status", "evidence", "candidate_links", "note"],
+        "properties": {
+          "area": {"type": "string"},
+          "status": {"enum": ["COVERED", "PARTIAL", "GAP"]},
+          "evidence": {"type": "array", "items": {"type": "object", "required": ["kind", "id", "strength", "candidate_only"]}},
+          "candidate_links": {"type": "array", "items": {"type": "object", "required": ["record_id", "source_id", "recommended_status"]}},
+          "note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "upstream_comparison": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["upstream_source", "upstream_item", "license", "detected_capabilities", "existing_shabi_matches", "overlap_score", "novel_capabilities", "conflicts", "recommendation", "activation"],
+        "properties": {
+          "upstream_source": {"type": "string"},
+          "upstream_item": {"type": "string"},
+          "license": {"type": "string"},
+          "detected_capabilities": {"type": "array", "items": {"type": "string"}},
+          "existing_shabi_matches": {"type": "object"},
+          "overlap_score": {"type": "number", "minimum": 0, "maximum": 1},
+          "novel_capabilities": {"type": "array", "items": {"type": "string"}},
+          "conflicts": {"type": "array"},
+          "recommendation": {"enum": ["IGNORE_DUPLICATE", "MERGE_CONCEPT", "EXTEND_EXISTING", "NEW_SKILL_CANDIDATE", "NEW_AGENT_CANDIDATE", "BLOCK_SECURITY", "BLOCK_LICENSE"]},
+          "activation": {"const": "CANDIDATE_ONLY"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {"type": "object"},
+    "method": {"type": "string"},
+    "activation": {"type": "string"},
+    "report_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "additionalProperties": false
+}

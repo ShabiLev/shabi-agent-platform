@@ -1,0 +1,20 @@
+version: 1
+description: >
+  Review chain rules (spec D3). Roles are ordered; each is required when the
+  effective execution profile (config/execution-profiles.yaml, read only)
+  contains its gate. Data only.
+default_profile: STANDARD
+max_review_rounds: 3
+roles:
+  - {name: specification_reviewer, gate: independent_review}
+  - {name: code_quality_reviewer, gate: independent_review}
+  - {name: independent_qa, gate: independent_review}
+  - {name: integrator, gate: independent_review, when: cross_task}
+  - {name: security_reviewer, gate: security_review}
+verdicts: [approved, changes_requested]
+feedback_statuses: [OPEN, RESOLVED, REJECTED]
+feedback_closed_statuses: [RESOLVED, REJECTED]
+# Roles that can never share an identity with another role, even when policy allows.
+non_consolidatable_roles: [independent_qa, integrator, security_reviewer]
+# Risks for which a policy may permit consolidation. Unknown risk is treated as high.
+consolidation_allowed_risks: [low, medium]

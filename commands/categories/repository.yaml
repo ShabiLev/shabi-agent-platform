@@ -1,0 +1,110 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: repository
+  description: Inspect repository state and produce evidence-based engineering guidance.
+  implementation_type: repo-command
+  syntax: /command <subject> [--repo path] [--format report]
+  arguments: {subject: optional, flags: [project, repo, env, platform, format, depth, scope, output]}
+  when_to_use: [When repository architecture, Git state, PR quality, CI, dependencies, or release artifacts need analysis.]
+  when_not_to_use: [When the repository is unavailable and its state cannot be verified.]
+  prompt_template: "Inspect the actual repository for {subject}. Verify repository identity, branch, status, instructions, architecture, dependencies, tests and CI before conclusions. Preserve unrelated user changes. Produce {format} with evidence, risks and exact next actions; never fabricate Git or CI state."
+  capabilities: {agents: [solution-architect, senior-qa], skills: [solution-architecture-design, technical-debt-review], tools: [github], workflow: feature}
+  expected_output: [A repository-grounded report or safe Git artifact with traceable evidence and explicit limitations.]
+  guardrails: [Never force-push, merge to main, discard user changes, or commit secrets.]
+  examples: [/repo-health]
+  related_commands: [repo-map, repo-xray]
+  output_formats: [report, markdown, table, json, yaml, diagram, checklist]
+  tags: [repository, git, architecture]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: repo
+    description: Orient to a repository and select the appropriate repository workflow.
+    examples: [/repo --repo .]
+    related_commands: [repo-health, repo-map, repo-xray]
+  - <<: *defaults
+    name: repo-health
+    description: Assess repository build, tests, CI, security hygiene, docs, and maintainability.
+    examples: [/repo-health --repo .]
+    related_commands: [dependency-audit, gitignore-check, ci-check]
+  - <<: *defaults
+    name: repo-map
+    description: Map modules, entry points, dependencies, data flow, tests, and build pipeline.
+    examples: [/repo-map --repo .]
+    related_commands: [repo-xray, architecture-doc, tool-map]
+  - <<: *defaults
+    name: repo-xray
+    description: Produce a deep architectural overview with risks, debt, and missing documentation.
+    prompt_template: "Inspect the repository for {subject} and report: purpose; main modules; entry points; architecture; dependencies; data flow; test structure; build pipeline; CI/CD; risks; technical debt; missing documentation; recommended improvements. Cite file evidence and distinguish verified facts from inference. Output {format}."
+    examples: [/repo-xray Example-Web-App]
+    related_commands: [repo-map, architecture-doc, dependency-audit]
+  - <<: *defaults
+    name: repo-cleanup
+    description: Identify safe cleanup candidates without deleting or changing files implicitly.
+    capabilities: {agents: [solution-architect, senior-qa], skills: [technical-debt-review], tools: [github], workflow: feature}
+    examples: [/repo-cleanup generated artifacts]
+    related_commands: [repo-health, gitignore-check, dependency-audit]
+  - <<: *defaults
+    name: pr-review
+    description: Review a pull request for correctness, security, regressions, and evidence gaps.
+    capabilities: {agents: [senior-qa, security], skills: [regression-analysis, security-review, test-evidence-collection], tools: [github], workflow: feature}
+    examples: [/pr-review PR 42]
+    related_commands: [pr-ready, ci-check, security-review]
+  - <<: *defaults
+    name: pr-ready
+    description: Determine whether a branch is ready for PR review using exact-head evidence.
+    capabilities: {agents: [release-manager, senior-qa], skills: [release-validation, test-evidence-collection], tools: [github], workflow: release}
+    examples: [/pr-ready current branch]
+    related_commands: [pr-review, ci-check, commit]
+  - <<: *defaults
+    name: commit
+    description: Prepare an intentional scoped commit after diff, test, and secret review.
+    capabilities: {agents: [devops, senior-qa], skills: [change-management, test-evidence-collection], tools: [github], workflow: feature}
+    examples: [/commit slash command registry]
+    related_commands: [pr-ready, secret-scan, changelog]
+  - <<: *defaults
+    name: changelog
+    description: Update a changelog from verified behavior and release scope.
+    implementation_type: documentation-command
+    capabilities: {agents: [technical-documentation, release-manager], skills: [documentation-accuracy-review, change-management], tools: [github], workflow: documentation-kt}
+    examples: [/changelog version 0.3.0]
+    related_commands: [release-notes, release-readiness, commit]
+  - <<: *defaults
+    name: release-notes
+    description: Write stakeholder-visible release notes grounded in the actual diff and evidence.
+    implementation_type: documentation-command
+    capabilities: {agents: [technical-documentation, release-manager], skills: [documentation-accuracy-review, release-validation], tools: [github], workflow: release}
+    examples: [/release-notes v0.3.0]
+    related_commands: [changelog, release-readiness, pr-ready]
+  - <<: *defaults
+    name: ci-check
+    description: Inspect exact-commit CI checks and distinguish passed, failed, pending, and absent gates.
+    capabilities: {agents: [devops, release-manager, senior-qa], skills: [ci-failure-investigation, test-evidence-collection], tools: [github], workflow: ci-failure-recovery}
+    examples: [/ci-check PR 42]
+    related_commands: [ci-fix, pr-ready, release-readiness]
+  - <<: *defaults
+    name: ci-fix
+    description: Diagnose a failing CI check and implement the smallest evidence-based correction.
+    capabilities: {agents: [devops, senior-qa], skills: [ci-failure-investigation, flaky-test-investigation], tools: [github], workflow: ci-failure-recovery}
+    examples: [/ci-fix failing Windows tests]
+    related_commands: [ci-check, rootcause, env-check]
+  - <<: *defaults
+    name: dependency-audit
+    description: Inventory dependencies and assess currency, compatibility, provenance, and security risk.
+    capabilities: {agents: [security, devops], skills: [dependency-upgrade, security-review], tools: [context7, sbom], workflow: dependency-upgrade}
+    examples: [/dependency-audit --repo .]
+    related_commands: [dependency-check, secret-scan, repo-health]
+  - <<: *defaults
+    name: gitignore-check
+    description: Verify sensitive, generated, local, and environment-specific artifacts are ignored.
+    capabilities: {agents: [security, devops], skills: [configuration-secrets-management], tools: [github], workflow: security-review}
+    examples: [/gitignore-check --repo .]
+    related_commands: [secret-scan, repo-cleanup, repo-health]
+  - <<: *defaults
+    name: secret-scan
+    description: Scan authorized repository content for likely secrets without printing secret values.
+    capabilities: {agents: [security], skills: [configuration-secrets-management, security-review], tools: [codeql], workflow: security-review}
+    examples: [/secret-scan --repo .]
+    related_commands: [gitignore-check, dependency-audit, security-review]

@@ -1,0 +1,69 @@
+id: product-management
+version: 0.1.0
+summary: Composes the product agent and planning skills with requirements, PRD, KPI-definition and prioritization-roadmap playbooks; baselines and targets are never invented.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- github
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - product-management
+  - prd
+  - product
+  - acceptance-criteria
+  - prioritization
+  - roadmap
+  - kpi
+  - usability
+agents:
+- product
+skills:
+- usability-review
+- task-decomposition
+- risk-analysis
+- change-management
+- requirements-elicitation
+- prd-authoring
+- kpi-outcome-definition
+- prioritization-roadmap
+workflows:
+- feature
+- prd-to-kpi
+gaps: []
+risks:
+- Outcome and KPI statements need user-provided evidence; none are invented
+- Evidence for product claims relies on user-provided data; the skills forbid inventing baselines
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: prd-to-kpi
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: product-management, prd, product.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/product-management.json
+  command: shabi packs exercise product-management
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Senior product manager experienced in PRDs, KPI definition and prioritization, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

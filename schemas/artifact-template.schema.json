@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/artifact-template.schema.json",
+  "title": "Shabi Artifact Template",
+  "type": "object",
+  "required": ["id", "version", "title", "description", "kind", "formats", "languages", "input"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]{1,48}$"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 3},
+    "description": {"type": "string", "minLength": 10},
+    "kind": {"enum": ["document", "report", "qa-report", "architecture-doc", "requirements-doc", "dashboard", "spreadsheet", "presentation", "diagram", "mindmap"]},
+    "formats": {"type": "array", "minItems": 1, "items": {"enum": ["docx", "pdf", "xlsx", "pptx", "md", "html", "svg", "mmd"]}},
+    "languages": {"type": "array", "minItems": 1, "items": {"enum": ["en", "he"]}},
+    "input": {"enum": ["blocks", "sheets", "slides", "graph"]},
+    "required_sections": {"type": "object", "propertyNames": {"enum": ["en", "he"]}, "additionalProperties": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}}
+  },
+  "additionalProperties": false
+}

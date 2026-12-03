@@ -1,0 +1,70 @@
+id: editorial-quality
+version: 0.1.0
+summary: 'Cross-domain writing clarity pack: a registered editorial skill plus a deterministic fidelity checker (src/shabi_platform/editorial.py) that validates human or model rewrites in English and Hebrew; it never rewrites text.'
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools: []
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - editorial-quality
+  - editing
+  - writing
+  - clarity
+  - rewrite
+  - hebrew
+  - rtl
+agents:
+- technical-documentation
+- accessibility-i18n-rtl
+skills:
+- documentation-accuracy-review
+- accessibility-rtl-review
+- communication-editorial-quality
+workflows:
+- editorial-review
+gaps: []
+risks:
+- Editing may alter meaning if fidelity checks are skipped
+- No detection-bypass promise is made
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: editorial-review
+source_evidence:
+  origin: https://github.com/blader/humanizer (candidate, not imported)
+  license: unknown
+  verified: false
+  notes: Source under evaluation only; nothing copied; license and content unverified. The license is deliberately kept 'unknown' here because it was never verified against the live repository; the MIT value in the radar snapshot is recorded below as a reported, unverified claim.
+  reported_license: MIT
+  license_evidence:
+    source: config/radar-snapshots/upstream-intake-v0.4.0.json (entry blader-humanizer)
+    retrieved: '2026-11-28'
+    commit_sha: b48c832f0f809c1b5658edbb838c2521b72f2413
+    origin: OFFLINE_SNAPSHOT
+    verified: false
+    note: Snapshot says license_spdx MIT, disposition evaluate-only, version v4.0.0. Not re-verified against the live repository and no LICENSE file was read here. Nothing from the source is copied; the in-repo checker and skill are independently written.
+examples:
+- 'Select this pack for tasks tagged: editorial-quality, editing, writing.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/editorial-quality.json
+  command: shabi packs exercise editorial-quality
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Professional editor or localization lead fluent in English and Hebrew, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

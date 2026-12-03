@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/eval-definition.schema.json",
+  "title": "Shabi Evaluation Definition",
+  "type": "object",
+  "required": ["schemaVersion", "id", "version", "title", "evaluationType", "runner", "grader", "cases"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "version": {"type": "integer", "minimum": 1},
+    "title": {"type": "string", "minLength": 3},
+    "evaluationType": {"enum": ["capability", "workflow-task", "regression", "safety"]},
+    "runner": {"enum": ["literal", "routing", "checkpoint-staleness", "event-idempotency", "learning-isolation", "promotion-governance", "verification-missing-tool", "security-secret-detection", "adapter-rollback"]},
+    "target": {
+      "type": "object",
+      "required": ["kind", "id"],
+      "properties": {
+        "kind": {"enum": ["agent", "skill", "workflow", "command", "runtime"]},
+        "id": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "description": {"type": "string"},
+    "grader": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["exact", "contains", "regex", "json_field"]},
+        "caseSensitive": {"type": "boolean"},
+        "field": {"type": "string", "minLength": 1}
+      },
+      "allOf": [{"if": {"properties": {"type": {"const": "json_field"}}}, "then": {"required": ["field"]}}],
+      "additionalProperties": false
+    },
+    "cases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "required": ["id", "input", "expected"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+          "input": {}, "expected": {}, "tags": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

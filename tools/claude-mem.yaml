@@ -1,0 +1,46 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: claude-mem
+type:
+- memory
+purpose:
+- external-memory
+detect:
+  commands:
+  - claude-mem
+platform_required: false
+relevance:
+  tool_ids:
+  - claude-mem
+installation:
+  provider: manual
+risk:
+  level: high
+permissions:
+  filesystem: scoped
+  network: allowed
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: BLOCKED
+  maturity: blocked
+  capability: external-memory
+  license:
+    spdx: Apache-2.0
+    restriction: none
+  source_repository: https://github.com/thedotmack/claude-mem
+  version_policy: unknown
+  tested_version: null
+  locality: unknown
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities: []
+  write_capabilities: []
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  known_limitations:
+  - external-memory default disabled; canonical=false; import only via reviewed candidate
+    workflow

@@ -1,0 +1,12 @@
+version: "0.4.0rc1"
+name: Shabi Agent Platform
+mode: central_capability_platform
+conductor: shabi-conductor
+defaults:
+  evidence_required: true
+  independent_qa: true
+  current_docs_for_external_dependencies: true
+  autonomous_when_safe: true
+  minimize_unnecessary_questions: true
+flowproof:
+  relationship: independent_release_gate

@@ -1,0 +1,9 @@
+sql validation counts (synthetic)
+column orders.discount NULL count = 14 rows
+column orders.discount zero count = 0 rows
+column orders.tax NULL count = 0 rows
+column orders.tax zero count = 231 rows
+row 5001 discount=NULL tax=0.00 total=118.40
+row 5002 discount=0.00 tax=NULL total=75.00
+row 5003 discount=NULL tax=NULL total=0.00
+14 rows affected, 0 rows NULL after backfill expected 0

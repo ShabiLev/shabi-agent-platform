@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-264.0 -44.0 728.0 88.0" width="728" height="88" role="img" aria-labelledby="t d" lang="he">
+<title id="t">מפת חשיבה</title><desc id="d">Mind map with 4 nodes and 3 edges</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker></defs>
+<rect x="-264.0" y="-44.0" width="728.0" height="88.0" fill="#ffffff"/>
+<g class="edge" data-from="n0" data-to="n1"><line x1="40.0" y1="0.0" x2="160.0" y2="0.0" stroke="#0b4f8a" stroke-width="1.5"/></g>
+<g class="edge" data-from="n1" data-to="n2"><line x1="240.0" y1="0.0" x2="360.0" y2="0.0" stroke="#0b4f8a" stroke-width="1.5"/></g>
+<g class="edge" data-from="n0" data-to="n3"><line x1="-40.0" y1="0.0" x2="-160.0" y2="0.0" stroke="#0b4f8a" stroke-width="1.5"/></g>
+<g class="node" data-id="n0"><rect x="-40.0" y="-20.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="0.0" y="5.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a" direction="rtl" unicode-bidi="plaintext">פרויקט</text></g>
+<g class="node" data-id="n1"><rect x="160.0" y="-20.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="200.0" y="5.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a" direction="rtl" unicode-bidi="plaintext">בדיקות</text></g>
+<g class="node" data-id="n2"><rect x="360.0" y="-20.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="400.0" y="5.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a" direction="rtl" unicode-bidi="plaintext">יחידה</text></g>
+<g class="node" data-id="n3"><rect x="-240.0" y="-20.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="-200.0" y="5.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a" direction="rtl" unicode-bidi="plaintext">שחרור</text></g>
+</svg>

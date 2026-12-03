@@ -1,0 +1,117 @@
+version: 1
+description: >
+  Registry-driven execution profiles (spec D1). Classification is derived from
+  this data, never from Python branches. Profiles are ordered; the effective
+  profile is the maximum of risk-implied, project-floor and requested profiles.
+  An explicit lower request can never weaken the gates implied by risk or
+  project policy (it is recorded as override_rejected).
+profile_order: [FAST, STANDARD, DEEP, CRITICAL]
+# Used when risk cannot be established (empty/ambiguous task). Never FAST.
+unknown_risk_profile: STANDARD
+gates:
+  - scoped_change
+  - targeted_verification
+  - written_plan
+  - scoped_design
+  - automated_tests
+  - independent_review
+  - dependency_investigation
+  - security_review
+  - data_protection_review
+  - rollback_plan
+  - evidence_report
+  - human_authorization
+profiles:
+  FAST:
+    description: Small, reversible work with proportionate verification.
+    required_gates: [scoped_change, targeted_verification]
+  STANDARD:
+    description: Scoped design, plan, tests and independent review where required.
+    required_gates: [scoped_change, targeted_verification, written_plan, scoped_design, automated_tests, independent_review, evidence_report]
+  DEEP:
+    description: Dependency-aware investigation, subagents when beneficial.
+    required_gates: [scoped_change, targeted_verification, written_plan, scoped_design, automated_tests, independent_review, evidence_report, dependency_investigation, rollback_plan]
+  CRITICAL:
+    description: High-impact operations; every applicable independent gate.
+    required_gates: [scoped_change, targeted_verification, written_plan, scoped_design, automated_tests, independent_review, evidence_report, dependency_investigation, rollback_plan, security_review, data_protection_review, human_authorization]
+# Keywords match at a word start (suffixes allowed). Tags match exactly.
+risk_signals:
+  payments:
+    profile: CRITICAL
+    tags: [payments]
+    keywords: [payment, checkout, refund, charge back, chargeback, invoice, credit card, תשלום, החזר כספי]
+  billing:
+    profile: CRITICAL
+    tags: [billing]
+    keywords: [billing, bill item, tariff, pricing, subscription fee, חיוב, חשבונית]
+  security:
+    profile: CRITICAL
+    tags: [security]
+    keywords: [security, auth, permission, encrypt, vulnerab, credential, access control, rbac, cors, אבטחה, הרשאה]
+  production:
+    profile: CRITICAL
+    tags: [production, deploy]
+    keywords: [production, prod db, live system, hotfix, deploy, release to, rollout, פרודקשן, ייצור]
+  sensitive_data:
+    profile: CRITICAL
+    tags: [pii, sensitive, customer-data]
+    keywords: [pii, personal data, customer data, sensitive, gdpr, privacy, receipt, מידע אישי, פרטיות]
+  migrations:
+    profile: CRITICAL
+    tags: [migration, schema]
+    keywords: [migration, migrate, schema change, alter table, drop table, drop column, backfill, truncate, מיגרציה]
+  destructive:
+    profile: CRITICAL
+    tags: [destructive]
+    keywords: [delete all, wipe, purge, force push, reset hard, rm -rf]
+  secrets_and_credentials:
+    profile: CRITICAL
+    tags: [secrets, credentials]
+    keywords: [password, passwd, passphrase, credential, secret, token, api key, apikey, private key, ssh key, access key, oauth, jwt, session cookie, connection string, סיסמה, סיסמא, טוקן, מפתח api]
+  money_movement:
+    profile: CRITICAL
+    tags: [money, finance]
+    keywords: [money transfer, wire transfer, bank, payout, pay out, payroll, salary, wage, withdraw, ledger, iban, העברה בנקאית, משכורת, בנק, כספים]
+  personal_identity:
+    profile: CRITICAL
+    tags: [identity, kyc]
+    keywords: [ssn, social security, passport, national id, id number, driver license, driving licence, tax id, medical record, health record, דרכון, תעודת זהות, מספר זהות]
+  complexity:
+    profile: DEEP
+    tags: [architecture, cross-cutting]
+    keywords: [refactor, architecture, redesign, across the, cross cutting, multi module, dependency graph, rewrite, overhaul]
+# Trivial reversible work may be FAST only if there are NO risk signals, the
+# text is short, and at least one trivial signal matches.
+trivial:
+  max_words: 20
+  keywords: [typo, whitespace, comment, docstring, readme, formatting, spelling, wording, rename local]
+  # Fail-safe blockers: if any of these (or any risk keyword) appears anywhere in
+  # the text, even punctuated/hyphenated, the task is NOT trivial. FAST is an
+  # exclusive allowlist, not "a trivial word plus anything else".
+  blockers: [delete, remove, drop, wipe, truncate, publish, push, force, rotate, send, email, transfer, bank, money, chmod, chown, sudo, database, password, token, secret, key, customer, user data, main branch, master branch, prod, release, rollout, install, execute, run script, disable, bypass, merge]
+# Informational: separates read-only investigation from edits.
+read_only_signals: [investigate, explain, read only, read-only, review, analyze, analyse, audit, why does, how does, list]
+edit_signals: [fix, change, add, implement, update, delete, remove, write, modify, tweak, refactor, rename, deploy, create, migrate, drop, set, replace]
+# Project policy floors. A project's data classification can only raise the floor.
+data_classification_floor:
+  CONFIDENTIAL: STANDARD
+  PRODUCTION_SENSITIVE: CRITICAL
+  SECRET: CRITICAL
+# Phase model (spec D1/D3): read-only investigation is separated from edits. The phase list of a plan is DERIVED
+# from the effective profile and the read-only/edit mode above -- there is no second decomposition table in code.
+# `investigate` is read-only (it may never write); `edit` is write mode and requires the investigation first.
+phases:
+  investigate:
+    mode: read_only
+    description: Read-only investigation. Produces findings and a scoped edit proposal; writes nothing.
+  edit:
+    mode: write
+    requires: [investigate]
+    description: Scoped edits, allowed only after the investigation phase is verified.
+# Per profile: which phases a plan carries and the depth of the investigation. The depth reuses existing gates:
+# DEEP/CRITICAL investigations must satisfy the dependency_investigation gate before edits begin.
+profile_phases:
+  FAST:     {investigate: {depth: light, gates: []}, edit: {gates: [scoped_change, targeted_verification]}}
+  STANDARD: {investigate: {depth: standard, gates: [scoped_design]}, edit: {gates: [written_plan, automated_tests, independent_review, evidence_report]}}
+  DEEP:     {investigate: {depth: full, gates: [scoped_design, dependency_investigation]}, edit: {gates: [written_plan, automated_tests, independent_review, evidence_report, rollback_plan]}}
+  CRITICAL: {investigate: {depth: full, gates: [scoped_design, dependency_investigation, security_review, data_protection_review]}, edit: {gates: [written_plan, automated_tests, independent_review, evidence_report, rollback_plan, human_authorization]}}

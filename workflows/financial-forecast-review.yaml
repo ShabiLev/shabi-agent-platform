@@ -1,0 +1,52 @@
+id: financial-forecast-review
+version: 1
+description: 'Builds a forecast or budget from user-supplied data with explicit assumptions and scenarios, then reviews it with an independent accounting-aware tie-out. Read-only: no transaction is ever created or approved.'
+triggers:
+- a forecast or budget is needed for planning
+- an existing financial projection must be audited
+- two financial extracts must be tied out before reporting
+preconditions:
+- source data is supplied by the user or exported read-only
+- currency, period and cut-off rules are stated
+agents:
+- python-data-engineer
+- data-quality-reconciliation
+skills:
+- forecasting-assumptions
+- budget-planning
+- accounting-aware-review
+- data-integrity-testing
+- risk-analysis
+steps:
+- confirm-scope-currency-period-and-read-only-access
+- record-data-sources-and-gaps
+- write-assumption-register-with-owners
+- build-base-low-high-scenarios-reproducibly
+- back-test-if-history-allows
+- independent-tie-out-and-recomputation
+- summarize-findings-by-user-materiality
+- final-evidence
+parallelizable_steps: []
+gates:
+- every number traces to a data source or an assumption in the register
+- no financial transaction or write to a financial system is performed or proposed for execution
+- missing data is marked as a gap and never filled with invented values
+- a second reviewer recomputed at least one scenario independently
+- materiality thresholds come from the user
+failure_handling:
+- if reconciliation differences cannot be explained, label them UNEXPLAINED and escalate to the finance owner
+- if source data has gaps, report the forecast as conditional on the gap
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- assumption register
+- source data references and extraction dates
+- recomputation output
+- tie-out table
+outputs:
+- forecast scenarios
+- tie-out table
+- open questions for the finance owner
+definition_of_done:
+- assumptions and sources are documented
+- an independent recomputation matches
+- residual differences are listed and labelled

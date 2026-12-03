@@ -1,0 +1,46 @@
+version: 1
+event_types:
+  - session.started
+  - session.ended
+  - turn.started
+  - turn.completed
+  - task.started
+  - task.completed
+  - task.failed
+  - tool.before
+  - tool.after
+  - tool.failed
+  - tool.completed
+  - file.changed
+  - context.before_compact
+  - context.after_compact
+  - checkpoint.created
+  - resume.requested
+  - verification.completed
+  - validation.completed
+  - pull-request.created
+  - ci.completed
+  - release.completed
+  - learning.observed
+  - candidate.staged
+handlers:
+  record-event:
+    implementation: shabi_platform.runtime.events:record_event
+    permissions: [state-write]
+    timeout_seconds: 5
+# NOTE (v0.3.0 honesty disclosure): `hooks` below is a validated contract only -
+# `handler`/`event_types` are cross-referenced against `handlers`/`event_types` above by
+# shabi audit/validate, and `failure_mode` is descriptive metadata for a future dispatcher.
+# No code in this codebase watches for these event types and invokes the handler
+# automatically; `record_event` is only reachable by direct Python import today. See
+# docs/ADAPTIVE_RUNTIME.md's "Harness adapters" section for the matching adapter-level
+# capability disclosure (hooks: PARTIAL for Claude/Codex).
+hooks:
+  session-audit:
+    event_types: [session.started, session.ended]
+    handler: record-event
+    failure_mode: open
+  verification-evidence:
+    event_types: [verification.completed]
+    handler: record-event
+    failure_mode: closed

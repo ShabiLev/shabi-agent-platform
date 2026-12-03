@@ -1,0 +1,19 @@
+rules:
+  - id: deny-release-without-qa-evidence
+    event: before_release
+    when:
+      qa_evidence_present: {truthy: false}
+    action: DENY
+    message: "Release requested without QA evidence attached."
+  - id: deny-release-with-unresolved-critical-security-finding
+    event: before_release
+    when:
+      unresolved_critical_security_finding: {truthy: true}
+    action: DENY
+    message: "A critical security finding is unresolved; release is blocked until it is fixed or explicitly waived by security."
+  - id: deny-release-without-exact-ci-sha
+    event: before_release
+    when:
+      ci_passed_on_exact_sha: {truthy: false}
+    action: DENY
+    message: "Release candidate does not have CI passing on its exact commit SHA; aggregate/stale CI status is not sufficient."

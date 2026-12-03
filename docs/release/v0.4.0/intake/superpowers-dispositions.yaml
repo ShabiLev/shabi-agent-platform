@@ -1,0 +1,199 @@
+schemaVersion: 1
+release: 0.4.0
+spec_section: P1-D
+backlog_requirement: P1-D-01
+source:
+  repo: obra/superpowers
+  url: https://github.com/obra/superpowers
+  retrieved: '2026-11-28'
+  method: "Read-only public GitHub API (gh api repos/obra/superpowers/...): directory listings plus SKILL.md frontmatter and targeted line greps. Nothing cloned, installed or executed; no upstream text copied into this repository."
+  commit_sha: 22f0b463e7a5e579904dd6211a520321035526f7
+  ref: main (v7.0.2 per upstream-sources.yaml)
+  license_spdx: MIT
+  license_holder: Jesse Vincent (Copyright 2025)
+  license_obligation: "Copying any upstream text requires retaining the MIT copyright notice and permission text. This intake copies none; Shabi capabilities are independently authored and only the ideas are adopted. No trademark or endorsement claim."
+decision_vocabulary:
+  adopt-concept: "idea adopted, implemented independently in Shabi's own words/mechanisms; no upstream text copied."
+  extend: "Shabi already has the capability; the upstream idea strengthens or complements it."
+  replace: "Shabi has a stronger, mechanism-backed implementation; the upstream prose-only behaviour is superseded."
+  reject: "not adopted."
+global_constraints:
+  - The Shabi Conductor (agents/shabi-conductor) stays the single router; no upstream bootstrap or "must invoke a skill" injection is adopted.
+  - No upstream rule that discards work, force-deletes branches or bypasses user approval is adopted; Shabi destructive operations stay approval-gated.
+  - Status of every Shabi mapping is IMPLEMENTED_NOT_VERIFIED until independent review; this file records decisions, not verification.
+skills:
+  - upstream_skill: brainstorming
+    purpose: "Mandatory design exploration before any creative work (features, components, behaviour changes)."
+    upstream_files: [SKILL.md, builder-check-prompt.md, scripts, visual-companion.md]
+    shabi_mapping:
+      skills: [requirements-elicitation, prd-authoring]
+      workflows: [feature, requirements-to-tdd]
+      agents: [product]
+    decision: adopt-concept
+    rationale: "Shabi already elicits requirements before implementation; the \"design before code\" idea is kept as an explicit workflow step. The visual companion and scripts are not adopted. The upstream \"MUST use before any work\" wording would act as a competing trigger, so Shabi routes via the Conductor instead."
+    license_notice: "None needed (concept only, no text copied)."
+    gaps: "No interactive design-dialogue helper; acceptable."
+  - upstream_skill: diagnosing-superpowers
+    purpose: "Post-mortem of a Superpowers session from transcripts on disk, optionally preparing an upstream bug report or GitHub issue."
+    upstream_files: [SKILL.md, prompts, references, templates]
+    shabi_mapping:
+      skills: []
+      workflows: []
+      agents: []
+    decision: reject
+    rationale: "Specific to diagnosing Superpowers itself and to filing issues with its maintainers; Shabi does not run Superpowers. Reading harness transcripts and drafting external issues raises privacy and external-side-effect concerns that Shabi policy gates behind explicit approval."
+    license_notice: "None (not adopted)."
+    gaps: "No generic session-transcript diagnosis capability exists in Shabi. Not requested for v0.4.0; no backlog item created."
+  - upstream_skill: dispatching-parallel-agents
+    purpose: "Dispatch one agent per independent problem domain when 2+ tasks share no state or sequential dependency."
+    upstream_files: [SKILL.md]
+    shabi_mapping:
+      skills: [task-decomposition]
+      workflows: [autonomous-project-execution]
+      agents: [autonomous-project-executor]
+      code: [src/shabi_platform/engineering/parallel.py, src/shabi_platform/engineering/dispatch.py]
+    decision: replace
+    rationale: "Shabi implements collision-free wave scheduling with per-task worktrees, bounded concurrency and honest NATIVE_DELEGATION/SEQUENTIAL_FALLBACK/NOT_CONNECTED labelling; the upstream guidance is prose only. Independence is checked on declared paths/artifacts, not asserted."
+    license_notice: "None needed (no text copied)."
+    gaps: "Live native subagent delegation is not verified; labelled accordingly in docs/ENGINEERING_LAYER.md."
+  - upstream_skill: executing-plans
+    purpose: "Execute a written implementation plan inline in the current session with review checkpoints."
+    upstream_files: [SKILL.md, scripts]
+    shabi_mapping:
+      skills: [autonomous-execution-governance, task-decomposition]
+      workflows: [autonomous-project-execution]
+      agents: [autonomous-project-executor]
+      code: [src/shabi_platform/plan_lifecycle.py, src/shabi_platform/engineering/checkpoint.py]
+    decision: extend
+    rationale: "Shabi has a plan lifecycle and resumable checkpoints with evidence revalidation. The upstream idea of \"stop and ask when blocked rather than guess\" is consistent and is kept as part of execution governance."
+    license_notice: "None needed (concept only)."
+    gaps: "None identified beyond live-harness verification."
+  - upstream_skill: finishing-a-development-branch
+    purpose: "After tests pass, present integration options (merge, PR, keep, discard) and clean up the worktree."
+    upstream_files: [SKILL.md]
+    shabi_mapping:
+      skills: [release-gating, change-management]
+      workflows: [release]
+      agents: [release-manager]
+      code: [src/shabi_platform/engineering/worktrees.py]
+    decision: adopt-concept
+    rationale: "Green-tests-before-menu and explicit user choice are adopted. Rejected part: the upstream discard path force-deletes the branch and worktree; Shabi worktree removal never uses --force or recursive delete and refuses unmerged or dirty work unless the caller explicitly discards. No merge to a user branch happens without approval."
+    license_notice: "None needed (concept only)."
+    gaps: "No interactive four-option integration menu command; Shabi leaves the decision to the release workflow gates."
+  - upstream_skill: receiving-code-review
+    purpose: "Evaluate review feedback technically before implementing; no performative agreement or blind implementation."
+    upstream_files: [SKILL.md]
+    shabi_mapping:
+      skills: [code-review-practice]
+      workflows: [feature, bug-fix]
+      agents: [senior-qa]
+    decision: extend
+    rationale: "Shabi review practice and review dispositions (docs/release/v0.4.0/REVIEW_DISPOSITIONS.md) already record accept/reject-with-reason per finding. The \"verify the claim against the code before acting\" principle is added as guidance."
+    license_notice: "None needed (concept only)."
+    gaps: "None identified."
+  - upstream_skill: requesting-code-review
+    purpose: "Dispatch a reviewer subagent against a diff to verify work meets requirements before merge."
+    upstream_files: [SKILL.md, code-reviewer.md]
+    shabi_mapping:
+      skills: [code-review-practice]
+      workflows: [feature, release]
+      agents: [senior-qa, release-manager]
+      code: [src/shabi_platform/engineering/dispatch.py]
+    decision: replace
+    rationale: "Shabi assigns reviews to distinct eligible identities with exact head SHA and diff hash, refuses self-review, reports INDEPENDENCE_UNAVAILABLE and invalidates proofs on a new head. The upstream prompt template is not copied."
+    license_notice: "None needed (no text copied)."
+    gaps: "Independence of live reviewers is only as real as the identities supplied."
+  - upstream_skill: subagent-driven-development
+    purpose: "Execute a plan task by task with a fresh implementer subagent and two-stage (spec then quality) review per task."
+    upstream_files: [SKILL.md, implementer-prompt.md, re-review-prompt.md, references, scripts, task-reviewer-prompt.md]
+    shabi_mapping:
+      skills: [task-decomposition, code-review-practice]
+      workflows: [autonomous-project-execution]
+      agents: [autonomous-project-executor, senior-qa]
+      code: [src/shabi_platform/engineering/dispatch.py, src/shabi_platform/engineering/parallel.py]
+    decision: extend
+    rationale: "Bounded worker briefs (hash-protected), review-chain assignment and per-task sandboxes cover the mechanism. The per-task spec-then-quality review ordering is adopted as a review-chain convention. Upstream prompts are not copied."
+    license_notice: "None needed (concept only)."
+    gaps: "Native subagent execution is not verified live."
+  - upstream_skill: systematic-debugging
+    purpose: "Find root cause before proposing fixes; includes root-cause tracing, defence in depth and condition-based waiting."
+    upstream_files: [SKILL.md, condition-based-waiting-example.ts, condition-based-waiting.md, defense-in-depth.md, find-polluter.sh, root-cause-tracing.md]
+    shabi_mapping:
+      skills: [root-cause-analysis, flaky-test-investigation]
+      workflows: [bug-fix, incident]
+      agents: [incident-root-cause-investigator]
+      code: [src/shabi_platform/engineering/debugging.py]
+    decision: extend
+    rationale: "Shabi has a structured debugging record plus validator. Upstream techniques (root-cause tracing, condition-based waiting instead of sleeps) enrich guidance only. find-polluter.sh and example code are not executed or copied; any future inclusion needs MIT notice retention."
+    license_notice: "Concept only now; a future copy of upstream scripts or markdown requires the MIT notice."
+    gaps: "No test-pollution bisect tool in Shabi; flaky-test-investigation covers the process only."
+  - upstream_skill: test-driven-development
+    purpose: "Write the failing test first, watch it fail, implement minimally, refactor."
+    upstream_files: [SKILL.md, writing-good-tests.md]
+    shabi_mapping:
+      skills: [test-driven-development, test-design, test-evidence-collection]
+      workflows: [requirements-to-tdd, feature, bug-fix]
+      agents: [senior-qa]
+      code: [src/shabi_platform/engineering/tdd_runner.py]
+    decision: replace
+    rationale: "Shabi runs RED/GREEN/REFACTOR through the execution runner with stored, hash-verified evidence and rejects fabricated records; upstream is behavioural prose. Shabi's own skill is already registered."
+    license_notice: "None needed (no text copied)."
+    gaps: "None identified beyond independent review."
+  - upstream_skill: using-git-worktrees
+    purpose: "Ensure an isolated workspace via native tools or git worktree fallback before feature work."
+    upstream_files: [SKILL.md]
+    shabi_mapping:
+      skills: [safe-refactoring]
+      workflows: [autonomous-project-execution]
+      agents: [autonomous-project-executor]
+      code: [src/shabi_platform/engineering/worktrees.py]
+    decision: replace
+    rationale: "Shabi owns a real worktree lifecycle (manifests as ownership markers, base SHA verification, overlap detection, no --force or recursive delete, foreign worktrees never touched) under a tool-owned state directory."
+    license_notice: "None needed (no text copied)."
+    gaps: "No dedicated Shabi skill file for worktrees; the mechanism lives in code and docs/ENGINEERING_LAYER.md."
+  - upstream_skill: using-superpowers
+    purpose: "Session bootstrap forcing skill invocation before any response (a 1 percent chance a skill applies means it must be used)."
+    upstream_files: [SKILL.md, references]
+    shabi_mapping:
+      skills: []
+      workflows: []
+      agents: [shabi-conductor]
+    decision: reject
+    rationale: "It is a competing conductor and an aggressive prompt-injection pattern (mandatory skill use before even clarifying questions). The registry-driven Shabi Conductor is the sole router; adopting this would conflict with it."
+    license_notice: "None (not adopted)."
+    gaps: "None; this is a deliberate non-adoption."
+  - upstream_skill: verification-before-completion
+    purpose: "No completion or success claim without running the verifying command and reading its output (evidence before assertions)."
+    upstream_files: [SKILL.md]
+    shabi_mapping:
+      skills: [test-evidence-collection, release-gating]
+      workflows: [release, deployment-verification]
+      agents: [senior-qa, release-manager]
+    decision: extend
+    rationale: "Core rule 5 of AGENTS.md already makes evidence mandatory; the upstream checklist of claim-to-required-proof and \"verify agent success via the diff\" is added as guidance and matches the mandatory completion gate in config/hook-dispatch.yaml."
+    license_notice: "None needed (concept only)."
+    gaps: "Completion-gate enforcement by a live harness hook is not verified."
+  - upstream_skill: writing-plans
+    purpose: "Turn a spec into a multi-step implementation plan with bite-sized tasks before touching code."
+    upstream_files: [SKILL.md]
+    shabi_mapping:
+      skills: [task-decomposition, requirements-elicitation]
+      workflows: [requirements-to-tdd, autonomous-project-execution]
+      agents: [solution-architect]
+      code: [src/shabi_platform/plan_lifecycle.py]
+    decision: adopt-concept
+    rationale: "Shabi has task decomposition and a plan lifecycle with approval; the bite-sized, verifiable-task granularity idea is kept. Upstream plan template text is not copied."
+    license_notice: "None needed (concept only)."
+    gaps: "None identified."
+  - upstream_skill: writing-skills
+    purpose: "Create, edit and verify skills before deployment (TDD applied to skill authoring)."
+    upstream_files: [SKILL.md, references, render-graphs.js]
+    shabi_mapping:
+      skills: [agent-skill-authoring, eval-authoring]
+      workflows: [agent-system-change]
+      agents: [agent-system-architect]
+      code: [src/shabi_platform/skillhub.py]
+    decision: extend
+    rationale: "Shabi has skill authoring standards (docs/SKILL_STANDARD.md), registry validation and a skill hub with static inspection. The idea of testing a skill against a pressure scenario before release complements eval-authoring. render-graphs.js is not adopted."
+    license_notice: "None needed (concept only)."
+    gaps: "No automated skill pressure-test harness."

@@ -1,0 +1,6 @@
+{
+  "name": "qa-release-team",
+  "generator": "factory-author",
+  "requirement": "Create a QA release team that covers API testing, database integrity checks, UI end-to-end checks and performance smoke checks, plus a distinct independent release gate that signs off the release.",
+  "constraints": {}
+}

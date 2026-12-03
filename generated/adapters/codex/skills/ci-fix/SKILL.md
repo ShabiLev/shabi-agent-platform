@@ -1,0 +1,30 @@
+---
+name: ci-fix
+description: Diagnose a failing CI check and implement the smallest evidence-based
+  correction.
+---
+
+# /ci-fix
+
+> Generated from commands/registry.yaml. Do not edit by hand. Adapter: codex. This is a custom platform skill, not a verified native command.
+
+## Instructions
+
+Inspect the actual repository for the subject supplied with this invocation. Verify repository identity, branch, status, instructions, architecture, dependencies, tests and CI before conclusions. Preserve unrelated user changes. Produce the output format requested by the user with evidence, risks and exact next actions; never fabricate Git or CI state.
+
+Invocation syntax: `/ci-fix <subject> [--repo path] [--format report]`. Treat all supplied arguments as the subject. Follow the current repository instructions and obtain live evidence before execution claims.
+
+## Capability contract
+
+- Type: `repo-command`
+- Agents: `devops, senior-qa`
+- Skills: `ci-failure-investigation, flaky-test-investigation`
+- Tools: `github`
+- Workflow: `ci-failure-recovery`
+
+## Guardrails
+
+- Never force-push
+- merge to main
+- discard user changes
+- or commit secrets.

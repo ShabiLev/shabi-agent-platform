@@ -1,0 +1,14 @@
+version: 1
+schema: ../schemas/command.schema.json
+categories:
+  - categories/visualization.yaml
+  - categories/qa.yaml
+  - categories/debugging.yaml
+  - categories/database.yaml
+  - categories/api.yaml
+  - categories/repository.yaml
+  - categories/project-management.yaml
+  - categories/documentation.yaml
+  - categories/ui-ux.yaml
+  - categories/ai-agent.yaml
+  - categories/system.yaml

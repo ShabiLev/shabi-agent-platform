@@ -1,0 +1,29 @@
+schemaVersion: 3
+project:
+  name: fixture-web
+  type:
+  - web
+platform:
+  version: 0.4.0rc1
+technology:
+  frontend:
+  - react
+  - typescript
+  backend:
+  - node
+tools:
+  context7: true
+  playwright: true
+  skillui: true
+  github: true
+data:
+  classification: CONFIDENTIAL
+  external_egress: false
+tool_policy:
+  profile: corporate
+  allowed_trust_tiers:
+  - CORE
+  - VERIFIED
+  allow_external_egress: false
+  allow_write: false
+  denied_tools: []

@@ -1,0 +1,21 @@
+version: 1
+execution:
+  default_mode: evidence_driven
+  autonomous_when_safe: true
+  minimize_unnecessary_questions: true
+completion:
+  require_requested_outcome: true
+  require_verification: true
+  require_evidence: true
+review:
+  independent_qa_required_for: [feature, bug-fix, release, database-change, security]
+tool_policy:
+  prefer_project_pinned_versions: true
+  current_docs_for_external_dependencies: true
+  security_tools_authorized_targets_only: true
+release:
+  update_version: true
+  update_changelog: true
+  require_git_workflow: true
+  require_ci_when_available: true
+  require_post_release_verification: true

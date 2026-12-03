@@ -1,0 +1,460 @@
+# Continuous Capability Radar source allowlist (read by src/shabi_platform/radar/sources.py).
+# Only unauthenticated public APIs are used: no credentials are collected, read or sent. Query strings contain public
+# identifiers only (owner/name or package name) -- never project data. Nothing here installs or enables anything.
+# Online discovery is opt-in (`shabi radar scan --online`); the default is the offline snapshot.
+version: 1
+defaults:
+  cache_ttl_seconds: 86400
+  stale_after_days: 7
+  timeout_seconds: 10
+  max_response_bytes: 1048576
+  max_redirects: 3
+  min_interval_seconds: 1.0
+  max_requests_per_run: 50
+  user_agent: shabi-capability-radar/1 (public-metadata-reader)
+  github_facets:
+  - repo
+  - release
+  - commit
+allowed_hosts:
+- api.github.com
+- pypi.org
+- registry.npmjs.org
+- modelcontextprotocol.io
+hosts:
+  api.github.com:
+    min_interval_seconds: 1.0
+  pypi.org:
+    min_interval_seconds: 1.0
+  registry.npmjs.org:
+    min_interval_seconds: 1.0
+  modelcontextprotocol.io:
+    min_interval_seconds: 2.0
+api_bases:
+  github: https://api.github.com
+  pypi: https://pypi.org
+  npm: https://registry.npmjs.org
+restrictive_license_markers:
+- noncommercial
+- non-commercial
+- cc-by-nc
+- agpl
+- sspl
+- busl
+- business source
+- commons-clause
+- proprietary
+- elastic-license
+- no-derivatives
+snapshot: config/radar-snapshots/upstream-intake-v0.4.0.json
+# Pinned hash of the approved snapshot (content_sha256). A snapshot cannot vouch for itself: change it only together with a reviewed snapshot update.
+snapshot_sha256: c26e557916f61778ce36ab27d673d9454a2ef0e26875058b46c94c78ae61a97b
+capability_areas:
+  codebase-intelligence:
+  - codebase-intelligence
+  - symbol-search
+  - find-references
+  - code-graph
+  - codebase-map
+  token-observability:
+  - token-observability
+  - token-usage
+  - token-efficiency
+  context-compression:
+  - context-compression
+  - repository-packaging
+  - compress
+  model-routing:
+  - model-gateway
+  - model-routing
+  - model-route
+  mcp-conformance:
+  - mcp-conformance
+  - mcp conformance
+  - mcp-inspector
+  artifacts:
+  - artifact
+  - documents
+  - docx
+  - pptx
+  - xlsx
+  evals:
+  - eval-authoring
+  - evaluation
+  - benchmark
+  - eval-run
+  observability:
+  - observability
+  - telemetry
+  - opentelemetry
+  - monitoring
+  harness-support:
+  - harness
+  - adapter
+  - claude-code
+  - codex
+  skills-standard:
+  - skill-authoring
+  - skill hub
+  - skill-hub
+  - skill standard
+  plugin-catalog:
+  - plugin
+  - marketplace
+  - manifest
+  agent-factory:
+  - agent-factory
+  - agent factory
+  - agent-system
+  domain-packs:
+  - domain pack
+  - domain-pack
+  - packs
+  onboarding-templates:
+  - onboarding
+  - tutorial
+  - quickstart
+  browser-automation:
+  - browser-verification
+  - playwright
+  - browser automation
+  editorial-quality:
+  - editorial
+  - communication-editorial
+  external-memory:
+  - external-memory
+  - memory
+  media-production:
+  - media-production
+  - video
+  - media workflow
+  engineering-workflow:
+  - test-driven
+  - systematic-debugging
+  - git-worktree
+  - worktree
+  - tdd
+sources:
+- id: obra-superpowers
+  kind: github
+  ident: obra/superpowers
+  intake_source: obra/superpowers
+  areas:
+  - skills-standard
+  - engineering-workflow
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-skills
+  kind: github
+  ident: anthropics/skills
+  intake_source: anthropics/skills
+  areas:
+  - skills-standard
+  - artifacts
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: agentskills-agentskills
+  kind: github
+  ident: agentskills/agentskills
+  intake_source: agentskills.io (Agent Skills specification)
+  areas:
+  - skills-standard
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-claude-plugins-official
+  kind: github
+  ident: anthropics/claude-plugins-official
+  intake_source: anthropics/claude-plugins-official
+  areas:
+  - plugin-catalog
+  - harness-support
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-launch-your-agent
+  kind: github
+  ident: anthropics/launch-your-agent
+  intake_source: anthropics/launch-your-agent
+  areas:
+  - agent-factory
+  - evals
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-knowledge-work-plugins
+  kind: github
+  ident: anthropics/knowledge-work-plugins
+  intake_source: anthropics/knowledge-work-plugins
+  areas:
+  - domain-packs
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-claude-code-playground
+  kind: github
+  ident: anthropics/claude-code-playground
+  intake_source: anthropics/claude-code-playground
+  areas:
+  - onboarding-templates
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-claude-quickstarts
+  kind: github
+  ident: anthropics/claude-quickstarts
+  intake_source: anthropics/claude-quickstarts
+  areas:
+  - onboarding-templates
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: anthropics-prompt-eng-interactive-tutorial
+  kind: github
+  ident: anthropics/prompt-eng-interactive-tutorial
+  intake_source: anthropics/prompt-eng-interactive-tutorial
+  areas:
+  - onboarding-templates
+  - evals
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: microsoft-playwright-mcp
+  kind: github
+  ident: microsoft/playwright-mcp
+  intake_source: microsoft/playwright-mcp
+  areas:
+  - browser-automation
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: blader-humanizer
+  kind: github
+  ident: blader/humanizer
+  intake_source: blader/humanizer
+  areas:
+  - editorial-quality
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: coreyhaines31-marketingskills
+  kind: github
+  ident: coreyhaines31/marketingskills
+  intake_source: coreyhaines31/marketingskills
+  areas:
+  - domain-packs
+  - editorial-quality
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: deusdata-codebase-memory-mcp
+  kind: github
+  ident: DeusData/codebase-memory-mcp
+  intake_source: DeusData/codebase-memory-mcp
+  areas:
+  - codebase-intelligence
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: oraios-serena
+  kind: github
+  ident: oraios/serena
+  intake_source: oraios/serena
+  areas:
+  - codebase-intelligence
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: trailhq-graft
+  kind: github
+  ident: trailhq/Graft
+  intake_source: trailhq/Graft (now Trail-Code)
+  areas:
+  - context-compression
+  - codebase-intelligence
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: yamadashy-repomix
+  kind: github
+  ident: yamadashy/repomix
+  intake_source: yamadashy/repomix
+  areas:
+  - context-compression
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: headroomlabs-ai-headroom
+  kind: github
+  ident: headroomlabs-ai/headroom
+  intake_source: headroomlabs-ai/headroom
+  areas:
+  - context-compression
+  - token-observability
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: headroomlabs-ai-tokview
+  kind: github
+  ident: headroomlabs-ai/tokview
+  intake_source: headroomlabs-ai/tokview
+  areas:
+  - token-observability
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: berriai-litellm
+  kind: github
+  ident: BerriAI/litellm
+  intake_source: BerriAI/litellm
+  areas:
+  - model-routing
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: diegosouzapw-omniroute
+  kind: github
+  ident: diegosouzapw/OmniRoute
+  intake_source: diegosouzapw/OmniRoute
+  areas:
+  - model-routing
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: msitarzewski-agency-agents
+  kind: github
+  ident: msitarzewski/agency-agents
+  intake_source: Agency Agents (msitarzewski/agency-agents)
+  areas:
+  - domain-packs
+  - agent-factory
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: thedotmack-claude-mem
+  kind: github
+  ident: thedotmack/claude-mem
+  intake_source: thedotmack/claude-mem
+  areas:
+  - external-memory
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: thedotmack-grok-mem
+  kind: github
+  ident: thedotmack/grok-mem
+  intake_source: Grok Mem (thedotmack/grok-mem)
+  areas:
+  - external-memory
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: abhigyanpatwari-gitnexus
+  kind: github
+  ident: abhigyanpatwari/GitNexus
+  intake_source: abhigyanpatwari/GitNexus
+  areas:
+  - codebase-intelligence
+  - external-memory
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: calesthio-openmontage
+  kind: github
+  ident: calesthio/OpenMontage
+  intake_source: calesthio/OpenMontage
+  areas:
+  - media-production
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: hoangsonww-claude-code-agent-monitor
+  kind: github
+  ident: hoangsonww/Claude-Code-Agent-Monitor
+  intake_source: hoangsonww/Claude-Code-Agent-Monitor
+  areas:
+  - observability
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: patoles-agent-flow
+  kind: github
+  ident: patoles/agent-flow
+  intake_source: patoles/agent-flow
+  areas:
+  - observability
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: razinaleksandr-agent-monitor
+  kind: github
+  ident: RazinAleksandr/agent-monitor
+  intake_source: RazinAleksandr/agent-monitor
+  areas:
+  - observability
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: open-telemetry-semantic-conventions-genai
+  kind: github
+  ident: open-telemetry/semantic-conventions-genai
+  intake_source: OpenTelemetry GenAI semantic conventions
+  areas:
+  - observability
+  - token-observability
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: modelcontextprotocol-inspector
+  kind: github
+  ident: modelcontextprotocol/inspector
+  intake_source: MCP Inspector
+  areas:
+  - mcp-conformance
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: modelcontextprotocol-modelcontextprotocol
+  kind: github
+  ident: modelcontextprotocol/modelcontextprotocol
+  intake_source: MCP specification
+  areas:
+  - mcp-conformance
+  - harness-support
+  license_note: Observed licence is recorded as data only; the platform never copies upstream content without a verified licence
+    (policies/external-capability-intake.md).
+  trust_note: Public unauthenticated metadata only; no content is executed or installed.
+- id: pypi-codebase-memory-mcp
+  kind: pypi
+  ident: codebase-memory-mcp
+  intake_source: DeusData/codebase-memory-mcp
+  areas:
+  - codebase-intelligence
+  license_note: Registry-declared licence text is informational; verify per release.
+  trust_note: Public registry metadata only.
+- id: pypi-serena-agent
+  kind: pypi
+  ident: serena-agent
+  intake_source: oraios/serena
+  areas:
+  - codebase-intelligence
+  license_note: Registry-declared licence text is informational; verify per release.
+  trust_note: Public registry metadata only.
+- id: npm-repomix
+  kind: npm
+  ident: repomix
+  intake_source: yamadashy/repomix
+  areas:
+  - context-compression
+  license_note: Registry-declared licence text is informational; verify per release.
+  trust_note: Public registry metadata only.
+- id: doc-mcp-spec
+  kind: doc
+  ident: https://modelcontextprotocol.io/specification
+  intake_source: MCP specification
+  areas:
+  - mcp-conformance
+  license_note: Registry-declared licence text is informational; verify per release.
+  trust_note: Public registry metadata only.

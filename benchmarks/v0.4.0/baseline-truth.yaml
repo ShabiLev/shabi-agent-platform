@@ -1,0 +1,115 @@
+schemaVersion: 1
+release: 0.4.0
+label: offline-estimate
+method: 'Independent of the substring/grep selection used by progressive loading:
+  files are parsed with ast and a file counts when it DEFINES the symbol or REFERENCES
+  it as a Name, Attribute, import alias or call target (docstrings, comments and string
+  literals do not count). For ''tests'' only test* functions whose body references
+  the symbol count; for ''chain'' the files that define each named symbol. Computed
+  from the repository files at the recorded corpus hash.'
+recorded_corpus:
+  files: 339
+  bytes: 4406525
+  sha256: d87385f08f51a41135a13e3111bb9a2302d35f05325dca5a2efc3500cbc8bb65
+  dirs:
+  - src/shabi_platform
+  - tests
+  line_endings: normalized to LF before hashing
+regenerate: python -m shabi_platform.observability.baseline --write-truth
+categories:
+  locate-feature:
+    task: Locate where compression policy decisions are implemented
+    kind: def+hits
+    expected_files:
+    - src/shabi_platform/context_policy.py
+    - src/shabi_platform/observability/compression.py
+    - tests/test_adversarial_cases.py
+    - tests/test_governance.py
+    - tests/test_pr3_reconciliation.py
+  caller-callee:
+    task: Trace who calls plan_context_policy and what it calls
+    kind: def+hits
+    expected_files:
+    - src/shabi_platform/context_policy.py
+    - src/shabi_platform/routing.py
+    - tests/test_round11_closure_a.py
+    - tests/test_round7_model_policy.py
+    - tests/test_w0_closure.py
+  ui-service-dal:
+    task: Trace CLI plan command -> routing -> context policy
+    kind: chain
+    expected_files:
+    - src/shabi_platform/cli.py
+    - src/shabi_platform/context_policy.py
+    - src/shabi_platform/routing.py
+  change-impact:
+    task: Impact of changing load_governance_config
+    kind: hits
+    expected_files:
+    - src/shabi_platform/context_policy.py
+    - src/shabi_platform/execution/boundary.py
+    - src/shabi_platform/execution/runner.py
+    - src/shabi_platform/execution/trust.py
+    - src/shabi_platform/governance.py
+    - src/shabi_platform/initdetect.py
+    - src/shabi_platform/migration.py
+    - src/shabi_platform/observability/context_loading.py
+    - src/shabi_platform/tool_runtime.py
+    - tests/test_closure_tool_runtime_gate.py
+    - tests/test_governance.py
+    - tests/test_initdetect.py
+    - tests/test_w4_closure_governance.py
+  root-cause:
+    task: Investigate why an exactness probe might fail
+    kind: def+hits
+    expected_files:
+    - src/shabi_platform/context_policy.py
+    - src/shabi_platform/observability/compression.py
+    - tests/test_adversarial_cases.py
+    - tests/test_compression_probe_corpus.py
+    - tests/test_governance.py
+    - tests/test_round11_compression_mutations.py
+    - tests/test_round11_mutants.py
+    - tests/test_round12_compression_verdicts.py
+    - tests/test_round14_compression_probe_corpus.py
+  symbol-lookup:
+    task: Find the definition of classification_rank
+    kind: def
+    expected_files:
+    - src/shabi_platform/governance.py
+  safe-refactor-plan:
+    task: Plan a safe refactor of build_plan
+    kind: hits
+    expected_files:
+    - src/shabi_platform/behavior_eval.py
+    - src/shabi_platform/benchmark.py
+    - src/shabi_platform/cli.py
+    - src/shabi_platform/core.py
+    - src/shabi_platform/evals/__init__.py
+    - src/shabi_platform/observability/baseline.py
+    - src/shabi_platform/observability_cli.py
+    - src/shabi_platform/pack_exercise.py
+    - src/shabi_platform/plan_lifecycle.py
+    - src/shabi_platform/routing.py
+    - tests/test_agent_factory.py
+    - tests/test_config_driven.py
+    - tests/test_core.py
+    - tests/test_docs_feature_claims.py
+    - tests/test_execution_cli.py
+    - tests/test_governance.py
+    - tests/test_phases.py
+    - tests/test_project_profiles.py
+    - tests/test_round11_closure_a.py
+    - tests/test_routing_matrix.py
+    - tests/test_starter_templates.py
+    - tests/test_w0_closure.py
+    - tests/test_w1_review_followups.py
+    - tests/test_w4b_budget_bench.py
+    - tests/test_w4w9_closure.py
+  test-impact:
+    task: Which tests exercise compression_decision
+    kind: tests
+    expected_files:
+    - tests/test_adversarial_cases.py
+    - tests/test_governance.py
+    - tests/test_pr3_reconciliation.py

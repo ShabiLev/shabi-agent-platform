@@ -1,0 +1,65 @@
+id: golden-data-drift
+version: 1
+description: >-
+  Establishes a golden-data baseline snapshot and compares later data against
+  it to classify drift as structural, field, type, or value changes, and to
+  separate expected changes from real regressions.
+triggers:
+  - request to create or refresh a golden data baseline
+  - scheduled or ad-hoc drift comparison against a golden snapshot
+  - suspected unexpected change in reference/reporting data
+preconditions:
+  - source database or collection for the baseline is identified and accessible
+  - prior golden snapshot (if any) and its comparison rules are located
+agents:
+  - data-quality-reconciliation
+  - mongodb
+  - senior-qa
+skills:
+  - golden-data-drift
+  - mongodb-reporting
+  - data-integrity-testing
+  - regression-analysis
+tools:
+  - mongosh
+  - python
+  - sqlcmd
+steps:
+  - baseline-discovery
+  - snapshot-creation-sqlite-metadata-comparison-rules-checksums
+  - controlled-comparison-run
+  - structural-field-type-value-drift-classification
+  - distinguish-expected-change-from-regression
+  - evidence-report
+  - restore-if-needed
+  - independent-qa
+  - final-evidence
+parallelizable_steps: []
+gates:
+  - snapshot creation must include checksums so comparisons are tamper-evident and reproducible
+  - every detected drift item must be classified into exactly one of structural, field, type, or value drift
+  - drift must be explicitly labeled expected-change or regression before the workflow can close
+  - a regression classification blocks sign-off until root cause or remediation is documented
+failure_handling:
+  - if checksums do not match the recorded snapshot metadata, treat the baseline as compromised and re-create it before comparing
+  - if drift classification is ambiguous, escalate to senior-qa for a second read rather than defaulting to expected-change
+  - if a regression is confirmed, trigger restore-if-needed before continuing downstream reporting
+retry_policy: re-run the controlled comparison once after any snapshot or environment fix; repeated inconclusive results require manual review
+evidence:
+  - golden snapshot file (e.g. SQLite) with metadata and checksums
+  - comparison rules configuration used for the run
+  - drift classification table (structural/field/type/value) per changed item
+  - expected-change vs regression determination with rationale
+  - restore action log, if a restore was performed
+outputs:
+  - golden data snapshot artifact
+  - drift comparison and classification report
+  - restore log (when applicable)
+definition_of_done:
+  - golden snapshot is created with metadata and checksums
+  - controlled comparison run completed against the current data
+  - all detected drift is classified by type (structural/field/type/value)
+  - every drift item is labeled expected-change or regression with rationale
+  - any confirmed regression has a documented restore or remediation action
+  - independent QA has reviewed the classification and sign-off
+  - final evidence package is attached and reviewable

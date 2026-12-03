@@ -1,0 +1,217 @@
+version: 2
+description: >
+  Generic routing rules applied by src/shabi_platform/routing.py. Each rule
+  fires when any of its `when_any` tags intersect the task's classification
+  tags. Adding a new capability + a trigger rule here is enough to change
+  routing behavior -- no Python change is required or expected.
+defaults:
+  agents: [shabi-conductor, senior-qa]
+  skills: [risk-analysis, test-design]
+rules:
+  - id: external-library-docs
+    when_any: [external-library, sdk, framework, api]
+    add_tools: [context7]
+    add_skills: [current-documentation]
+
+  - id: ui-change
+    when_any: [frontend]
+    add_agents: [frontend, ui-ux, senior-qa]
+    add_skills: [ui-consistency, test-design, browser-verification]
+    add_tools_if_enabled: [skillui, playwright]
+
+  - id: backend-change
+    when_any: [backend, api]
+    add_agents: [backend, senior-qa]
+    add_skills: [api-testing, test-design, contract-testing]
+
+  - id: database-change-generic
+    when_any: [database]
+    add_agents: [dba, senior-qa]
+    add_skills: [database-change-review, data-integrity-testing]
+    set_workflow: database-change
+    workflow_priority: 4
+
+  - id: sql-change
+    when_any: [sql, metabase]
+    add_agents: [sql, dba, senior-qa]
+    add_skills: [sql-server-reporting, metabase-reporting, database-change-review, data-integrity-testing]
+    set_workflow: database-change
+    workflow_priority: 5
+
+  - id: mongodb-change
+    when_any: [mongodb]
+    add_agents: [mongodb, dba, senior-qa]
+    add_skills: [mongodb-reporting, database-change-review, data-integrity-testing]
+    set_workflow: database-change
+    workflow_priority: 5
+
+  - id: data-pipeline-change
+    when_any: [data-pipeline]
+    add_agents: [python-data-engineer, data-quality-reconciliation, senior-qa]
+    add_skills: [python-data-engineering, mongo-data-pipeline, data-integrity-testing]
+    set_workflow: data-export-reconciliation
+    workflow_priority: 5
+
+  - id: data-quality-change
+    when_any: [data-quality, data-drift]
+    add_agents: [data-quality-reconciliation, senior-qa]
+    add_skills: [golden-data-drift, data-integrity-testing]
+    set_workflow: golden-data-drift
+    workflow_priority: 6
+
+  - id: mobile-change
+    when_any: [mobile, android]
+    add_agents: [android-mobile, mobile-qa, senior-qa]
+    add_skills: [android-development, mobile-qa-testing]
+    add_tools_if_enabled: [adb, gradle]
+    set_workflow: mobile-feature
+    workflow_priority: 5
+
+  - id: voice-change
+    when_any: [voice]
+    add_agents: [voice-bluetooth-integration, android-mobile, mobile-qa]
+    add_skills: [voice-tts-stt]
+
+  - id: bluetooth-change
+    when_any: [bluetooth]
+    add_agents: [voice-bluetooth-integration, android-mobile, mobile-qa]
+    add_skills: [bluetooth-integration]
+
+  - id: api-automation-change
+    when_any: [automation]
+    add_agents: [api-test-automation-engineer, senior-qa]
+    add_skills: [api-postman-automation, contract-testing]
+    add_tools_if_enabled: [postman, newman]
+
+  - id: security-scope
+    when_any: [security]
+    add_agents: [security, senior-qa]
+    add_skills: [security-review]
+    add_tools_if_enabled: [strix]
+    require_gates: [security-review]
+
+  - id: release-scope
+    when_any: [release]
+    add_agents: [release-manager, security, senior-qa]
+    add_skills: [release-gating, change-management, security-review, release-validation]
+    add_tools_if_enabled: [playwright, strix, github, context7]
+    set_workflow: release
+    workflow_priority: 10
+    require_gates: [version, changelog, tests, independent-review, git, pr, ci, post-release-verification]
+
+  - id: performance-change
+    when_any: [performance]
+    add_agents: [performance-observability, senior-qa]
+    add_skills: [performance-reliability-engineering, performance-smoke]
+
+  - id: observability-change
+    when_any: [observability]
+    add_agents: [performance-observability]
+    add_skills: [observability-engineering]
+
+  - id: devops-change
+    when_any: [devops, ci-cd]
+    add_agents: [devops, release-manager]
+    add_skills: [ci-cd-pipeline-engineering]
+
+  - id: ci-failure-change
+    when_any: [ci-failure]
+    add_agents: [devops, release-manager]
+    add_skills: [ci-failure-investigation, flaky-test-investigation]
+    set_workflow: ci-failure-recovery
+    workflow_priority: 6
+
+  - id: documentation-change
+    when_any: [documentation, knowledge-transfer]
+    add_agents: [technical-documentation]
+    add_skills: [documentation-accuracy-review, knowledge-transfer]
+    set_workflow: documentation-kt
+    workflow_priority: 3
+
+  - id: knowledge-system-change
+    when_any: [knowledge-system]
+    add_agents: [knowledge-architect, agent-system-architect]
+    add_skills: [knowledge-ingestion-graph]
+
+  - id: agent-system-change
+    when_any: [agent-system, prompt-engineering]
+    add_agents: [agent-system-architect, senior-qa]
+    add_skills: [agent-skill-authoring]
+    set_workflow: agent-system-change
+    workflow_priority: 5
+
+  - id: adaptive-runtime-change
+    when_any: [adaptive-runtime]
+    add_agents: [agent-system-architect, solution-architect, senior-qa, security, release-manager]
+    add_skills: [change-management, test-coverage-analysis, negative-testing, security-review, release-gating]
+    set_workflow: platform-runtime-change
+    workflow_priority: 7
+    require_gates: [evidence, independent-qa, security-review, release-gate]
+
+  - id: image-restoration-change
+    when_any: [image-restoration]
+    add_agents: [image-expert]
+    add_skills: [identity-preserving-restoration, visual-quality-review]
+    set_workflow: image-restoration
+    workflow_priority: 5
+
+  - id: accessibility-change
+    when_any: [accessibility, rtl-i18n]
+    add_agents: [accessibility-i18n-rtl, ui-ux]
+    add_skills: [accessibility-rtl-review, accessibility-testing]
+
+  - id: dependency-upgrade-change
+    when_any: [dependency-upgrade]
+    add_agents: [security, devops]
+    add_skills: [dependency-upgrade]
+    set_workflow: dependency-upgrade
+    workflow_priority: 5
+
+  - id: configuration-change
+    when_any: [configuration]
+    add_agents: [devops, security]
+    add_skills: [configuration-secrets-management]
+
+  - id: architecture-change
+    when_any: [architecture]
+    add_agents: [solution-architect]
+    add_skills: [solution-architecture-design]
+
+  - id: autonomous-execution
+    when_any: [autonomous]
+    add_agents: [autonomous-project-executor]
+    add_skills: [autonomous-execution-governance]
+
+  - id: incident-change
+    when_any: [incident]
+    add_agents: [incident-root-cause-investigator, backend, senior-qa]
+    add_skills: [incident-response, root-cause-analysis]
+    set_workflow: incident
+    workflow_priority: 8
+
+  - id: bug-fix-change
+    when_any: [bug-fix]
+    add_skills: [root-cause-analysis, exploratory-testing, regression-analysis, negative-testing]
+    set_workflow: bug-fix
+    workflow_priority: 5
+
+  - id: qa-change
+    when_any: [qa]
+    add_agents: [senior-qa]
+    add_skills: [test-coverage-analysis, regression-analysis]
+
+  - id: technical-debt-change
+    when_any: [technical-debt]
+    add_agents: [backend]
+    add_skills: [technical-debt-review]
+
+  # Documentation lookup is added only when the project enabled the documentation
+  # tool. Data-driven replacement for a former vendor-specific branch in routing.py;
+  # it does not appear in `matched_rules` (report_as_matched: false) so plan output
+  # is identical to the pre-existing behaviour.
+  - id: current-docs-when-tool-enabled
+    when_any: [frontend, backend, database, sql, mongodb, bug-fix, feature, mobile, data-pipeline]
+    requires_enabled_tools: [context7]
+    report_as_matched: false
+    add_tools: [context7]
+    add_skills: [current-documentation]

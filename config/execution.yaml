@@ -1,0 +1,122 @@
+version: 1
+description: >
+  Execution runtime data (workstream W1). Providers are DATA: the registry maps
+  `kind` to a provider implementation; there are no vendor if-chains in core.
+  Paid-model providers are disabled and opt-in by default: running a real model
+  consumes the user's quota and sends project content to an external service.
+# Operator trust records may live at most this long (shabi trust add --ttl-days).
+trust:
+  max_ttl_days: 90
+limits:
+  per_action_timeout_seconds: 120
+  task_timeout_seconds: 900
+  max_output_bytes: 1048576
+  max_actions: 50
+# HOME/USERPROFILE/APPDATA/LOCALAPPDATA are deliberately NOT passed (they would point a command at
+# per-user state such as the HMAC keys; this is hygiene, not a barrier: code running as you can find them anyway);
+# GIT_*/PYTHON*/token variables are never inherited.
+env_passthrough: [PATHEXT, SYSTEMROOT, SYSTEMDRIVE, COMSPEC, WINDIR, TEMP, TMP, TMPDIR, LANG, LC_ALL]
+env_forced: {PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1", PYTHONDONTWRITEBYTECODE: "1", GIT_TERMINAL_PROMPT: "0", PYTHONIOENCODING: "utf-8"}
+# Plan commands are plan-author code: only argv matching these reviewed templates is auto-run
+# (see execution/policy.py for the token syntax). Interpreter eval flags (-c/-e/--eval), `git -c`,
+# pytest -p/-c plugin/config injection and any env key are denied by construction.
+command_policy:
+  allowed_spec_keys: [name, argv, expect, evidence, tdd_phase, test_id, timeout]
+  templates:
+    - {id: git-apply, kind: git, argv: ["git", "apply", "{path}"]}
+    - {id: git-apply-check, kind: git, argv: ["git", "apply", "--check", "{path}"]}
+    - {id: pytest, kind: pytest, argv: ["{python}", "-m", "pytest"]}
+    - {id: pytest-target, kind: pytest, argv: ["{python}", "-m", "pytest", "{pytest_target}"]}
+    - {id: pytest-q, kind: pytest, argv: ["{python}", "-m", "pytest", "-q"]}
+    - {id: pytest-q-target, kind: pytest, argv: ["{python}", "-m", "pytest", "-q", "{pytest_target}"]}
+    - {id: pytest-q-nocache, kind: pytest, argv: ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider"]}
+    - {id: pytest-q-nocache-target, kind: pytest, argv: ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "{pytest_target}"]}
+secret_file_patterns: [".env", ".env.*", "*.pem", "*.key", "*.pfx", "*.p12", "id_rsa*", "id_ed25519*", "credentials*", "*.keystore", ".netrc", ".npmrc", ".pypirc"]
+denied_path_components: [".git"]
+# Any path component starting with one of these prefixes is denied (.gitmodules, .gitattributes, .githooks ...)
+denied_path_prefixes: [".git"]
+sandbox_ignored_artifacts: ["__pycache__/", "*.pyc", ".pytest_cache/"]
+failure_classification:
+  # First match wins (regexes run with re.MULTILINE); timeouts are classified in
+  # code. Classes must exist in config/tdd-evidence.yaml.
+  - {class: import_error, regex: '(ModuleNotFoundError|ImportError)'}
+  - {class: syntax_error, regex: 'SyntaxError'}
+  - {class: collection_error, regex: '(ERROR collecting|errors? during collection|Interrupted: \d+ errors?)'}
+  - {class: assertion_failure, regex: '(AssertionError|^E\s+assert|^FAILED .* - assert)'}
+providers:
+  local_command:
+    kind: deterministic-reference
+    enabled: true
+    description: Executes only boundary-authorized argv lists declared in the plan. NOT an AI agent.
+    data_egress: none
+    allowed_data_classifications: [PUBLIC, PRIVATE_PERSONAL, INTERNAL, CONFIDENTIAL, PRODUCTION_SENSITIVE, SECRET]
+  claude_code:
+    kind: cli-harness
+    enabled: false
+    allow_paid_model_usage: false
+    description: Claude Code CLI headless adapter (contract-tested against a fake executable only).
+    binary: claude
+    version_argv: ["--version"]
+    help_argv: ["--help"]
+    required_help_tokens: ["--print", "--output-format", "--permission-mode"]
+    invocation: ["-p", "{prompt}", "--output-format", "json", "--permission-mode", "acceptEdits"]
+    data_egress: project_content
+    allowed_data_classifications: [PUBLIC, INTERNAL]
+  codex:
+    kind: cli-harness
+    enabled: false
+    allow_paid_model_usage: false
+    description: Codex CLI non-interactive adapter (contract-tested against a fake executable only).
+    binary: codex
+    version_argv: ["--version"]
+    help_argv: ["exec", "--help"]
+    required_help_tokens: ["--sandbox", "--cd"]
+    invocation: ["exec", "--sandbox", "workspace-write", "--cd", "{cwd}", "{prompt}"]
+    data_egress: project_content
+    allowed_data_classifications: [PUBLIC, INTERNAL]
+  gemini_cli:
+    kind: cli-harness
+    enabled: false
+    allow_paid_model_usage: false
+    description: Gemini CLI headless adapter (contract-tested against a fake executable only; never run against a real Gemini CLI).
+    binary: gemini
+    version_argv: ["--version"]
+    help_argv: ["--help"]
+    # flag names from google-gemini/gemini-cli docs (2026-12-01); the runner still requires each token in the INSTALLED binary's own --help
+    required_help_tokens: ["--prompt", "--output-format", "--approval-mode", "--skip-trust"]
+    invocation: ["-p", "{prompt}", "--output-format", "json", "--approval-mode", "auto_edit", "--skip-trust"]
+    data_egress: project_content
+    allowed_data_classifications: [PUBLIC, INTERNAL]
+# Isolation backends, selected explicitly with `shabi run --isolation NAME` (no default, no silent fallback). Pytest runs the
+# TARGET repo's own code, so even a container only limits what that code can do to the host; its exit code/junit stay
+# self-reported (EXECUTED_ISOLATED_SELF_REPORTED). Disabled by default; contract-tested against a fake executable only
+# (no engine on the dev host): NOT live-verified until `shabi isolation validate` has been run against a real engine and re-run by a reviewer.
+# To enable: set enabled: true and image: "<name>@sha256:<64 hex>" (must already exist locally: shabi never pulls; a mutable tag is refused).
+# Network is always none. allowed_data_classifications defaults to PUBLIC, PRIVATE_PERSONAL, INTERNAL, CONFIDENTIAL.
+isolation:
+  container_docker:
+    kind: container
+    enabled: false
+    binary: docker
+    version_argv: ["--version"]
+    info_argv: ["info"]
+    image_inspect_argv: ["image", "inspect"]
+    rootless_probe: {argv: ["info", "--format", "{{.SecurityOptions}}"], expect_contains: "rootless"}
+    require_rootless: false
+    image: null          # operator-supplied digest-pinned image with python + pytest (+ git for git templates)
+    pids_limit: 256
+    memory: 1g
+    cpus: "1"
+  container_podman:
+    kind: container
+    enabled: false
+    binary: podman
+    version_argv: ["--version"]
+    info_argv: ["info"]
+    image_inspect_argv: ["image", "inspect"]
+    rootless_probe: {argv: ["info", "--format", "{{.Host.Security.Rootless}}"], expect_contains: "true"}
+    require_rootless: true   # the recommended profile is rootless Podman on a dedicated Linux host
+    image: null
+    pids_limit: 256
+    memory: 1g
+    cpus: "1"

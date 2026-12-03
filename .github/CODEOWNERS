@@ -1,0 +1,6 @@
+# CANDIDATE. For a solo maintainer CODEOWNERS only auto-requests review; it does not create a second reviewer.
+* @ShabiLev
+/src/shabi_platform/execution/ @ShabiLev
+/security/ @ShabiLev
+/config/ @ShabiLev
+/.github/ @ShabiLev

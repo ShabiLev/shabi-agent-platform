@@ -1,0 +1,32 @@
+# Configuration for the read-only public-readiness audit (shabi_platform.readiness).
+# Generic patterns only. Add organisation-specific names to `company_names` in a
+# PRIVATE override, not in the public core.
+version: 1
+max_files: 5000
+max_file_bytes: 1000000
+max_findings_per_rule: 200
+max_history_commits: 5000
+skip_suffixes: [.png, .jpg, .jpeg, .gif, .ico, .pdf, .zip, .gz, .whl, .pyc, .docx, .xlsx]
+# Case-insensitive whole-word names to flag (empty by default).
+company_names: []
+personal_path_patterns:
+  - name: windows-user-profile
+    pattern: '(?i)\b[A-Z]:[\\/]+Users[\\/]+(?!<|%|\{|\$|Public\b|Default\b|All Users\b|user\b|username\b|you\b|me\b|name\b|X\b)[^\\/\s"''`<>]+'
+  - name: unix-home-directory
+    pattern: '(?:^|[\s"''(=:])(?:/home|/Users)/(?!<|\$|\{|user\b|username\b|you\b|name\b|runner\b)[A-Za-z0-9._-]+/'
+# RFC 2606 reserved names (.invalid, example.*) can never route to a real mailbox; example.local and shabi.invalid are this repository's own placeholders.
+email_allowlist_domains: [example.com, example.org, example.net, example.invalid, example.local, shabi.invalid, users.noreply.github.com, noreply.anthropic.com, localhost]
+public_docs_required:
+  - SECURITY.md
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - .github/ISSUE_TEMPLATE
+  - .github/PULL_REQUEST_TEMPLATE.md
+# Documented harnesses with no adapter yet (reported NOT_CONNECTED in the support matrix).
+# Adapter-defined harnesses and their labels come from adapters/registry.yaml, never from this list.
+not_yet_adapted_harnesses:
+  - {id: copilot, name: Copilot}
+  - {id: cursor, name: Cursor}
+  - {id: gemini, name: Gemini CLI}
+  - {id: opencode, name: OpenCode}
+  - {id: windsurf, name: Windsurf}

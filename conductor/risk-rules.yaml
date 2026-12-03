@@ -1,0 +1,39 @@
+version: 1
+description: >
+  Risk classifier rules. A task can match multiple rules; the highest risk
+  level wins and required gates accumulate. Add a rule here to change risk
+  behavior -- no Python change needed.
+default_level: low
+rules:
+  - id: destructive-operation
+    when_any_keywords: ["drop table", truncate, "delete all", "rm -rf", "force-push", "force push", "reset --hard", destructive, "wipe data"]
+    risk: high
+    require: [destructive-operations-review]
+  - id: production-incident
+    when_any_tags: [incident]
+    risk: high
+    require: [incident-postmortem]
+  - id: security-scope
+    when_any_tags: [security]
+    risk: high
+    require: [security-review]
+  - id: release-scope
+    when_any_tags: [release]
+    risk: medium
+    require: [release-gate]
+  - id: data-scope
+    when_any_tags: [database, sql, mongodb, data-quality, data-drift, data-pipeline]
+    risk: medium
+    require: [data-safety]
+  - id: mobile-scope
+    when_any_tags: [mobile, android]
+    risk: medium
+    require: [mobile-safety]
+  - id: secrets-scope
+    when_any_tags: [configuration]
+    risk: medium
+    require: [secrets-handling]
+  - id: dependency-scope
+    when_any_tags: [dependency-upgrade]
+    risk: medium
+    require: [dependency-management]

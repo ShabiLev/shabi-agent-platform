@@ -1,0 +1,51 @@
+id: threat-model-review
+version: 1
+description: Produces a threat model for an authorized system scope, maps threats to mitigations and verification items, and records residual risk with a named owner. Analysis only; no active testing happens in this workflow.
+triggers:
+- a new service, integration or permission model is being designed
+- a security review needs a documented model first
+- a change crosses a trust boundary
+preconditions:
+- written authorization and scope for the system under analysis exist
+- the system description or design document is available
+agents:
+- security
+- devops
+skills:
+- threat-modeling
+- security-review
+- risk-analysis
+- configuration-secrets-management
+steps:
+- confirm-authorization-and-scope
+- describe-data-flows-and-trust-boundaries
+- list-assets-and-data-classification
+- enumerate-threats-per-boundary-with-stride
+- rate-likelihood-and-impact-on-ordinal-scale
+- map-mitigations-and-verification-items
+- record-residual-risk-and-owner
+- independent-security-review
+parallelizable_steps: []
+gates:
+- no analysis begins without a written authorization and scope
+- every trust boundary crossing has a threat or a not-applicable reason
+- every high-impact threat has a mitigation or a named risk acceptor
+- this workflow performs no scanning or exploitation; verification items are handed to security-review within the authorized targets
+- the reviewer is a different identity than the author
+failure_handling:
+- if authorization is unclear, stop and request it instead of proceeding
+- if a mitigation cannot be verified, label it UNVERIFIED and keep it in the residual-risk register
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- authorization reference
+- threat table with mitigations
+- residual-risk register with owners
+- review record
+outputs:
+- threat model document
+- verification item list
+definition_of_done:
+- scope and authorization are recorded
+- all boundaries are covered
+- residual risks have owners
+- an independent review is recorded

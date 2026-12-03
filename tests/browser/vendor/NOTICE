@@ -1,0 +1,11 @@
+axe-core 4.14.0 (https://github.com/dequelabs/axe-core)
+Copyright (c) 2015 - 2026 Deque Systems, Inc.
+Licensed under the Mozilla Public License, version 2.0 (see LICENSE in this directory).
+
+axe.min.js is vendored UNMODIFIED, byte-for-byte, from the npm registry tarball
+https://registry.npmjs.org/axe-core/-/axe-core-4.14.0.tgz (path package/axe.min.js).
+It is MPL-2.0 file-level copyleft: any modification to axe.min.js itself must be published under
+MPL-2.0; the rest of this repository is unaffected. It is used ONLY as a test-time accessibility
+checker (tests/browser), is never shipped in the wheel, and is never loaded from a CDN.
+Third-party notices bundled with axe-core are in LICENSE-3RD-PARTY.txt.
+Provenance (versions, tarball and file sha256): docs/release/v0.4.0/intake/axe-core.md

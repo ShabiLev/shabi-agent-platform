@@ -1,0 +1,42 @@
+schemaVersion: 1
+checks:
+  - id: python-compile
+    description: Compile Python sources without writing outside the repository.
+    argv: ["{python}", "-m", "compileall", "-q", "src"]
+    when:
+      technologyAny: [python]
+    pathExists: src
+  - id: python-unit-tests
+    description: Run the repository Python test suite.
+    argv: ["{python}", "-m", "pytest", "-q"]
+    when:
+      technologyAny: [python]
+      qualityKey: unit_tests
+    pathExists: pyproject.toml
+  - id: node-tests
+    description: Run the package-defined Node test script.
+    argvByPlatform:
+      windows: [npm.cmd, test, "--", "--runInBand"]
+      posix: [npm, test, "--", "--runInBand"]
+    when:
+      technologyAny: [node, javascript, typescript]
+      qualityKey: unit_tests
+    pathExists: package.json
+  - id: playwright-e2e
+    description: Run project Playwright end-to-end tests.
+    argvByPlatform:
+      windows: [npx.cmd, playwright, test]
+      posix: [npx, playwright, test]
+    when:
+      toolAny: [playwright]
+      qualityKey: e2e_tests
+    pathExists: playwright.config.ts
+  - id: android-gradle-tests
+    description: Run the repository Gradle unit tests through its checked-in wrapper.
+    argvByPlatform:
+      windows: [gradlew.bat, test]
+      posix: [./gradlew, test]
+    when:
+      technologyAny: [android, kotlin]
+      qualityKey: unit_tests
+    pathExists: gradlew

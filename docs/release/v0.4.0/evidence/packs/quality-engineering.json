@@ -1,0 +1,128 @@
+{
+  "checks": [
+    {
+      "detail": "conductor routed task to workflow 'release', agents ['dba', 'mongodb', 'release-manager', 'security', 'senior-qa', 'shabi-conductor']",
+      "gate": "conductor",
+      "id": "conductor-plan",
+      "ok": true
+    },
+    {
+      "detail": "selected tools ['context7', 'github']; write-mode tools []",
+      "gate": "tool broker",
+      "id": "broker-read-only",
+      "ok": true
+    },
+    {
+      "detail": "workflow release: 4 agents, 5 skills",
+      "gate": "capability graph",
+      "id": "workflow-resolves",
+      "ok": true
+    },
+    {
+      "detail": "every workflow skill is carried by a registry agent (carried only outside the workflow/pack agents: [])",
+      "gate": "capability graph",
+      "id": "skills-served",
+      "ok": true
+    },
+    {
+      "detail": "all workflow skills pass validate_skill_markdown",
+      "gate": "skill validator",
+      "id": "skills-valid",
+      "ok": true
+    },
+    {
+      "detail": "collected 120 passed 118 failed 0 skipped 2 (each skip declared with a reason)",
+      "gate": "full-test-suite",
+      "id": "suite-full",
+      "ok": true
+    },
+    {
+      "detail": "the QA verifier is a different identity than the developer",
+      "gate": "independent-qa",
+      "id": "independent-qa",
+      "ok": true
+    },
+    {
+      "detail": "forward migration changes the schema",
+      "gate": "full-test-suite",
+      "id": "db-schema-changed",
+      "ok": true
+    },
+    {
+      "detail": "3 of 3 deliberately invalid inserts rejected",
+      "gate": "full-test-suite",
+      "id": "db-constraints-enforced",
+      "ok": true
+    },
+    {
+      "detail": "integrity_check ok, orphans 0, counts {'customers': 3, 'orders': 3}",
+      "gate": "full-test-suite",
+      "id": "db-integrity",
+      "ok": true
+    },
+    {
+      "detail": "second forward run leaves the schema unchanged and raises nothing",
+      "gate": "full-test-suite",
+      "id": "db-idempotent",
+      "ok": true
+    },
+    {
+      "detail": "rollback restores the baseline schema snapshot and row counts",
+      "gate": "full-test-suite",
+      "id": "db-rollback",
+      "ok": true
+    },
+    {
+      "detail": "unchanged build diff 0.000 <= threshold 0.02",
+      "gate": "full-test-suite",
+      "id": "visual-stable",
+      "ok": true
+    },
+    {
+      "detail": "altered rendering diff 0.114 > threshold 0.02",
+      "gate": "full-test-suite",
+      "id": "visual-detects-change",
+      "ok": true
+    },
+    {
+      "detail": "the mask has a reason and does not cover the element under test",
+      "gate": "full-test-suite",
+      "id": "visual-mask-safe",
+      "ok": true
+    }
+  ],
+  "evidence_sha256": "93e2d6b55cec0e5dfe8426c71321eb5c0cc0ceadd4d0e5a8d606a61ebfa69730",
+  "executed": true,
+  "expert_review": {
+    "claimed": false,
+    "note": "No domain expert has reviewed this pack. Functional evidence below shows only that the deterministic fixture exercise passes; it is not a claim of domain correctness.",
+    "required_reviewer_qualification": "Senior QA or SDET experienced in database migration testing and visual regression suites, independent of the pack author",
+    "status": "PENDING_EXPERT_REVIEW"
+  },
+  "fixture": "synthetic, in-module, no real data",
+  "gaps": [],
+  "maturity": "DRAFT",
+  "mode": "functional_exercise",
+  "offline": true,
+  "pack_id": "quality-engineering",
+  "pack_version": "0.1.0",
+  "resolution": {
+    "broker_selected_tools": [
+      "context7",
+      "github"
+    ],
+    "conductor_agents": [
+      "dba",
+      "mongodb",
+      "release-manager",
+      "security",
+      "senior-qa",
+      "shabi-conductor"
+    ],
+    "conductor_routes_to_pack_workflow": true,
+    "conductor_workflow": "release"
+  },
+  "statement": "Functional exercise of the pack's gates over a synthetic offline fixture. It does not establish domain expertise or live-system behavior.",
+  "status": "PASS",
+  "workflow": "release"
+}

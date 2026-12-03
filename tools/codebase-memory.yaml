@@ -1,0 +1,57 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: codebase-memory
+type:
+- mcp
+purpose:
+- repository-structure
+- call-graph
+- impact-analysis
+detect:
+  commands:
+  - codebase-memory-mcp
+platform_required: false
+relevance:
+  tool_ids:
+  - codebase-memory
+installation:
+  provider: manual
+risk:
+  level: medium
+permissions:
+  filesystem: scoped
+  network: none
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: EXPERIMENTAL
+  maturity: 'candidate: pending intake (intended pilot)'
+  capability: codebase-intelligence
+  license:
+    spdx: MIT
+    restriction: none
+  source_repository: https://github.com/DeusData/codebase-memory-mcp
+  version_policy: unknown
+  tested_version: null
+  locality: local
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities:
+  - query_graph
+  - index_repository
+  write_capabilities: []
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  task_tags:
+  - codebase-investigation
+  - impact-analysis
+  - repository-orientation
+  - cross-layer-trace
+  prefer_when_tags:
+  - impact-analysis
+  - repository-orientation
+  - cross-layer-trace
+  selection_priority: 10

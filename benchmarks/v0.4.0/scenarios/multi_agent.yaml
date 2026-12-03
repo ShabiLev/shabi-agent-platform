@@ -1,0 +1,33 @@
+scenarios:
+- id: mul-001-multi-agent-workflow
+  domain: multi-agent
+  kind: regular
+  project: web-open
+  task: Design a multi-agent workflow with delegated specialist agents
+  expect:
+    agents_include:
+    - agent-system-architect
+    - shabi-conductor
+    - senior-qa
+    workflow: agent-system-change
+- id: mul-002-new-agent-skill
+  domain: multi-agent
+  kind: regular
+  project: web-open
+  task: Create a new agent skill definition and register it in the registry
+  expect:
+    agents_include:
+    - agent-system-architect
+    skills_include:
+    - agent-skill-authoring
+    workflow: agent-system-change
+- id: mul-003-delegate-evidence
+  domain: multi-agent
+  kind: regular
+  project: web-open
+  task: Use the conductor to delegate subtasks to specialist agents and aggregate evidence
+  expect:
+    agents_include:
+    - agent-system-architect
+    - shabi-conductor
+    workflow: agent-system-change

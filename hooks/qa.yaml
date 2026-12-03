@@ -1,0 +1,14 @@
+rules:
+  - id: require-browser-verification-for-frontend-change
+    event: before_release
+    when:
+      frontend_changed: {truthy: true}
+      browser_verified: {truthy: false}
+    action: REQUIRE_EVIDENCE
+    message: "Frontend files changed; real-browser verification evidence is required before release (looks-good is not evidence)."
+  - id: require-independent-qa-signoff
+    event: before_release
+    when:
+      independent_qa_signoff: {truthy: false}
+    action: DENY
+    message: "The implementer cannot self-certify release-worthy work; independent QA sign-off is required."

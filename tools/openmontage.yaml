@@ -1,0 +1,47 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: openmontage
+type:
+- workflow
+purpose:
+- media-production
+detect:
+  commands:
+  - openmontage
+platform_required: false
+relevance:
+  tool_ids:
+  - openmontage
+installation:
+  provider: manual
+risk:
+  level: medium
+permissions:
+  filesystem: scoped
+  network: allowed
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: EXPERIMENTAL
+  maturity: 'candidate: pending intake (intended pilot)'
+  capability: media-production
+  license:
+    spdx: AGPL-3.0
+    restriction: none
+  source_repository: https://github.com/OpenMontageInc/OpenMontage
+  version_policy: unknown
+  tested_version: null
+  locality: unknown
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities: []
+  write_capabilities: []
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  default_for_profiles:
+  - private
+  known_limitations:
+  - Optional; disabled in corporate coding profiles; not a release dependency

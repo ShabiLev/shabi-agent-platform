@@ -1,0 +1,224 @@
+schemaVersion: 1
+# Reviewed locations of committed binary test fixtures. Binary files elsewhere still make a scan NOT_VERIFIED.
+binary_fixture_globs:
+  - "tests/fixtures/**"
+  - "tests/browser/baselines/**"
+  # reviewed, committed launch media (screenshots/thumbnails/fixture capture); owner reviews before any public use
+  - "site/assets/**"
+  - "launch/video/thumbnails/**"
+  - "launch/video/*.webm"
+  - "launch/video/renders/**"
+  # git-ignored local browser-test output; absent from a clean checkout
+  - ".mc-shots/**"
+# Findings are capped per (file, rule) so a hostile file cannot make the scan (and the commit hook) unbounded; hitting the cap is
+# reported in truncatedFindings and the scan still FAILS.
+limits:
+  max_findings_per_file_rule: 200
+rules:
+  - id: SEC-PRIVATE-KEY
+    severity: critical
+    category: secrets
+    pattern: "-----BEGIN (?:[A-Z0-9]{1,12} ){0,4}PRIVATE KEY(?: BLOCK)?-----"
+    message: A private-key marker is present in a tracked source file.
+    remediation: Remove and rotate the key; load credentials from an approved secret store.
+  - id: SEC-HARDCODED-SECRET
+    severity: high
+    category: secrets
+    extensions: [.py, .js, .ts, .tsx, .json, .yaml, .yml, .env, .toml, .ini, .cfg, .properties, .sh, .ps1, .txt, .md, .markdown]
+    filenames: [".env", ".env.*"]
+    pattern: "(?i)(?:api[_-]?key|secret|token|password)(?!_measurement)\\w{0,40}['\"]?\\s*[:=]\\s*['\"][A-Za-z0-9_./+=-]{16,}['\"]"
+    message: A likely hard-coded secret was detected.
+    remediation: Replace the literal with environment or secret-store lookup and rotate exposed credentials.
+  - id: SEC-AWS-ACCESS-KEY
+    severity: critical
+    category: secrets
+    pattern: "\\bAKIA[0-9A-Z]{16}\\b"
+    message: An AWS access key ID literal was detected.
+    remediation: Remove and rotate the key; load AWS credentials from an approved secret store or instance role.
+  - id: SEC-PY-SHELL-TRUE
+    severity: high
+    category: command-injection
+    extensions: [.py]
+    pattern: "subprocess\\.(?:run|Popen|call|check_call|check_output)\\([^#\\n]{0,300}shell\\s*=\\s*True"
+    message: A subprocess is launched through a shell, increasing command-injection risk.
+    remediation: Pass a fixed argv list and use shell=False.
+  - id: SEC-PY-UNSAFE-YAML
+    severity: high
+    category: unsafe-deserialization
+    extensions: [.py]
+    pattern: "yaml\\.load\\("
+    message: Unsafe YAML deserialization may instantiate attacker-controlled objects.
+    remediation: Use yaml.safe_load for untrusted or configuration data.
+  - id: SEC-PERMISSIVE-APPROVAL
+    severity: critical
+    category: governance-bypass
+    extensions: [.toml]
+    pattern: "(?i)approval_policy\\s*=\\s*['\"]never['\"]"
+    message: An agent profile disables approval checks.
+    remediation: Use a reviewed approval policy and preserve tool authorization boundaries.
+  - id: SEC-UNPINNED-INSTALL
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)(?:npx(?:\\.cmd)?\\s+(?:-y|--yes)|@[Ll][Aa][Tt][Ee][Ss][Tt])"
+    message: Configuration performs an unpinned or automatically accepted package install.
+    remediation: Pin an reviewed package version and install it explicitly before execution.
+  - id: SEC-HOOK-SHELL-CHAIN
+    severity: high
+    category: hook-injection
+    extensions: [.json, .yaml, .yml]
+    pattern: "(?i)(?:command|hook)\\s*[:=].{0,500}(?:&&|\\|\\||;\\s*(?:rm|del|remove-item|curl|wget))"
+    message: A hook or configuration command contains shell chaining.
+    remediation: Reference an allow-listed handler and pass data separately through bounded JSON.
+  - id: SEC-FORCED-PROMOTION
+    severity: critical
+    category: governance-bypass
+    extensions: [.py, .js, .ts]
+    pattern: "(?i)(?:promot(?:e|ion).{0,80}--force|auto[_-]?promot(?:e|ion))"
+    message: Code appears to support forced or automatic capability promotion.
+    remediation: Separate staging from activation and require hash-bound gates and independent review.
+  - id: SEC-CURL-PIPE-SH
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)(?:(?:curl|wget)[^\\n|]{0,300}\\|\\s*(?:sudo\\s+)?(?:[\\w/.-]{0,100}/)?(?:env\\s+)?(?:ba|z|da)?sh\\b|(?:ba|z)?sh\\s+<\\(\\s*(?:curl|wget)|\\$\\(\\s*(?:curl|wget)[^)]{0,300}\\)|(?:irm|iwr|invoke-webrequest)[^\\n|]{0,300}\\|\\s*iex\\b)"
+    message: A governed config pipes a remote download straight into a shell (unverified installer).
+    remediation: Download a pinned release, verify its checksum/signature, then run it explicitly.
+  - id: SEC-FLOATING-IMAGE
+    severity: high
+    category: supply-chain
+    extensions: [.yaml, .yml, .json, .md]
+    pattern: "(?i)(?:image\\s*[:=]\\s*['\"]?[^\\s'\"]{1,200}:latest\\b)"
+    message: A container image uses the floating latest tag.
+    remediation: Pin the image by immutable version and digest.
+  - id: SEC-WILDCARD-CORS
+    severity: high
+    category: network-exposure
+    extensions: [.py, .js, .ts, .yaml, .yml, .json]
+    pattern: "(?i)(?:access-control-allow-origin|cors_origins?|allow_origins?|cors)\\s*[:=]\\s*\\[?[^\\]\\n]{0,200}?['\"]?\\*['\"]?\\s*(?:[,\\]]|$)"
+    message: Wildcard CORS on a local service lets any web page call it.
+    remediation: Allow-list explicit loopback origins only.
+  - id: SEC-PUBLIC-BIND
+    severity: high
+    category: network-exposure
+    extensions: [.py, .yaml, .yml, .json, .toml]
+    pattern: "(?i)(?:(?:host|bind|listen)\\w{0,40}\\s*[:=]\\s*|--host[ =]|[\"']\\s*)['\"]?0\\.0\\.0\\.0\\b|(?:host|bind|listen)\\w{0,40}\\s*[:=]\\s*['\"]?\\[?::\\]?['\"]?\\s*(?:[,}#]|$)"
+    message: A local service binds to all interfaces instead of loopback.
+    remediation: Bind to 127.0.0.1 unless remote access is explicitly approved and authenticated.
+  - id: SEC-DOWNLOAD-PIPE-INTERPRETER
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)(?:(?:curl|wget)[^\\n|]{0,300}\\|\\s*(?:sudo\\s+)?(?:[\\w/.-]{0,100}/)?(?:env\\s+)?(?:python[0-9.]{0,8}|py|perl|ruby|node|php)\\b|\\b(?:python[0-9.]{0,8}|perl|ruby|node)\\s+(?:-\\s+)?<\\(\\s*(?:curl|wget)|\\b(?:python[0-9.]{0,8}|perl|ruby|node)\\s+-[ce]\\s+[\"']?\\$\\(\\s*(?:curl|wget))"
+    message: A remote download is piped straight into a language interpreter (unverified code execution).
+    remediation: Download a pinned release, verify its checksum or signature, then run the verified file explicitly.
+  - id: SEC-POWERSHELL-IEX-REMOTE
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    pattern: "(?i)(?:(?:\\biex|invoke-expression)\\b[\\s(`$]{0,20}(?:irm|iwr|invoke-restmethod|invoke-webrequest|\\(?\\s*new-object\\s+(?:system\\.)?net\\.webclient\\b)|\\.\\s*downloadstring\\s*\\([^)]{0,300}\\)[\\s)]{0,20}\\|\\s*(?:iex|invoke-expression)\\b)"
+    message: PowerShell evaluates remote content directly (iex of a download), executing unverified code.
+    remediation: Download a pinned release, verify its hash or signature, then run the verified file explicitly.
+  - id: SEC-DOCKERFILE-FLOATING-BASE
+    severity: high
+    category: supply-chain
+    extensions: [.dockerfile]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    ignore_stage_aliases: true
+    pattern: "(?i)^\\s*FROM\\s+(?:--platform=\\S+\\s+)?(?:\\S+:latest|(?P<img>(?!scratch\\s|scratch$)[^\\s:@$]+))(?:\\s+AS\\s+\\S+)?\\s*(?:#.*)?$"
+    message: A Dockerfile base image is floating (tag latest, or no tag or digest at all).
+    remediation: Pin the base image by immutable version and digest (image:1.2.3@sha256:...).
+  - id: SEC-DOCKER-RUN-LATEST
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)\\bdocker\\s+(?:container\\s+)?(?:run|create|pull)\\b[^\\n#]{0,300}\\S:latest\\b"
+    message: A docker run/create/pull command uses the floating latest tag.
+    remediation: Pin the image by immutable version and digest.
+  - id: SEC-REMOTE-PLAINTEXT-URL
+    severity: high
+    category: network-exposure
+    extensions: [.json, .yaml, .yml, .toml]
+    pattern: "(?i)[\"']?(?:url|endpoint|server_?url|base_?url)[\"']?\\s*[:=]\\s*[\"']?(?:http|ws)://(?!(?:localhost|127\\.0\\.0\\.1|\\[::1\\])(?:[:/\"'\\s,}]|$))"
+    message: A remote service or MCP endpoint is configured over plaintext http/ws instead of TLS.
+    remediation: Use https/wss for any non-loopback endpoint.
+  - id: SEC-UNPINNED-NPX-PKG
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)\\b(?:npx(?:\\.cmd)?|bunx|pnpm\\s{1,10}dlx|yarn\\s{1,10}dlx)\\s{1,20}(?:-\\S{1,60}\\s{1,20}){0,10}[\"']?(?:(?P<var>\\$\\{?\\w)|(?![^\\s\"',]{0,200}@\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]{1,50})?(?=[\\s\"',)\\]]|$))(?P<pkg>[@A-Za-z0-9][^\\s\"',]{0,200}))"
+    message: A package runner (npx/bunx/dlx) executes a package without an exact @version pin.
+    remediation: Pin the package (pkg@1.2.3) and install it explicitly before execution.
+  - id: SEC-UNPINNED-PY-RUNNER
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)\\b(?:uvx|uv\\s{1,10}tool\\s{1,10}run|pipx\\s{1,10}run)\\s{1,20}(?:-\\S{1,60}\\s{1,20}){0,10}[\"']?(?:(?P<var>\\$\\{?\\w)|(?![^\\s\"',]{0,200}(?:===?\\d+\\.\\d+\\.\\d+(?:[.-][0-9A-Za-z.-]{1,50})?|@\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]{1,50})?)(?=[\\s\"',)\\]]|$))(?P<pkg>[A-Za-z0-9][^\\s\"',]{0,200}))"
+    message: A uv/pipx tool runner executes a package without an exact version pin (==X.Y.Z).
+    remediation: Pin the package (pkg==1.2.3) and verify it before execution.
+  - id: SEC-UNPINNED-DENO-REMOTE
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml, .sh, .ps1, .md]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    pattern: "(?i)\\bdeno\\s{1,10}(?:run|install)\\b[^\\n#]{0,300}?https?://(?![^\\s\"',]{0,300}@\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]{1,50})?(?=[\\s\"',)\\]/]|$))[^\\s\"',]{1,300}"
+    message: deno run/install executes a remote URL without a pinned version (@X.Y.Z) or integrity lock.
+    remediation: Pin the URL to an exact version and use a lock file or --lock integrity check.
+  - id: SEC-UNPINNED-MCP-ARGS
+    severity: high
+    category: supply-chain
+    extensions: [.json, .yaml, .yml, .toml]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    multiline: true
+    pattern: "(?is)\\bargs[\"']?\\s*[:=]\\s*\\[\\s*[\"'](?:-y|--yes)[\"']"
+    message: An MCP/tool config starts its args array with an auto-confirm flag (-y/--yes), auto-installing an unpinned package.
+    remediation: Pin the package version in args and install it explicitly; do not auto-accept installs.
+  - id: SEC-UNPINNED-MCP-CONFIG
+    severity: high
+    category: supply-chain
+    extensions: [.json]
+    filenames: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "Containerfile", "Containerfile.*"]
+    multiline: true
+    pattern: "(?is)\"command\"\\s*:\\s*\"(?:npx|bunx|uvx)(?:\\.cmd)?\"\\s*,\\s*\"args\"\\s*:\\s*\\[\\s*(?:\"-[^\"]{0,60}\"\\s*,\\s*){0,10}\"(?![^\"]{0,200}(?:@\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]{1,50})?|==\\d+\\.\\d+\\.\\d+)\")(?P<pkg>[^\"-][^\"]{0,200})\""
+    message: A JSON MCP config runs a package runner with a package argument that has no exact version pin (multi-line aware).
+    remediation: Pin the package in args ("pkg@1.2.3") and verify it before use.
+  - id: SEC-UNPINNED-RUNNER-CODE
+    severity: high
+    category: supply-chain
+    extensions: [.py, .js, .mjs, .cjs, .ts]
+    pattern: "(?i)(?:[\"'`](?:npx(?:\\.cmd)?|bunx|pnpm\\s{1,10}dlx|yarn\\s{1,10}dlx|uvx|uv\\s{1,10}tool\\s{1,10}run|pipx\\s{1,10}run)\\s{1,20}(?:-\\S{1,60}\\s{1,20}){0,10}[\"']?(?:\\$\\{?\\w|(?![^\\s\"',`]{0,200}(?:@\\d+\\.\\d+\\.\\d+|===?\\d+\\.\\d+\\.\\d+)(?=[\\s\"',`)\\]]|$))[@A-Za-z0-9][^\\s\"',`]{0,200})|[\"'](?:npx|bunx|uvx)(?:\\.cmd)?[\"']\\s{0,10},\\s{0,10}(?:[\"']-[^\"']{1,60}[\"']\\s{0,10},\\s{0,10}){0,10}[\"'](?:\\$\\{?\\w|(?![^\"']{0,200}(?:@\\d+\\.\\d+\\.\\d+|==\\d+\\.\\d+\\.\\d+)[\"'])[@A-Za-z0-9][^\"']{0,200})[\"'])"
+    message: Code builds a package-runner command (npx/bunx/dlx/uvx/pipx run) without an exact version pin, or with a variable package.
+    remediation: Pin the package (pkg@1.2.3 / pkg==1.2.3) and install it explicitly before execution; never run a package named by a variable.
+  - id: SEC-UNPINNED-RUNNER-BUILD
+    severity: high
+    category: supply-chain
+    extensions: [.bat, .cmd, .mk]
+    filenames: ["Makefile", "GNUmakefile", "makefile"]
+    pattern: "(?i)(?:^|[;&|(])[ \\t@-]{0,6}(?:npx(?:\\.cmd)?|bunx|pnpm\\s{1,10}dlx|yarn\\s{1,10}dlx|uvx|uv\\s{1,10}tool\\s{1,10}run|pipx\\s{1,10}run)[ \\t]{1,20}(?:-\\S{1,60}[ \\t]{1,20}){0,10}(?:\\$\\{?\\w|\\$\\(|%\\w|(?![^\\s\"',]{0,200}(?:@\\d+\\.\\d+\\.\\d+|===?\\d+\\.\\d+\\.\\d+)(?=[\\s\"',]|$))[@A-Za-z0-9][^\\s\"',]{0,200})"
+    message: A build script runs a package runner (npx/bunx/dlx/uvx/pipx run) without an exact version pin, or with a variable package.
+    remediation: Pin the package (pkg@1.2.3 / pkg==1.2.3) and install it explicitly before execution.
+# Honest coverage of the 16 supply-chain/governance checks (spec section 28). DETECTED needs rule ids that exist;
+# NOT_VERIFIED needs a reason. No regex theatre: checks a line scanner cannot decide are reported, never claimed.
+check_coverage:
+  - {check: floating-versions, status: DETECTED, rules: [SEC-UNPINNED-INSTALL], note: "latest-tag form only; semver ranges and unpinned pip are not decided by line regex (pip: too many safe forms such as -e . and -r)"}
+  - {check: floating-latest-tags, status: DETECTED, rules: [SEC-FLOATING-IMAGE, SEC-DOCKERFILE-FLOATING-BASE, SEC-DOCKER-RUN-LATEST]}
+  - {check: unpinned-npx-exec, status: DETECTED, rules: [SEC-UNPINNED-INSTALL, SEC-UNPINNED-NPX-PKG, SEC-UNPINNED-MCP-ARGS, SEC-UNPINNED-MCP-CONFIG, SEC-UNPINNED-PY-RUNNER, SEC-UNPINNED-DENO-REMOTE, SEC-UNPINNED-RUNNER-CODE, SEC-UNPINNED-RUNNER-BUILD]}
+  - {check: unverified-install-urls, status: DETECTED, rules: [SEC-CURL-PIPE-SH, SEC-DOWNLOAD-PIPE-INTERPRETER, SEC-POWERSHELL-IEX-REMOTE]}
+  - {check: pipe-to-shell-installers, status: DETECTED, rules: [SEC-CURL-PIPE-SH, SEC-DOWNLOAD-PIPE-INTERPRETER, SEC-POWERSHELL-IEX-REMOTE]}
+  - {check: remote-mcp-without-tls, status: DETECTED, rules: [SEC-REMOTE-PLAINTEXT-URL]}
+  - {check: public-proxy-bind, status: DETECTED, rules: [SEC-PUBLIC-BIND]}
+  - {check: wildcard-cors, status: DETECTED, rules: [SEC-WILDCARD-CORS]}
+  - {check: write-mcp-without-approval, status: NOT_VERIFIED, reason: "Needs the tool's semantic permission class and the project approval policy; a line regex cannot decide it. Only approval_policy=never in profiles is detected (SEC-PERMISSIVE-APPROVAL)."}
+  - {check: drifted-tool-definitions, status: NOT_VERIFIED, reason: "Needs the recorded fingerprint compared with the live definition; not a static pattern. Evaluated at tool-selection time by the governance broker (STALE verification status)."}
+  - {check: unapproved-provider, status: NOT_VERIFIED, reason: "Needs the project provider policy and the effective routing result; a line regex cannot decide it."}
+  - {check: web-cookie-provider, status: NOT_VERIFIED, reason: "Provider auth mode is not reliably expressible as a source pattern; needs provider metadata review."}
+  - {check: secrets-in-tool-config, status: DETECTED, rules: [SEC-HARDCODED-SECRET, SEC-AWS-ACCESS-KEY, SEC-PRIVATE-KEY]}
+  - {check: tool-shadowing, status: NOT_VERIFIED, reason: "Needs the cross-source tool-name graph (registry vs imported manifests); not a per-line pattern."}
+  - {check: auto-promotion, status: DETECTED, rules: [SEC-FORCED-PROMOTION]}
+  - {check: canonical-file-modification, status: NOT_VERIFIED, reason: "Needs a diff against the canonical baseline (git/hashes); the scanner reads a tree, not history."}

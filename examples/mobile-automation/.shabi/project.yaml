@@ -1,0 +1,62 @@
+schemaVersion: 2
+project:
+  name: Mobile Automation
+  type: [mobile, qa-automation]
+  description: >
+    Appium/ADB-driven mobile test-automation project that exercises an
+    Android app end-to-end on emulators and physical devices.
+repository:
+  url: "https://example.local/mobile-automation.git"
+  localPath: "C:/projects/mobile-automation"
+  defaultBranch: main
+platform:
+  version: "0.4.0rc1"
+languages:
+  code: [kotlin]
+  documentation: [en]
+technology:
+  mobile: [android]
+capabilities:
+  mobile_android: true
+  browser_testing: false
+  security_testing: false
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  adb: true
+  gradle: true
+  github: true
+  context7: false
+  playwright: false
+  skillui: false
+  strix: false
+environments:
+  dev:
+    description: Local emulator target for test authoring and debugging
+  staging:
+    description: Device farm / CI emulator matrix used for full regression runs
+quality:
+  unit_tests: optional
+  integration_tests: optional
+  e2e_tests: required
+  browser_verification: false
+  security_scan: false
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false
+project_conventions:
+  test_directory: tests/appium/
+  test_framework: appium
+  device_matrix_file: devices.yaml
+known_risks:
+  - Emulator/device matrix coverage may miss OEM-specific behavior.
+  - Appium session flakiness (timing, element waits) can cause intermittent failures.
+  - ADB-based setup/teardown steps must not leave test devices in a dirty state.
+owners:
+  - owner@example.com

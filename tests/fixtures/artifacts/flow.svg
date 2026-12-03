@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4.0 -24.0 128.0 288.0" width="128" height="288" role="img" aria-labelledby="t d" lang="en">
+<title id="t">Release flow</title><desc id="d">Flow diagram with 3 nodes and 2 edges</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b4f8a"/></marker></defs>
+<rect x="-4.0" y="-24.0" width="128.0" height="288.0" fill="#ffffff"/>
+<g class="edge" data-from="A" data-to="B"><line x1="60.0" y1="40.0" x2="60.0" y2="100.0" stroke="#0b4f8a" stroke-width="1.5" marker-end="url(#arrow)"/></g>
+<g class="edge" data-from="B" data-to="C"><line x1="60.0" y1="140.0" x2="60.0" y2="200.0" stroke="#0b4f8a" stroke-width="1.5" marker-end="url(#arrow)"/><text x="60.0" y="166.0" text-anchor="middle" font-size="12" font-family="Arial,sans-serif" fill="#1a1a1a">green</text></g>
+<g class="node" data-id="A"><rect x="20.0" y="0.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="60.0" y="25.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a">Build</text></g>
+<g class="node" data-id="B"><rect x="20.0" y="100.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="60.0" y="125.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a">Test</text></g>
+<g class="node" data-id="C"><rect x="20.0" y="200.0" width="80" height="40" rx="6" fill="#f1f4f7" stroke="#0b4f8a" stroke-width="1.5"/><text x="60.0" y="225.0" text-anchor="middle" font-size="14" font-family="Arial,sans-serif" fill="#1a1a1a">Ship</text></g>
+</svg>

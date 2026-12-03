@@ -1,0 +1,3549 @@
+[
+  {
+    "name": "agent",
+    "displayName": "/agent",
+    "category": "ai-agent",
+    "description": "Select the appropriate agent design, review, or execution capability.",
+    "example": "/agent investigate release risk",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "agent-design",
+    "displayName": "/agent-design",
+    "category": "ai-agent",
+    "description": "Design a bounded agent as a composition of existing skills, tools, and policies.",
+    "example": "/agent-design incident evidence reviewer",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "agent-review",
+    "displayName": "/agent-review",
+    "category": "ai-agent",
+    "description": "Review an agent contract for overlap, authority, evidence, safety, and testability.",
+    "example": "/agent-review senior-qa",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "automation",
+    "displayName": "/automation",
+    "category": "ai-agent",
+    "description": "Design safe idempotent automation with retries, observability, and human gates.",
+    "example": "/automation nightly API regression",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "capability-scout",
+    "displayName": "/capability-scout",
+    "category": "ai-agent",
+    "description": "Scout external capabilities for a need, as a read-only proposal that never installs or enables anything.",
+    "example": "/capability-scout code navigation tool",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "codebase-benchmark",
+    "displayName": "/codebase-benchmark",
+    "category": "ai-agent",
+    "description": "Plan the offline codebase-intelligence benchmark (`shabi benchmark`); live certification is never claimed.",
+    "example": "/codebase-benchmark repository navigation",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "context-audit",
+    "displayName": "/context-audit",
+    "category": "ai-agent",
+    "description": "Audit context sources for relevance, staleness, contradictions, leakage, and overload.",
+    "example": "/context-audit project instructions",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "memory-check",
+    "displayName": "/memory-check",
+    "category": "ai-agent",
+    "description": "Review memory use for provenance, staleness, conflicts, scope, and privacy.",
+    "example": "/memory-check release history",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "prompt",
+    "displayName": "/prompt",
+    "category": "ai-agent",
+    "description": "Create a clear bounded prompt with inputs, outputs, constraints, and evaluation criteria.",
+    "example": "/prompt SQL query reviewer",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "custom-prompt",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "prompt-optimize",
+    "displayName": "/prompt-optimize",
+    "category": "ai-agent",
+    "description": "Improve a prompt while preserving intent and adding measurable success criteria.",
+    "example": "/prompt-optimize API test prompt",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "prompt-review",
+    "displayName": "/prompt-review",
+    "category": "ai-agent",
+    "description": "Review a prompt for ambiguity, unsupported claims, safety, context, and evaluability.",
+    "example": "/prompt-review root cause prompt",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "token-report",
+    "displayName": "/token-report",
+    "category": "ai-agent",
+    "description": "Report token usage by source (native, estimate, or UNAVAILABLE) from the ledger (`shabi token-report`).",
+    "example": "/token-report last session",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "tool-audit",
+    "displayName": "/tool-audit",
+    "category": "ai-agent",
+    "description": "Audit registered tools for governance state, verification freshness, and policy blocks (`shabi tools-status`, `shabi doctor`).",
+    "example": "/tool-audit all governed tools",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "tool-explain",
+    "displayName": "/tool-explain",
+    "category": "ai-agent",
+    "description": "Explain why a tool is selected, deferred, or denied for a task and which governance state applies (`shabi broker`).",
+    "example": "/tool-explain release workflow",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "tool-intake",
+    "displayName": "/tool-intake",
+    "category": "ai-agent",
+    "description": "Run the external-tool intake report (`shabi intake`) for a candidate tool - license, pinning, permissions, telemetry, isolation need, disposition.",
+    "example": "/tool-intake candidate MCP server",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "tool-map",
+    "displayName": "/tool-map",
+    "category": "ai-agent",
+    "description": "Map task needs to registered tools, permissions, availability, and fallbacks.",
+    "example": "/tool-map release workflow",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "workflow",
+    "displayName": "/workflow",
+    "category": "ai-agent",
+    "description": "Design a gated multi-step workflow with failure handling and evidence contracts.",
+    "example": "/workflow release validation",
+    "aliases": [],
+    "tags": [
+      "agent",
+      "ai",
+      "workflow",
+      "prompt"
+    ],
+    "type": "agent-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "code"
+    ]
+  },
+  {
+    "name": "api",
+    "displayName": "/api",
+    "category": "api",
+    "description": "Select the appropriate API inspection, test, or debugging workflow.",
+    "example": "/api orders service",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-auth",
+    "displayName": "/api-auth",
+    "category": "api",
+    "description": "Verify API authentication and authorization boundaries without credential exposure.",
+    "example": "/api-auth admin endpoints",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-contract",
+    "displayName": "/api-contract",
+    "category": "api",
+    "description": "Validate request and response schemas, compatibility, and consumer impact.",
+    "example": "/api-contract customer API v2",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-debug",
+    "displayName": "/api-debug",
+    "category": "api",
+    "description": "Trace API failures across client, network, gateway, service, and dependency layers.",
+    "example": "/api-debug intermittent 502",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-inspect",
+    "displayName": "/api-inspect",
+    "category": "api",
+    "description": "Map an API surface, contract, consumers, authentication, and failure behavior.",
+    "example": "/api-inspect orders endpoint",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-load",
+    "displayName": "/api-load",
+    "category": "api",
+    "description": "Design controlled API load scenarios with thresholds and observability evidence.",
+    "example": "/api-load transaction service",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-negative",
+    "displayName": "/api-negative",
+    "category": "api",
+    "description": "Generate malformed, unauthorized, boundary, and partial-response API scenarios.",
+    "example": "/api-negative payment endpoint",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "api-test",
+    "displayName": "/api-test",
+    "category": "api",
+    "description": "Design or execute API tests with traceable assertions and evidence.",
+    "example": "/api-test create-order endpoint",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "curl-explain",
+    "displayName": "/curl-explain",
+    "category": "api",
+    "description": "Explain a curl request, its safety implications, payload, and expected contract.",
+    "example": "/curl-explain curl request to orders API",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "postman-convert",
+    "displayName": "/postman-convert",
+    "category": "api",
+    "description": "Convert API evidence into a maintainable Postman collection and automation plan.",
+    "example": "/postman-convert OpenAPI orders.yaml",
+    "aliases": [],
+    "tags": [
+      "api",
+      "contract",
+      "testing"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json",
+      "code"
+    ]
+  },
+  {
+    "name": "mongo",
+    "displayName": "/mongo",
+    "category": "database",
+    "description": "Select the appropriate MongoDB analysis or query workflow.",
+    "example": "/mongo inspect tenant data",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-aggregate",
+    "displayName": "/mongo-aggregate",
+    "category": "database",
+    "description": "Design or review an aggregation pipeline with early selective matching.",
+    "example": "/mongo-aggregate payments by tenant",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-audit",
+    "displayName": "/mongo-audit",
+    "category": "database",
+    "description": "Audit multi-tenant MongoDB structure, provenance, quality, and query safety.",
+    "example": "/mongo-audit all tenant collections",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-count",
+    "displayName": "/mongo-count",
+    "category": "database",
+    "description": "Define exact MongoDB count semantics and validate filters and duplicate risks.",
+    "example": "/mongo-count active EVSEs",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-distinct",
+    "displayName": "/mongo-distinct",
+    "category": "database",
+    "description": "Inspect distinct values with type, missing-field, cardinality, and tenant context.",
+    "example": "/mongo-distinct park-actions type",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-export",
+    "displayName": "/mongo-export",
+    "category": "database",
+    "description": "Design a bounded privacy-safe MongoDB export with reconciliation evidence.",
+    "example": "/mongo-export tenant transactions --format table",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-index",
+    "displayName": "/mongo-index",
+    "category": "database",
+    "description": "Recommend MongoDB indexes from verified query patterns and selectivity evidence.",
+    "example": "/mongo-index transactions query",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-performance",
+    "displayName": "/mongo-performance",
+    "category": "database",
+    "description": "Assess query shape, cardinality, scan bounds, projections, and explain evidence.",
+    "example": "/mongo-performance park-actions aggregation",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-query",
+    "displayName": "/mongo-query",
+    "category": "database",
+    "description": "Create or review a typed, selective MongoDB query with safe projection.",
+    "example": "/mongo-query recent park actions --tenant demo",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "mongo-schema",
+    "displayName": "/mongo-schema",
+    "category": "database",
+    "description": "Inspect observed BSON field shapes, optionality, and type variation.",
+    "example": "/mongo-schema park-actions",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql",
+    "displayName": "/sql",
+    "category": "database",
+    "description": "Select the appropriate SQL Server query, report, or validation workflow.",
+    "example": "/sql monthly revenue report",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-check",
+    "displayName": "/sql-check",
+    "category": "database",
+    "description": "Review T-SQL correctness, dates, joins, duplicates, nulls, aggregation, safety, and performance.",
+    "example": "/sql-check monthly KPI query",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-compare",
+    "displayName": "/sql-compare",
+    "category": "database",
+    "description": "Reconcile SQL datasets with defined keys, tolerances, duplicates, and mismatch evidence.",
+    "example": "/sql-compare Mongo export and SQL table",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-explain",
+    "displayName": "/sql-explain",
+    "category": "database",
+    "description": "Explain T-SQL logic, cardinality, filters, calculations, and operational risks.",
+    "example": "/sql-explain stored procedure output",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-fix",
+    "displayName": "/sql-fix",
+    "category": "database",
+    "description": "Produce the smallest safe T-SQL correction after evidence establishes a defect.",
+    "example": "/sql-fix duplicate totals query",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-metabase",
+    "displayName": "/sql-metabase",
+    "category": "database",
+    "description": "Produce Metabase-compatible T-SQL with safe parameters and Unicode presentation.",
+    "example": "/sql-metabase Hebrew KPI report",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-optimize",
+    "displayName": "/sql-optimize",
+    "category": "database",
+    "description": "Tune T-SQL using plans, cardinality, sargability, indexes, and measured evidence.",
+    "example": "/sql-optimize slow tenant report",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-report",
+    "displayName": "/sql-report",
+    "category": "database",
+    "description": "Build a business-correct SQL Server report with explicit metric semantics.",
+    "example": "/sql-report vehicle activity",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "sql-validation",
+    "displayName": "/sql-validation",
+    "category": "database",
+    "description": "Create read-only validation queries that prove scope, counts, totals, and edge behavior.",
+    "example": "/sql-validation migration results",
+    "aliases": [],
+    "tags": [
+      "database",
+      "data",
+      "validation"
+    ],
+    "type": "data-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "code",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "bisect",
+    "displayName": "/bisect",
+    "category": "debugging",
+    "description": "Isolate the change that introduced a regression using safe Git bisection evidence.",
+    "example": "/bisect login regression",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "config-check",
+    "displayName": "/config-check",
+    "category": "debugging",
+    "description": "Compare effective configuration across layers and identify unsafe or missing values.",
+    "example": "/config-check staging API",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "debug",
+    "displayName": "/debug",
+    "category": "debugging",
+    "description": "Select and execute the appropriate evidence-driven debugging path.",
+    "example": "/debug intermittent payment failure",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "dependency-check",
+    "displayName": "/dependency-check",
+    "category": "debugging",
+    "description": "Determine whether dependency versions, compatibility, or advisories explain a failure.",
+    "example": "/dependency-check Android build failure",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "env-check",
+    "displayName": "/env-check",
+    "category": "debugging",
+    "description": "Validate runtime prerequisites and environment drift without exposing secrets.",
+    "example": "/env-check CI Windows runner",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "error-trace",
+    "displayName": "/error-trace",
+    "category": "debugging",
+    "description": "Trace an error from surface symptom through call paths and state transitions.",
+    "example": "/error-trace NullReference in payment worker",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "log-analysis",
+    "displayName": "/log-analysis",
+    "category": "debugging",
+    "description": "Correlate structured logs into a timeline while protecting sensitive data.",
+    "example": "/log-analysis checkout timeout",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "reproduce",
+    "displayName": "/reproduce",
+    "category": "debugging",
+    "description": "Build the smallest deterministic reproduction with prerequisites and evidence capture.",
+    "example": "/reproduce duplicate notification prompt",
+    "aliases": [],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "rootcause",
+    "displayName": "/rootcause",
+    "category": "debugging",
+    "description": "Perform a structured root-cause investigation from symptom through verification.",
+    "example": "/rootcause intermittent payment failure",
+    "aliases": [
+      "root-cause",
+      "rca"
+    ],
+    "tags": [
+      "debugging",
+      "evidence",
+      "root-cause"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "diagram"
+    ]
+  },
+  {
+    "name": "adr",
+    "displayName": "/adr",
+    "category": "documentation",
+    "description": "Record an architecture decision with context, options, outcome, and consequences.",
+    "example": "/adr canonical YAML command registry",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "api-doc",
+    "displayName": "/api-doc",
+    "category": "documentation",
+    "description": "Document an API contract, authentication, examples, errors, and compatibility guarantees.",
+    "example": "/api-doc orders API",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "architecture-doc",
+    "displayName": "/architecture-doc",
+    "category": "documentation",
+    "description": "Document system boundaries, components, data flow, decisions, and quality attributes.",
+    "example": "/architecture-doc command resolution pipeline",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "doc",
+    "displayName": "/doc",
+    "category": "documentation",
+    "description": "Select and create the appropriate evidence-grounded documentation artifact.",
+    "example": "/doc slash command platform",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "kt",
+    "displayName": "/kt",
+    "category": "documentation",
+    "description": "Prepare a focused knowledge-transfer session with prerequisites and verification.",
+    "example": "/kt Mongo reporting workflow",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "kt-doc",
+    "displayName": "/kt-doc",
+    "category": "documentation",
+    "description": "Produce a comprehensive handover document covering technical and operational reality.",
+    "example": "/kt-doc Example-Web-App",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "readme",
+    "displayName": "/readme",
+    "category": "documentation",
+    "description": "Create or update a README with purpose, setup, usage, validation, and support boundaries.",
+    "example": "/readme command platform",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "runbook",
+    "displayName": "/runbook",
+    "category": "documentation",
+    "description": "Create an operational runbook with detection, diagnosis, recovery, rollback, and escalation.",
+    "example": "/runbook API outage",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "sop",
+    "displayName": "/sop",
+    "category": "documentation",
+    "description": "Write a controlled standard operating procedure with roles, steps, checks, and exceptions.",
+    "example": "/sop production data export",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "troubleshooting",
+    "displayName": "/troubleshooting",
+    "category": "documentation",
+    "description": "Create symptom-to-evidence troubleshooting guidance with safe recovery steps.",
+    "example": "/troubleshooting command validation",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "user-guide",
+    "displayName": "/user-guide",
+    "category": "documentation",
+    "description": "Write task-oriented user guidance matching actual product behavior and limitations.",
+    "example": "/user-guide command CLI",
+    "aliases": [],
+    "tags": [
+      "documentation",
+      "knowledge",
+      "accuracy"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "document",
+      "markdown",
+      "report",
+      "checklist",
+      "table",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "actionitems",
+    "displayName": "/actionitems",
+    "category": "project-management",
+    "description": "Extract concrete actions with owner, due date, dependency, and evidence gaps.",
+    "example": "/actionitems sprint review notes",
+    "aliases": [
+      "action-items"
+    ],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "backlog",
+    "displayName": "/backlog",
+    "category": "project-management",
+    "description": "Structure work into outcome-focused items with acceptance and dependency context.",
+    "example": "/backlog agent platform commands",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "blockers",
+    "displayName": "/blockers",
+    "category": "project-management",
+    "description": "Identify current blockers, evidence, dependency owners, and unblock conditions.",
+    "example": "/blockers release v2.4.0",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "decision",
+    "displayName": "/decision",
+    "category": "project-management",
+    "description": "Produce a decision record with options, evidence, tradeoffs, and consequences.",
+    "example": "/decision choose command adapter format",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "priority",
+    "displayName": "/priority",
+    "category": "project-management",
+    "description": "Rank work using explicit value, urgency, risk, dependency, and effort criteria.",
+    "example": "/priority defect backlog",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "project-status",
+    "displayName": "/project-status",
+    "category": "project-management",
+    "description": "Build a project status report covering progress, quality, risks, and decisions.",
+    "example": "/project-status Example-Web-App",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "retro",
+    "displayName": "/retro",
+    "category": "project-management",
+    "description": "Facilitate a blameless retrospective with themes, evidence, and bounded actions.",
+    "example": "/retro sprint 17",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "risk",
+    "displayName": "/risk",
+    "category": "project-management",
+    "description": "Create a risk register with likelihood, impact, evidence, mitigation, and owner gaps.",
+    "example": "/risk mobile release",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "roadmap",
+    "displayName": "/roadmap",
+    "category": "project-management",
+    "description": "Sequence outcomes by dependency, value, risk, and readiness without false dates.",
+    "example": "/roadmap agent platform",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "sprint-review",
+    "displayName": "/sprint-review",
+    "category": "project-management",
+    "description": "Summarize sprint outcomes, evidence, carry-over, quality, and stakeholder decisions.",
+    "example": "/sprint-review sprint 17",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "status",
+    "displayName": "/status",
+    "category": "project-management",
+    "description": "Summarize the current verified state of a defined scope.",
+    "example": "/status current release",
+    "aliases": [],
+    "tags": [
+      "project",
+      "planning",
+      "status"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "checklist",
+      "json",
+      "yaml",
+      "diagram"
+    ]
+  },
+  {
+    "name": "acceptance",
+    "displayName": "/acceptance",
+    "category": "qa",
+    "description": "Derive testable acceptance criteria and identify ambiguous business rules.",
+    "example": "/acceptance loyalty redemption",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "accessibility",
+    "displayName": "/accessibility",
+    "category": "qa",
+    "description": "Assess semantic, keyboard, focus, contrast, and assistive-technology behavior.",
+    "example": "/accessibility checkout form",
+    "aliases": [
+      "a11y"
+    ],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "api-testpack",
+    "displayName": "/api-testpack",
+    "category": "qa",
+    "description": "Build a reusable API test pack spanning contract, negative, auth, and reliability checks.",
+    "example": "/api-testpack orders API",
+    "aliases": [
+      "api-test-pack"
+    ],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "browser-matrix",
+    "displayName": "/browser-matrix",
+    "category": "qa",
+    "description": "Define browser and viewport coverage from user, risk, and support evidence.",
+    "example": "/browser-matrix customer portal",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "bughunt",
+    "displayName": "/bughunt",
+    "category": "qa",
+    "description": "Investigate a flow systematically for reproducible defects and adjacent risks.",
+    "example": "/bughunt login flow",
+    "aliases": [
+      "bug-hunt"
+    ],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "compatibility",
+    "displayName": "/compatibility",
+    "category": "qa",
+    "description": "Plan compatibility validation across supported platforms, versions, and devices.",
+    "example": "/compatibility Android 12-16",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "coverage",
+    "displayName": "/coverage",
+    "category": "qa",
+    "description": "Map requirements and risks to existing tests and expose meaningful gaps.",
+    "example": "/coverage checkout service",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "defect-analysis",
+    "displayName": "/defect-analysis",
+    "category": "qa",
+    "description": "Analyze defect patterns, impact, escape points, and prevention opportunities.",
+    "example": "/defect-analysis payment defects Q2",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "exploratory",
+    "displayName": "/exploratory",
+    "category": "qa",
+    "description": "Design time-boxed exploratory charters with risks, heuristics, and evidence.",
+    "example": "/exploratory new tenant onboarding",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "mobile-test",
+    "displayName": "/mobile-test",
+    "category": "qa",
+    "description": "Design mobile validation across lifecycle, permissions, devices, and interruptions.",
+    "example": "/mobile-test notification reader",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "performance-test",
+    "displayName": "/performance-test",
+    "category": "qa",
+    "description": "Design measurable load, latency, throughput, endurance, and recovery tests.",
+    "example": "/performance-test transaction API",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "qa",
+    "displayName": "/qa",
+    "category": "qa",
+    "description": "Select and apply the appropriate QA strategy for a product or change.",
+    "example": "/qa checkout feature",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "regression",
+    "displayName": "/regression",
+    "category": "qa",
+    "description": "Define and assess regression coverage around a proposed or completed change.",
+    "example": "/regression authentication changes",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "release-readiness",
+    "displayName": "/release-readiness",
+    "category": "qa",
+    "description": "Evaluate release readiness against scope, evidence, risks, rollback, and monitoring.",
+    "example": "/release-readiness v2.4.0",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "riskbased",
+    "displayName": "/riskbased",
+    "category": "qa",
+    "description": "Prioritize testing by likelihood, impact, detectability, and change exposure.",
+    "example": "/riskbased release v2.4.0",
+    "aliases": [
+      "risk-based"
+    ],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "sanity",
+    "displayName": "/sanity",
+    "category": "qa",
+    "description": "Define a narrow confirmation suite for a specific fix or changed area.",
+    "example": "/sanity payment retry fix",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "security-review",
+    "displayName": "/security-review",
+    "category": "qa",
+    "description": "Review authorized scope for security regressions, exposure, and missing controls.",
+    "example": "/security-review authentication change",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "smoke",
+    "displayName": "/smoke",
+    "category": "qa",
+    "description": "Build a minimal high-signal smoke suite for critical system viability.",
+    "example": "/smoke production deployment",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "test-data",
+    "displayName": "/test-data",
+    "category": "qa",
+    "description": "Design privacy-safe deterministic test data for positive and negative scenarios.",
+    "example": "/test-data multi-tenant billing",
+    "aliases": [],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "testcases",
+    "displayName": "/testcases",
+    "category": "qa",
+    "description": "Design traceable test cases with preconditions, data, steps, and outcomes.",
+    "example": "/testcases refund workflow",
+    "aliases": [
+      "test-cases"
+    ],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "testplan",
+    "displayName": "/testplan",
+    "category": "qa",
+    "description": "Create a scoped risk-based test plan with entry and exit criteria.",
+    "example": "/testplan checkout --platform mobile --priority critical",
+    "aliases": [
+      "test-plan"
+    ],
+    "tags": [
+      "qa",
+      "testing",
+      "evidence"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "changelog",
+    "displayName": "/changelog",
+    "category": "repository",
+    "description": "Update a changelog from verified behavior and release scope.",
+    "example": "/changelog version 0.3.0",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "ci-check",
+    "displayName": "/ci-check",
+    "category": "repository",
+    "description": "Inspect exact-commit CI checks and distinguish passed, failed, pending, and absent gates.",
+    "example": "/ci-check PR 42",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "ci-fix",
+    "displayName": "/ci-fix",
+    "category": "repository",
+    "description": "Diagnose a failing CI check and implement the smallest evidence-based correction.",
+    "example": "/ci-fix failing Windows tests",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "commit",
+    "displayName": "/commit",
+    "category": "repository",
+    "description": "Prepare an intentional scoped commit after diff, test, and secret review.",
+    "example": "/commit slash command registry",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "dependency-audit",
+    "displayName": "/dependency-audit",
+    "category": "repository",
+    "description": "Inventory dependencies and assess currency, compatibility, provenance, and security risk.",
+    "example": "/dependency-audit --repo .",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "gitignore-check",
+    "displayName": "/gitignore-check",
+    "category": "repository",
+    "description": "Verify sensitive, generated, local, and environment-specific artifacts are ignored.",
+    "example": "/gitignore-check --repo .",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "pr-ready",
+    "displayName": "/pr-ready",
+    "category": "repository",
+    "description": "Determine whether a branch is ready for PR review using exact-head evidence.",
+    "example": "/pr-ready current branch",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "pr-review",
+    "displayName": "/pr-review",
+    "category": "repository",
+    "description": "Review a pull request for correctness, security, regressions, and evidence gaps.",
+    "example": "/pr-review PR 42",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "release-notes",
+    "displayName": "/release-notes",
+    "category": "repository",
+    "description": "Write stakeholder-visible release notes grounded in the actual diff and evidence.",
+    "example": "/release-notes v0.3.0",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "documentation-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "repo",
+    "displayName": "/repo",
+    "category": "repository",
+    "description": "Orient to a repository and select the appropriate repository workflow.",
+    "example": "/repo --repo .",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "repo-cleanup",
+    "displayName": "/repo-cleanup",
+    "category": "repository",
+    "description": "Identify safe cleanup candidates without deleting or changing files implicitly.",
+    "example": "/repo-cleanup generated artifacts",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "repo-health",
+    "displayName": "/repo-health",
+    "category": "repository",
+    "description": "Assess repository build, tests, CI, security hygiene, docs, and maintainability.",
+    "example": "/repo-health --repo .",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "repo-map",
+    "displayName": "/repo-map",
+    "category": "repository",
+    "description": "Map modules, entry points, dependencies, data flow, tests, and build pipeline.",
+    "example": "/repo-map --repo .",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "repo-xray",
+    "displayName": "/repo-xray",
+    "category": "repository",
+    "description": "Produce a deep architectural overview with risks, debt, and missing documentation.",
+    "example": "/repo-xray Example-Web-App",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "secret-scan",
+    "displayName": "/secret-scan",
+    "category": "repository",
+    "description": "Scan authorized repository content for likely secrets without printing secret values.",
+    "example": "/secret-scan --repo .",
+    "aliases": [],
+    "tags": [
+      "repository",
+      "git",
+      "architecture"
+    ],
+    "type": "repo-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "table",
+      "json",
+      "yaml",
+      "diagram",
+      "checklist"
+    ]
+  },
+  {
+    "name": "commands",
+    "displayName": "/commands",
+    "category": "system",
+    "description": "List all registered commands grouped by category and implementation type.",
+    "example": "/commands qa",
+    "aliases": [],
+    "tags": [
+      "help",
+      "discovery",
+      "commands"
+    ],
+    "type": "custom-prompt",
+    "status": "active",
+    "formats": [
+      "markdown",
+      "table",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "find-command",
+    "displayName": "/find-command",
+    "category": "system",
+    "description": "Rank registered commands that best match a natural-language intent.",
+    "example": "/find-command investigate API issue",
+    "aliases": [],
+    "tags": [
+      "help",
+      "discovery",
+      "commands"
+    ],
+    "type": "custom-prompt",
+    "status": "active",
+    "formats": [
+      "markdown",
+      "table",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "help",
+    "displayName": "/help",
+    "category": "system",
+    "description": "Show purpose, syntax, arguments, examples, output, and related commands.",
+    "example": "/help rootcause",
+    "aliases": [],
+    "tags": [
+      "help",
+      "discovery",
+      "commands"
+    ],
+    "type": "custom-prompt",
+    "status": "active",
+    "formats": [
+      "markdown",
+      "table",
+      "json",
+      "yaml"
+    ]
+  },
+  {
+    "name": "dashboard-review",
+    "displayName": "/dashboard-review",
+    "category": "ui-ux",
+    "description": "Review dashboard hierarchy, metric semantics, filters, states, and actionability.",
+    "example": "/dashboard-review operations dashboard",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "design-review",
+    "displayName": "/design-review",
+    "category": "ui-ux",
+    "description": "Assess hierarchy, consistency, clarity, interaction affordances, and product fit.",
+    "example": "/design-review onboarding flow",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "mobile-check",
+    "displayName": "/mobile-check",
+    "category": "ui-ux",
+    "description": "Verify the entire interface across phone, tablet, and desktop interaction surfaces.",
+    "example": "/mobile-check customer portal",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "navigation-review",
+    "displayName": "/navigation-review",
+    "category": "ui-ux",
+    "description": "Validate information architecture, route predictability, back behavior, and focus order.",
+    "example": "/navigation-review admin portal",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "responsive",
+    "displayName": "/responsive",
+    "category": "ui-ux",
+    "description": "Validate layout and interaction behavior across representative viewport boundaries.",
+    "example": "/responsive admin dashboard",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "table-review",
+    "displayName": "/table-review",
+    "category": "ui-ux",
+    "description": "Review data tables for semantics, density, sorting, filtering, states, and responsiveness.",
+    "example": "/table-review tenant transactions",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "ui-review",
+    "displayName": "/ui-review",
+    "category": "ui-ux",
+    "description": "Perform a full rendered UI and usability review of a defined flow.",
+    "example": "/ui-review tenant dashboard",
+    "aliases": [],
+    "tags": [
+      "ui",
+      "ux",
+      "browser",
+      "accessibility"
+    ],
+    "type": "workflow-command",
+    "status": "active",
+    "formats": [
+      "report",
+      "markdown",
+      "checklist",
+      "table",
+      "json"
+    ]
+  },
+  {
+    "name": "3d-render",
+    "displayName": "/3d-render",
+    "category": "visualization",
+    "description": "Specify a polished three-dimensional render with controlled materials and lighting.",
+    "example": "/3d-render desk lamp",
+    "aliases": [
+      "render-3d"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "annotated",
+    "displayName": "/annotated",
+    "category": "visualization",
+    "description": "Add concise callouts that explain important elements and relationships.",
+    "example": "/annotated architecture diagram",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "assembly-view",
+    "displayName": "/assembly-view",
+    "category": "visualization",
+    "description": "Explain how components fit together in an ordered assembly representation.",
+    "example": "/assembly-view wall plug",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "blueprint",
+    "displayName": "/blueprint",
+    "category": "visualization",
+    "description": "Render a dimension-aware blueprint-style technical concept.",
+    "example": "/blueprint router",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "cheatsheet",
+    "displayName": "/cheatsheet",
+    "category": "visualization",
+    "description": "Compress repeatable knowledge into a scannable one-page reference.",
+    "example": "/cheatsheet mongosh aggregation",
+    "aliases": [
+      "cheat-sheet"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "comparison",
+    "displayName": "/comparison",
+    "category": "visualization",
+    "description": "Compare alternatives side by side using the same dimensions and visual scale.",
+    "example": "/comparison MongoDB and SQL models",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "cross-section",
+    "displayName": "/cross-section",
+    "category": "visualization",
+    "description": "Slice through a subject at a defined plane to explain layered structure.",
+    "example": "/cross-section network cable",
+    "aliases": [
+      "section-view"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "cutaway",
+    "displayName": "/cutaway",
+    "category": "visualization",
+    "description": "Remove selected exterior sections to expose important internal regions.",
+    "example": "/cutaway electric motor",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "dashboard",
+    "displayName": "/dashboard",
+    "category": "visualization",
+    "description": "Organize status, metrics, risks, and actions into a dashboard specification.",
+    "example": "/dashboard /project-status Example-Web-App",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "disassembly",
+    "displayName": "/disassembly",
+    "category": "visualization",
+    "description": "Present a safe ordered disassembly sequence with dependencies and cautions.",
+    "example": "/disassembly wall charger",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "explodedview",
+    "displayName": "/explodedview",
+    "category": "visualization",
+    "description": "Separate components along assembly axes while retaining assembly relationships.",
+    "example": "/explodedview usb connector",
+    "aliases": [
+      "exploded-view",
+      "explodeview",
+      "explode"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "flashcards",
+    "displayName": "/flashcards",
+    "category": "visualization",
+    "description": "Convert knowledge into atomic question-and-answer study cards.",
+    "example": "/flashcards SQL joins",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "flowchart",
+    "displayName": "/flowchart",
+    "category": "visualization",
+    "description": "Express decisions and ordered transitions as an unambiguous flowchart.",
+    "example": "/flowchart /rootcause payment failure",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "ghost-view",
+    "displayName": "/ghost-view",
+    "category": "visualization",
+    "description": "Fade contextual layers to emphasize hidden components or relationships.",
+    "example": "/ghost-view server cabinet",
+    "aliases": [
+      "ghost"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "handwritten",
+    "displayName": "/handwritten",
+    "category": "visualization",
+    "description": "Render concise content in a legible handwritten-note visual style.",
+    "example": "/handwritten release checklist",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "infographic",
+    "displayName": "/infographic",
+    "category": "visualization",
+    "description": "Turn evidence into a concise hierarchy of facts, metrics, and visuals.",
+    "example": "/infographic release quality results",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "isometric",
+    "displayName": "/isometric",
+    "category": "visualization",
+    "description": "Show a subject in a clear isometric projection with consistent geometry.",
+    "example": "/isometric warehouse",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "labelled",
+    "displayName": "/labelled",
+    "category": "visualization",
+    "description": "Add unambiguous labels with collision-free leader lines and a legend.",
+    "example": "/labelled EVSE components",
+    "aliases": [
+      "labeled"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "mindmap",
+    "displayName": "/mindmap",
+    "category": "visualization",
+    "description": "Organize a subject into a bounded hierarchy of concepts and relationships.",
+    "example": "/mindmap agent platform",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "parts-list",
+    "displayName": "/parts-list",
+    "category": "visualization",
+    "description": "Present components as a numbered visual bill of materials.",
+    "example": "/parts-list usb connector",
+    "aliases": [
+      "bom-view"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "poster",
+    "displayName": "/poster",
+    "category": "visualization",
+    "description": "Create a single-page visual with a strong message and supporting hierarchy.",
+    "example": "/poster secure release checklist",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "questionpredictor",
+    "displayName": "/questionpredictor",
+    "category": "visualization",
+    "description": "Predict likely assessment questions from supplied evidence and objectives.",
+    "example": "/questionpredictor release management",
+    "aliases": [
+      "question-predictor"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "quizme",
+    "displayName": "/quizme",
+    "category": "visualization",
+    "description": "Generate an adaptive quiz and withhold answers until the user responds.",
+    "example": "/quizme API testing",
+    "aliases": [
+      "quiz"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "schematic",
+    "displayName": "/schematic",
+    "category": "visualization",
+    "description": "Represent functional connections using clear technical schematic conventions.",
+    "example": "/schematic payment service",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "stickynotes",
+    "displayName": "/stickynotes",
+    "category": "visualization",
+    "description": "Group concise observations and actions as categorized sticky notes.",
+    "example": "/stickynotes /retro sprint 17",
+    "aliases": [
+      "sticky-notes"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "studyguide",
+    "displayName": "/studyguide",
+    "category": "visualization",
+    "description": "Build an evidence-grounded study path with concepts, practice, and checks.",
+    "example": "/studyguide MongoDB indexes",
+    "aliases": [
+      "study-guide"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "technical-drawing",
+    "displayName": "/technical-drawing",
+    "category": "visualization",
+    "description": "Produce an orthographic or detail-oriented technical drawing specification.",
+    "example": "/technical-drawing EVSE enclosure",
+    "aliases": [
+      "tech-drawing"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "timeline",
+    "displayName": "/timeline",
+    "category": "visualization",
+    "description": "Arrange events chronologically and distinguish facts from inferred timing.",
+    "example": "/timeline production incident",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "transparent",
+    "displayName": "/transparent",
+    "category": "visualization",
+    "description": "Show a subject through a transparent outer shell while preserving its exterior form.",
+    "example": "/transparent battery pack",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "wireframe",
+    "displayName": "/wireframe",
+    "category": "visualization",
+    "description": "Create a low-fidelity interface structure focused on hierarchy and interaction.",
+    "example": "/wireframe tenant dashboard",
+    "aliases": [],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "xray",
+    "displayName": "/xray",
+    "category": "visualization",
+    "description": "Reveal internal systems through a technically plausible X-ray-style view.",
+    "example": "/xray electric motor",
+    "aliases": [
+      "x-ray"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  },
+  {
+    "name": "zoomed-detail",
+    "displayName": "/zoomed-detail",
+    "category": "visualization",
+    "description": "Magnify a critical region and connect it clearly to the parent context.",
+    "example": "/zoomed-detail connector latch",
+    "aliases": [
+      "detail-view"
+    ],
+    "tags": [
+      "visual",
+      "presentation"
+    ],
+    "type": "visual-prompt",
+    "status": "active",
+    "formats": [
+      "image",
+      "diagram",
+      "markdown"
+    ]
+  }
+]

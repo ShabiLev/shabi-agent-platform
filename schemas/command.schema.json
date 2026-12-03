@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/command.schema.json",
+  "title": "Shabi Slash Command",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "aliases", "category", "description", "implementation_type", "syntax", "arguments", "when_to_use", "when_not_to_use", "prompt_template", "capabilities", "expected_output", "guardrails", "examples", "related_commands", "output_formats", "tags", "version", "status"],
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "aliases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"}},
+    "category": {"type": "string", "enum": ["visualization", "qa", "debugging", "database", "api", "repository", "project-management", "documentation", "ui-ux", "ai-agent", "system"]},
+    "description": {"type": "string", "minLength": 12},
+    "implementation_type": {"type": "string", "enum": ["native", "custom-prompt", "visual-prompt", "agent-command", "workflow-command", "repo-command", "data-command", "documentation-command"]},
+    "syntax": {"type": "string", "pattern": "^/"},
+    "arguments": {
+      "type": "object", "additionalProperties": false, "required": ["subject", "flags"],
+      "properties": {
+        "subject": {"enum": ["required", "optional", "none"]},
+        "flags": {"type": "array", "uniqueItems": true, "items": {"enum": ["project", "repo", "tenant", "env", "from", "to", "platform", "format", "depth", "scope", "output", "priority"]}}
+      }
+    },
+    "when_to_use": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "when_not_to_use": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "prompt_template": {"type": "string", "minLength": 20},
+    "capabilities": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "agents": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "skills": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "tools": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "workflow": {"type": "string"}
+      }
+    },
+    "expected_output": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "guardrails": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "examples": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^/"}},
+    "related_commands": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "output_formats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["markdown", "table", "json", "yaml", "diagram", "image", "document", "checklist", "report", "code"]}},
+    "projects": {"type": "array", "items": {"type": "string"}},
+    "tags": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+    "visual_example": {
+      "type": "object", "additionalProperties": false, "required": ["prompt"],
+      "properties": {"prompt": {"type": "string"}, "asset": {"type": "string"}}
+    },
+    "version": {"type": "integer", "minimum": 1},
+    "status": {"enum": ["active", "experimental", "deprecated"]}
+  }
+}

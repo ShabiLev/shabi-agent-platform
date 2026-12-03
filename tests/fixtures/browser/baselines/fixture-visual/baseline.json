@@ -1,0 +1,27 @@
+{
+  "files": {
+    "chromium-desktop-blocks.png": {
+      "sha256": "2a0c8ceaf8a809488a198fd46260869c60362a79432f85974b5a7a911f61844e"
+    }
+  },
+  "history": [
+    {
+      "at": "2026-11-28T09:13:38Z",
+      "keys": [
+        "chromium-desktop-blocks"
+      ],
+      "reason": "Initial reviewed baseline of the text-free colour block fixture",
+      "reviewer": "W7-implementation",
+      "scenario_sha256": "1f9c2315cd4c635c6b377f1daa8d59c8c33caabdd8cbfe9ab90f802a9524dbc0",
+      "versions": {
+        "browsers": {
+          "chromium": "151.0.7922.34"
+        },
+        "platform": "Windows-11-10.0.26300-SP0",
+        "playwright": "1.62.0",
+        "python": "3.13.13"
+      }
+    }
+  ],
+  "schema": "shabi-browser-baseline/1"
+}

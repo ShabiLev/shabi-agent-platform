@@ -1,0 +1,59 @@
+schemaVersion: 2
+project:
+  name: Web Automation
+  type: [web, qa-automation]
+  description: >
+    Playwright-driven browser automation and end-to-end testing project for
+    a web application, run in CI with cross-browser verification.
+repository:
+  url: "https://example.local/web-automation.git"
+  localPath: "C:/projects/web-automation"
+  defaultBranch: main
+platform:
+  version: "0.4.0rc1"
+languages:
+  code: [typescript]
+  documentation: [en]
+technology:
+  frontend: [typescript]
+capabilities:
+  browser_testing: true
+  security_testing: false
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  playwright: true
+  context7: true
+  github: true
+  skillui: false
+  strix: false
+environments:
+  dev:
+    description: Local dev server target for test authoring
+  staging:
+    description: Staging deployment used for full cross-browser E2E runs
+quality:
+  unit_tests: optional
+  integration_tests: optional
+  e2e_tests: required
+  browser_verification: required
+  security_scan: optional
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false
+project_conventions:
+  test_directory: tests/e2e/
+  test_framework: playwright
+  screenshot_on_failure: true
+known_risks:
+  - Cross-browser flakiness (timing, animations) can cause intermittent failures.
+  - Test suite runtime grows with app surface area and may need parallelization/sharding.
+  - Selectors tied to DOM structure can break silently on unrelated UI refactors.
+owners:
+  - owner@example.com

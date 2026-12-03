@@ -1,0 +1,31 @@
+version: 2
+agents:
+  # existing, expanded in v0.2.0
+  - shabi-conductor
+  - backend
+  - frontend
+  - senior-qa
+  - ui-ux
+  - release-manager
+  - security
+  - dba
+  - sql
+  - mongodb
+  - devops
+  - product
+  - image-expert
+  # new in v0.2.0
+  - solution-architect
+  - autonomous-project-executor
+  - incident-root-cause-investigator
+  - performance-observability
+  - python-data-engineer
+  - data-quality-reconciliation
+  - api-test-automation-engineer
+  - android-mobile
+  - mobile-qa
+  - voice-bluetooth-integration
+  - agent-system-architect
+  - knowledge-architect
+  - technical-documentation
+  - accessibility-i18n-rtl

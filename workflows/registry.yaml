@@ -1,0 +1,37 @@
+version: 2
+workflows:
+  # existing, expanded in v0.2.0
+  - feature
+  - bug-fix
+  - database-change
+  - incident
+  - release
+  # new in v0.2.0
+  - mobile-feature
+  - data-export-reconciliation
+  - golden-data-drift
+  - ci-failure-recovery
+  - dependency-upgrade
+  - agent-system-change
+  - documentation-kt
+  - autonomous-project-execution
+  - image-restoration
+  - performance-investigation
+  - deployment-verification
+  - security-review
+  - api-contract-change
+  - platform-runtime-change
+  - requirements-to-tdd
+  - threat-model-review
+  - prd-to-kpi
+  - financial-forecast-review
+  - support-triage-reply
+  - sop-creation
+  - ai-prompt-eval-redteam
+  - marketing-plan-draft
+  - research-with-provenance
+  - visual-qa-review
+  - bi-readonly-report
+  - editorial-review
+  - artifact-production
+  - external-capability-scout

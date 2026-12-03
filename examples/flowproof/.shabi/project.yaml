@@ -1,0 +1,36 @@
+schemaVersion: 1
+project:
+  name: FlowProof
+  type: [web, ai, qa-platform]
+platform:
+  version: "0.4.0rc1"
+technology:
+  frontend: [react, typescript]
+  backend: [node]
+capabilities:
+  browser_testing: true
+  security_testing: true
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  context7: true
+  playwright: true
+  skillui: true
+  strix: true
+  github: true
+quality:
+  unit_tests: required
+  integration_tests: required
+  e2e_tests: required
+  browser_verification: required
+  security_scan: required
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: true
+  mode: independent_release_gate

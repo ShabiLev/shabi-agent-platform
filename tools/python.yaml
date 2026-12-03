@@ -1,0 +1,39 @@
+id: python
+type: [runtime]
+purpose: [scripting, data-processing, automation, cli-tools]
+detect:
+  commands: [python, py]
+platform_required: true
+installation:
+  provider: os-package
+version:
+  minimum: "3.11.0"
+  maximum: null
+  command: [python, --version]
+  regex: "(\\d+\\.\\d+\\.\\d+)"
+health:
+  command: [python, --version]
+risk:
+  level: low
+permissions:
+  filesystem: scoped
+  network: none
+  external_write: false
+evidence: [command, test-result]
+required_by_default: true
+project_controls_enablement: false
+governance:
+  trust_tier: CORE
+  maturity: stable
+  license: {spdx: NOASSERTION, restriction: none}
+  network_access: none
+  data_egress: none
+  telemetry: unknown
+  persistent_storage: local
+  verification_status: NOT_VERIFIED
+  accepted_risk:
+    recorded: "2026-11-29"
+    expires: "2027-05-29"
+    covers: [telemetry, version_policy]
+    reason: "Grandfathered CORE primitive that predates tool governance: telemetry behaviour is not verified and no version is pinned because it is a user-installed system executable. It runs only when the project enables it, with read-only declared probes."
+    approval: PENDING_INDEPENDENT_REVIEW

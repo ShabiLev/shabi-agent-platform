@@ -1,0 +1,67 @@
+id: autonomous-project-execution
+version: 1
+description: "Runs an end-to-end autonomous development task from confirmed scope through implementation, testing, PR, CI, and merge, pausing to escalate at defined irreversible or destructive decision points."
+triggers:
+  - "requester asks for a task to be executed autonomously end-to-end"
+  - "requester grants standing approval for an agent to plan, implement, test, and ship a change without step-by-step confirmation"
+preconditions:
+  - "requester has stated an intent and scope clear enough to define done"
+  - "target repository has a CI pipeline and a code review process"
+  - "agent has write access sufficient to branch, commit, and open a pull request"
+agents:
+  - autonomous-project-executor
+  - senior-qa
+  - release-manager
+skills:
+  - task-decomposition
+  - risk-analysis
+  - autonomous-execution-governance
+  - change-management
+  - release-gating
+  - test-evidence-collection
+tools:
+  - github
+steps:
+  - confirm-scope-and-approval-boundary-with-requesters-stated-intent
+  - plan
+  - implement
+  - test
+  - independent-qa
+  - commit-push-pr
+  - ci-validation-and-fix-until-green
+  - merge
+  - post-merge-verification
+  - final-report
+parallelizable_steps:
+  - ["test", "independent-qa"]
+gates:
+  - "HARD STOP: pause and escalate to the requester before any destructive operation (e.g. force-delete, history rewrite, dropping data or resources) instead of proceeding"
+  - "HARD STOP: pause and escalate before any force-push; force-push is never performed autonomously"
+  - "HARD STOP: pause and escalate rather than skipping required code review or required CI checks to make progress"
+  - "HARD STOP: pause and escalate on any genuinely ambiguous decision that is irreversible or high-impact, rather than guessing"
+  - "independent QA sign-off is required before commit-push-pr proceeds"
+  - "CI must be green before merge; merge is blocked on any failing required check"
+failure_handling:
+  - "if CI fails, diagnose the failing check, apply a targeted fix, and re-run CI up to the retry limit before escalating"
+  - "if a hard-stop condition is hit, halt work, summarize the situation and the decision needed, and wait for explicit requester approval before continuing"
+  - "if independent QA rejects the change, return to implementation with the QA findings before re-attempting sign-off"
+retry_policy: "up to 3 automated CI-fix retries per failing check; unresolved failures after 3 attempts are escalated to the requester rather than retried further"
+evidence:
+  - "confirmed scope and approval-boundary notes captured before implementation began"
+  - "test run output and independent QA sign-off record"
+  - "CI run logs and final green status"
+  - "pull request link with diff and merge commit reference"
+  - "post-merge verification results"
+  - "final report summarizing scope, changes made, tests run, and verification"
+outputs:
+  - "merged pull request"
+  - "final report document"
+  - "CI evidence bundle"
+definition_of_done:
+  - "scope and approval boundary were confirmed against the requester's stated intent before any implementation"
+  - "all planned changes are implemented and covered by passing tests"
+  - "independent QA has signed off on the change"
+  - "the change is committed, pushed, and merged via a reviewed pull request with green CI"
+  - "no destructive operation, force-push, or review/CI-skip occurred without explicit requester approval"
+  - "post-merge verification confirms the change behaves as intended in the target branch"
+  - "a final report was produced summarizing the work and any open risks"

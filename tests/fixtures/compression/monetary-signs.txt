@@ -1,0 +1,9 @@
+ledger reconciliation 2026-03 (synthetic)
+line 001 invoice INV-20431 amount $1,203.50 status posted
+line 002 refund RFD-20432 amount -$45.00 status posted
+line 003 credit memo CM-20433 amount (312.75) status posted
+line 004 adjustment ADJ-20434 amount +$12.00 status posted
+line 005 fee FEE-20435 amount USD -9.99 status posted
+line 006 settlement STL-20436 amount 880.10 CR status posted
+line 007 chargeback CBK-20437 amount 880.10 DR status posted
+line 008 total net balance -$1,420.34 across 7 lines

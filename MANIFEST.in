@@ -1,0 +1,25 @@
+include VERSION LICENSE README.md CHANGELOG.md setup.py
+graft adapters
+graft agents
+graft benchmarks
+graft commands
+graft conductor
+graft config
+graft evals
+graft examples
+graft hooks
+graft integrations
+graft learning
+graft local-home-template
+graft packs
+graft policies
+graft runtime
+graft schemas
+graft scripts
+graft security
+graft skills
+graft templates
+graft tools
+graft verification
+graft workflows
+global-exclude __pycache__ *.pyc *.pyo *.bak *.tmp

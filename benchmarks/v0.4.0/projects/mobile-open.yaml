@@ -1,0 +1,27 @@
+schemaVersion: 3
+project:
+  name: fixture-mobile
+  type:
+  - mobile
+platform:
+  version: 0.4.0rc1
+technology:
+  mobile:
+  - android
+  - kotlin
+  - jetpack-compose
+tools:
+  adb: true
+  gradle: true
+  context7: true
+data:
+  classification: PUBLIC
+  external_egress: true
+tool_policy:
+  profile: private
+  allowed_trust_tiers:
+  - CORE
+  - VERIFIED
+  allow_external_egress: true
+  allow_write: false
+  denied_tools: []

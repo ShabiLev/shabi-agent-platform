@@ -1,0 +1,55 @@
+id: requirements-to-tdd
+version: 1
+description: Takes a request from written requirements through test-first implementation to independent code review, keeping RED and GREEN evidence for every acceptance criterion.
+triggers:
+- a feature or fix request lacks written acceptance criteria
+- implementation must be test-driven with evidence
+- a change needs an independent review before merge
+preconditions:
+- the request or ticket text is available
+- the project test command is known and runnable
+agents:
+- product
+- backend
+- senior-qa
+skills:
+- requirements-elicitation
+- test-driven-development
+- safe-refactoring
+- code-review-practice
+- test-design
+steps:
+- elicit-requirements-and-open-questions
+- confirm-acceptance-criteria-with-requester
+- design-tests-per-criterion-including-negative-and-boundary
+- write-failing-test-and-capture-red-evidence
+- implement-minimal-change-and-capture-green-evidence
+- refactor-while-green
+- independent-code-review-by-different-reviewer
+- final-evidence-package
+parallelizable_steps:
+- - design-tests-per-criterion-including-negative-and-boundary
+gates:
+- every requirement has an ID and at least one acceptance criterion before implementation starts
+- every new test has captured RED evidence before the change and GREEN evidence after
+- the code reviewer is a different identity than the author
+- no existing test was weakened, skipped or deleted to reach green
+- unresolved open questions block implementation of the affected requirement
+failure_handling:
+- if the test passes before the change, it does not test the requirement; rewrite it and re-capture RED evidence
+- if a baseline suite is already failing, stop and report it instead of continuing
+- if review finds a blocker, return to the implementation step and repeat review
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- requirement list with IDs and acceptance criteria
+- RED and GREEN command outputs per test
+- requirement-to-test mapping
+- review notes with reviewer identity
+outputs:
+- requirements document
+- tests and minimal production change
+- review verdict
+definition_of_done:
+- all acceptance criteria are covered by passing tests with RED evidence
+- an independent reviewer approved or all blockers are resolved
+- the final evidence package lists commands run and outputs

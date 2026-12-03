@@ -1,0 +1,32 @@
+version: 1
+# NOTE (honesty disclosure, matching runtime/registry.yaml): every rule below is
+# evaluable on demand via `shabi hook check <event> --context '<json>'`, and the
+# engine's decision (ALLOW/DENY/WARN/REQUIRE_APPROVAL/REQUIRE_EVIDENCE/RUN_CHECK)
+# is deterministic and real -- src/shabi_platform/hooks.py actually runs it, this
+# is not inert metadata. What is NOT automatic yet: only `before_commit` is wired
+# to a real, automatic trigger, and only once a project opts in with
+# `shabi hooks-install` (a client-side git pre-commit hook; it can be bypassed
+# with `--no-verify` and is not a substitute for server-side branch protection).
+# Every other event (before_push, before_database_write, before_release, ...)
+# must currently be invoked explicitly by whatever calls `shabi hook check` --
+# no CI job or git hook calls them automatically yet.
+default_action: ALLOW
+events:
+  - before_commit
+  - before_push
+  - before_destructive_git
+  - before_external_write
+  - before_file_write
+  - before_database_write
+  - before_test
+  - before_release
+  - before_tool_call
+  - task_complete
+  - on_failure
+categories:
+  - git.yaml
+  - security.yaml
+  - database.yaml
+  - qa.yaml
+  - release.yaml
+  - evidence.yaml

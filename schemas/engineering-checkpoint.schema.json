@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/engineering-checkpoint.schema.json",
+  "title": "Shabi Engineering Checkpoint (spec P)",
+  "description": "Durable, redacted continuity record written by engineering/checkpoint.py. Required content follows master spec section P: repo, branch, base/current SHA, dirty paths and ownership, plan version/requirement IDs, completed/blocked/pending tasks, decisions/assumptions, exact next action, worktree locations, commands/results, evidence refs and hashes, tool versions, gate states, outstanding reviewer obligations and budget/usage if known. No credentials, raw logs or hidden reasoning.",
+  "type": "object",
+  "required": ["schema", "id", "created", "repo", "branch", "base_sha", "current_sha", "dirty", "plan", "next_action",
+               "evidence", "worktrees", "gates", "decisions", "commands", "tool_versions", "reviewer_obligations", "budget",
+               "content_sha256"],
+  "properties": {
+    "schema": {"const": "shabi-checkpoint/1"},
+    "id": {"type": "string", "minLength": 1},
+    "created": {"type": "number"},
+    "label": {"type": "string"},
+    "repo": {"type": "object", "required": ["root_commit", "remote_sha256", "path_sha256", "name"]},
+    "branch": {"type": "string", "minLength": 1},
+    "base_sha": {"type": ["string", "null"]},
+    "current_sha": {"type": ["string", "null"]},
+    "dirty": {"type": "array", "items": {"type": "object", "required": ["path", "status", "owner"]}},
+    "plan": {
+      "type": "object",
+      "required": ["id", "revision", "requirement_ids", "tasks"],
+      "properties": {
+        "requirement_ids": {"type": "array", "items": {"type": "string"}},
+        "tasks": {"type": "object", "required": ["completed", "blocked", "pending"],
+                  "additionalProperties": {"type": "array", "items": {"type": "string"}}}
+      }
+    },
+    "next_action": {"type": "string"},
+    "evidence": {"type": "array", "items": {"type": "object", "required": ["task", "name", "ref"]}},
+    "worktrees": {"type": "array", "items": {"type": "object"}},
+    "gates": {"type": "object", "additionalProperties": {"type": "string"}},
+    "decisions": {"type": "array", "items": {"type": "string"}},
+    "commands": {
+      "type": "array",
+      "items": {"type": "object", "required": ["command", "exit_code"],
+                "properties": {"command": {"type": "string"}, "exit_code": {"type": ["integer", "null"]},
+                               "result": {"type": "string"}, "evidence_ref": {"type": ["string", "null"]}}}
+    },
+    "tool_versions": {"type": "object", "additionalProperties": {"type": "string"}},
+    "reviewer_obligations": {
+      "type": "array",
+      "items": {"type": "object", "required": ["task", "reviewer"],
+                "properties": {"task": {"type": "string"}, "reviewer": {"type": ["string", "null"]}, "kind": {"type": "string"}}}
+    },
+    "budget": {"type": ["object", "null"]},
+    "content_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

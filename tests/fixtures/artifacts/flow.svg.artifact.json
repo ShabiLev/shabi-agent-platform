@@ -1,0 +1,39 @@
+{
+  "checksum": {
+    "algorithm": "sha256",
+    "value": "d281659fe39ddcd1ddd5425db8dd25ef52a154d224772153b42af13f13f79b02"
+  },
+  "companions": [
+    {
+      "checksum": "59c409eb57537a03fb72b82b8c1efa0bfe4d8b77d19426bd0a120417d89ec822",
+      "format": "mmd",
+      "path": "flow.mmd"
+    }
+  ],
+  "direction": "ltr",
+  "format": "svg",
+  "kind": "diagram",
+  "language": "en",
+  "path": "flow.svg",
+  "provenance": {
+    "created": "2026-01-01T00:00:00Z",
+    "generator": "shabi_platform.artifacts/1",
+    "inputs_hash": "3a2b2338ae6fb87ed71f4919c1745205b5a56c856ba2f02ee33e5ceb188c7c9d",
+    "tool_versions": {
+      "python": "3.13.13"
+    }
+  },
+  "schema": "shabi-artifact/1",
+  "size": 1741,
+  "template": "flow-diagram",
+  "title": "Release flow",
+  "validation": {
+    "not_verified": [],
+    "status": "PASS"
+  },
+  "version": 3,
+  "visual_validation": {
+    "reason": "no real render check was run; structural validation does not imply visual correctness",
+    "status": "NOT_VERIFIED"
+  }
+}

@@ -1,0 +1,74 @@
+id: incident
+version: 2
+description: >
+  Production incident response workflow that stabilizes impact first, then
+  collects evidence, scopes and root-causes the failure, contains and fixes it,
+  verifies recovery, and captures follow-up actions to prevent recurrence.
+triggers:
+  - "A production incident, outage, or severe degradation is reported"
+  - "A monitor or alert fires indicating customer-facing impact"
+preconditions:
+  - "Incident is acknowledged and an initial symptom report exists"
+agents:
+  - shabi-conductor
+  - incident-root-cause-investigator
+  - devops
+  - backend
+  - dba
+  - security
+skills:
+  - incident-response
+  - root-cause-analysis
+  - risk-analysis
+  - regression-analysis
+  - observability-engineering
+tools:
+  - github
+  - docker
+  - sqlcmd
+  - mongosh
+  - curl
+steps:
+  - stabilize
+  - collect-evidence
+  - scope-impact
+  - root-cause-analysis
+  - containment
+  - fix
+  - verification
+  - regression-prevention
+  - postmortem
+  - follow-up-actions
+gates:
+  - stabilization-confirmed
+  - root-cause-confirmed
+  - post-incident-verification
+  - postmortem-published
+failure_handling:
+  - "If stabilization does not reduce customer-facing impact, escalate to shabi-conductor and continue containment attempts in parallel with evidence collection rather than waiting"
+  - "Containment (stop the bleeding) is never reported as the root cause; if containment resolves symptoms, root-cause-analysis continues until the actual cause is found"
+  - "If root-cause-analysis cannot reach a confirmed cause, incident-root-cause-investigator documents the leading hypothesis with confidence level and the investigation continues post-stabilization"
+  - "If post-incident verification shows the symptom recurring, treat containment as insufficient and return to containment/fix, not to postmortem"
+retry_policy: "Re-attempt containment with updated evidence if stabilization is incomplete; escalate to shabi-conductor if two containment attempts fail to stabilize impact."
+evidence:
+  - incident-timeline
+  - impact-scope-report
+  - root-cause-report
+  - containment-action-log
+  - post-incident-verification-result
+  - postmortem-document
+outputs:
+  - "Stabilized production system"
+  - "Incident timeline with timestamped evidence"
+  - "Root cause report, distinguished from containment actions"
+  - "Fix and regression-prevention measures"
+  - "Postmortem document with follow-up action items"
+definition_of_done:
+  - "Customer-facing impact is stabilized before deep investigation blocks further containment"
+  - "Evidence (logs, metrics, traces, timeline) is collected and timestamped"
+  - "Blast radius/scope of the incident is quantified"
+  - "Root cause is identified and explicitly separated from containment actions and symptoms"
+  - "Permanent fix is implemented and verified to resolve the root cause"
+  - "Regression-prevention measures (tests, monitors, alerts) are added to prevent recurrence"
+  - "Postmortem is published with timeline, root cause, and follow-up actions"
+  - "Follow-up actions have owners and are tracked to completion"

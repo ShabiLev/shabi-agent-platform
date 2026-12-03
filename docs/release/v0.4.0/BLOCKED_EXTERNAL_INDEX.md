@@ -1,0 +1,103 @@
+# v0.4.0 BLOCKED_EXTERNAL index (generated)
+
+GENERATED from `backlog.yaml` by `python -m shabi_platform.backlog_report --external` (checked by `tests/test_backlog_external.py`).
+Do not edit; change the backlog through `shabi_platform.backlog.mark`. Section wording for B1-B4 is in
+[`BLOCKED_EXTERNAL.md`](BLOCKED_EXTERNAL.md); each row's full record (prerequisite, security impact, verification
+command, resume procedure) is the `external` block of the requirement in `backlog.yaml`.
+
+## Categories
+
+| Category | Meaning | Requirements |
+|---|---|---|
+| B1 | Isolation backend (container engine or WSL2) | 26 |
+| B2 | Live harness sessions (paid model usage) and a third harness | 10 |
+| B3 | Model gateway pilot (credentials, spend, isolation) | 3 |
+| B4 | Owner authorizations (not implementation work) | 7 |
+| B5 | Operator/independent review required | 32 |
+| B6 | Hosted CI execution (GitHub Actions billing / spending limit) | 1 |
+
+B5. Operator/independent review required: the remaining acceptance is a review or verdict that only a distinct independent reviewer (never the implementer) or the owner can produce, normally at the release-candidate SHA. Commission the reviewer with a fresh brief, record the reviewer identity and SHA, then mark the requirement through `shabi_platform.backlog.mark` with the matching `INDEPENDENT_ROUND_n` review status.
+
+## Requirements
+
+| Requirement | Category | Title | Operator action |
+|---|---|---|---|
+| P1-E-02 | B1 | Support Agent Skills spec, upstream skill folders and plugin manifests via versi | In a disposable environment install the reference validator pinned by the owner, then run it on the converted skill folders. |
+| P1-E-04 | B1 | Static inspection AND sandboxed testing before activation | install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P1-H-09 | B1 | Expand existing Playwright capability; compare playwright-mcp, Playwright CLI/sk | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P1-I-08 | B1 | Re-check official sources/licenses/versions before adoption; pilot only after in | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-11-03 | B1 | Compare BASELINE, CBM, SERENA, ROUTED and optional GRAFT variants | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-12.1-01 | B1 | Headroom pilot pre-checks: supported version, advisories incl. CCR exposure patc | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-12.1-02 | B1 | Headroom configured: loopback only, telemetry/beacon off, learning off, no write | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-13-02 | B1 | Measure actual token reduction; reject compressor for data class that loses corr | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-29-02 | B1 | Fingerprint from real tool introspection (tool schema/names at runtime), not onl | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-32-02 | B1 | Windows validation of Serena C# startup and Codebase Memory install/query | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-33-01 | B1 | Codebase Memory pilot test: install, version, index, reindex, query, watch/updat | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-34-01 | B1 | Serena pilot test: install, activation, read_only, symbol search, references, im | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-35-01 | B1 | Headroom pilot test: loopback, telemetry off, learning off, memory behaviour, lo | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-4.7-02 | B1 | Where available verify checksum/signature/provenance/SBOM/release source/licence | Run `shabi intake-verify <tool>` with the real artifact and publisher signature in a pilot environment. |
+| P2-40-01 | B1 | Performance evaluation: index time, query latency, memory/disk footprint, startu | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-44-02 | B1 | Final pilot approval requires an actual live compatibility run against the pinne | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-7-01 | B1 | MCP intake workflow evaluating provenance, version, transport, tools, schemas, c | In an isolated environment start the candidate MCP server and run the intake introspection. |
+| P2-7-03 | B1 | Conformance evidence attached to intake reports | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-8.1-01 | B1 | Codebase Memory MCP: PILOT, local, exact pinned version, read-only from Shabi vi | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-8.1-02 | B1 | Health/version command and uninstall/rollback documentation | Provide an isolation backend (Docker/Podman/WSL2) and authorize the pinned v0.12.1 install per docs/release/v0.4.0/intake/codebase-memory-operations.md. |
+| P2-8.1-03 | B1 | Windows validation mandatory; C#, TypeScript and Python validation mandatory | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-8.2-01 | B1 | Serena PILOT with read_only=true default | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-8.2-02 | B1 | Windows C# pilot: current recommended C# backend, short SERENA_HOME workaround i | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P2-8.4-01 | B1 | Repomix as utility/pilot for one-shot packaging; output not persistent truth; se | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| W0-R1-C9 | B1 | Round1 code#9: no real VERIFIED tool in registry; positive select-through-build_ | Install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| W0-R3-S1 | B1 | Round3 S1: skill-hub detection heuristic, English-weighted, per-line; multi-line | install and start Docker Desktop or Podman (or enable WSL2 with a Linux distribution). Do not trust any repository automatically; use `shabi trust add <repo>` only for repositories you have reviewed. |
+| P1-D1-08 | B2 | `shabi run` performs real harness-aware execution; reports PLAN_ONLY/NOT_CONNECT | authorize one bounded live session per harness and set the provider opt-in for that run. |
+| P1-D3-01 | B2 | Root-cause skill strengthened: reproduce/trace, hypothesis/falsification, layer  | Run the root-cause pressure scenarios (tests/test_root_cause_behavioral_evals.py scenarios) against a real authenticated harness session and record the outcomes. |
+| P1-D5-03 | B2 | Native hook dispatch for supported Claude/Codex versions (session/turn start, pr | authorize one bounded live session per harness and set the provider opt-in for that run. |
+| P1-D5-08 | B2 | Native-session and negative hook tests (unsupported events, duplicates, invalid  | authorize one bounded live session per harness and set the provider opt-in for that run. |
+| P1-H-13 | B2 | Benchmark CLI vs MCP on identical tasks for correctness, tokens, tool calls, tim | Authorize one bounded live session per harness and set the provider opt-in for that run; choose and install a third supported client. |
+| P1-K-02 | B2 | Verified native Claude Code integration (skills, commands, hooks, tool policy, d | Authorize one bounded live session per harness and set the provider opt-in for that run; choose and install a third supported client. |
+| P1-K-03 | B2 | Verified native OpenAI Codex integration | Authorize one bounded live session per harness and set the provider opt-in for that run; choose and install a third supported client. |
+| P1-K-04 | B2 | At least one other harness natively verified for public launch | Authorize one bounded live session per harness and set the provider opt-in for that run; choose and install a third supported client. |
+| P1-Q-03 | B2 | Bounded live A/B (>=3 repeats per selected workload/variant) with same base/task | Authorize one bounded live session per harness and set the provider opt-in for that run; choose and install a third supported client. |
+| P1-Q-05 | B2 | Measure product targets: quickstart <=5 min, install >=95%, task success >=95%,  | Authorize one bounded live session per harness and set the provider opt-in for that run; choose and install a third supported client. |
+| P2-17-01 | B3 | LiteLLM EXPERIMENTAL/PILOT, not mandatory; versions 1.82.7/1.82.8 prohibited; ad | Owner decides whether to run the private-lab pilot; supply the vetted artifact digest and publisher signature. |
+| P2-17-02 | B3 | LiteLLM default pilot isolated: local, non-sensitive, approved provider, no publ | Provide the provider key via an environment variable, authorize bounded spend, and provide B1. |
+| P2-36-01 | B3 | Model gateway pilot test (synthetic data): requested vs actual model, fallback,  | Provide the provider key via an environment variable, authorize bounded spend, and provide B1. |
+| P1-H-04 | B4 | DOCX/PPTX validation: rendering/layout, missing text, page/slide dimensions, cit | Owner approves one renderer with an exact version and checksum (and a CI job to run it), then installs it. |
+| P1-O-04 | B4 | Owner licence decision for public release | Owner chooses the licence (see PUBLIC_READINESS_SUMMARY.md options and trade-offs) and records the decision; only then update LICENSE. |
+| P1-O-10 | B4 | No publication, public package listing, branding use, visibility change without  | Owner explicitly authorizes any publication, package listing, branding use or visibility change in writing. |
+| P1-R-07 | B4 | Merge only if authorized and all mandatory checks green | Owner authorizes the merge of PR #4 after an independent gate GO and green exact-head CI. |
+| P1-R-08 | B4 | Immutable tag/release for actual version; verify post-merge commit, artifacts, c | Owner authorizes the immutable tag and release after the merge (P1-R-07). |
+| P1-R-10 | B4 | Public visibility/package publishing only with separate permission | Owner grants separate permission for public visibility or package publishing. |
+| P2-48-01 | B4 | Release after gates: merge via PR, verify merge SHA, immutable tag v0.4.0, GitHu | Owner authorizes merge, tag and GitHub Release after the independent Release Quality Gate returns GO. |
+| P1-A-01 | B5 | Value from first task without hand-configuring dozens of tools; core useful offl | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P1-C-03 | B5 | Preserve existing CLI and user data; existing tests stay green | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P1-D4-05 | B5 | Cross-platform worktree tests: Windows Git Bash and Linux, spaces, symlinks/junc | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P1-G-03 | B5 | Domain pack 01: Software Engineering | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-04 | B5 | Domain pack 02: Quality Engineering | Arrange a qualified reviewer for the pack, have them review and record a signed outcome in the manifest expert_review field. |
+| P1-G-05 | B5 | Domain pack 03: Data & BI | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-06 | B5 | Domain pack 04: DevOps & Security | Arrange a qualified reviewer for the pack, have them review and record a signed outcome in the manifest expert_review field. |
+| P1-G-07 | B5 | Domain pack 05: Product Management | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-08 | B5 | Domain pack 06: Marketing & Growth | Arrange a qualified reviewer for the pack, have them review and record a signed outcome in the manifest expert_review field. |
+| P1-G-09 | B5 | Domain pack 07: Documents & Research | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-10 | B5 | Domain pack 08: Design & Creative | Arrange a qualified reviewer for the pack, have them review and record a signed outcome in the manifest expert_review field. |
+| P1-G-11 | B5 | Domain pack 09: Business & Finance | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-12 | B5 | Domain pack 10: Customer Success | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-13 | B5 | Domain pack 11: Operations | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-14 | B5 | Domain pack 12: AI & Learning | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-G-16 | B5 | Communication & Editorial Quality cross-domain skill: clarity/audience while pre | Arrange a qualified reviewer per pack (qualification listed in the pack manifest and docs/release/v0.4.0/BLOCKED_EXTERNAL.md B5), have them review and record a signed review outcome; the assistant cannot supply or simulate expert review. |
+| P1-H-08 | B5 | Independent checks of generated fixtures; no external service receives confident | Commission a distinct independent reviewer with a fresh brief to inspect the generated files and the egress behaviour at the candidate SHA. |
+| P1-H-10 | B5 | Browser evidence: screenshots, console/network error checks, multi-browser, resp | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P1-L-11 | B5 | Real browser tests of Mission Control | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P1-O-06 | B5 | Reproducible packaging; clean install/uninstall on isolated Windows and Linux; ` | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P1-O-09 | B5 | Public launch acceptance: independent privacy/security/license review, reproduci | Commission an independent privacy/security/licence reviewer; provide B2 (third harness) separately. |
+| P1-R-05 | B5 | Full-diff review for unrelated/sensitive changes; focused PR; push authorized br | Commission a distinct reviewer for the full diff of PR #4 at the candidate SHA. |
+| P1-R-06 | B5 | Independent code review, security review and QA by separate real reviewers of th | Commission three distinct read-only reviewers (code, security, QA) at the frozen candidate SHA. |
+| P2-32-01 | B5 | Windows first-class validation: PowerShell, quoting with spaces, Unicode/Hebrew  | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P2-38-01 | B5 | Test layers (schema, registry integrity, negatives, routing matrix, migration, b | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| P2-39-02 | B5 | Independent Senior QA executes adversarial pass on release candidate | Commission a distinct Senior QA reviewer to execute the adversarial pass at the candidate SHA. |
+| P2-45-01 | B5 | Independent Application Security review checklist (16 items: secrets, installer, | Commission a distinct application-security reviewer for the 16-item checklist at the candidate SHA. |
+| P2-46-01 | B5 | Independent Senior Code Review of generic-vs-vendor design, duplication, config- | Commission a distinct senior code reviewer at the candidate SHA. |
+| P2-47-01 | B5 | Independent Release Quality Gate issues exactly one verdict (GO/GO WITH MONITORI | Commission the independent Release Quality Gate (never the implementer) once all mandatory requirements are complete. |
+| P2-50-01 | B5 | Definition of Done: all 20 conditions met (governed tools, explicit trust, polic | Owner and the independent gate confirm the 20 Definition-of-Done conditions with evidence. |
+| W0-R3-Q | B5 | Round3 Q2-Q4, Q10-Q11 (OPEN): unkilled defence-in-depth guards, Windows symlink  | name an independent reviewer for the CI evidence; the assistant does not approve its own evidence |
+| W0-RE-REVIEW | B5 | Re-review of all fixes from rounds 1-3 (none re-reviewed by a reviewer) | Commission distinct read-only reviewers with fresh briefs to re-run bypass attempts on the fixed head for governance.py, routing.py, plan_lifecycle.py, tool_runtime.py and security_scan.py. |
+| P2-44-01 | B6 | CI keeps Ubuntu+Windows, adds deterministic suites, no floating external package | As the repository owner, open GitHub Settings > Billing & plans for the account that owns the repository and resolve the failed payment or raise/restore the Actions spending limit (or wait for the included minutes to reset). The assistant does not purchase credits or change billing. |

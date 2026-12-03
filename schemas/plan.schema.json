@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/plan.schema.json",
+  "title": "Shabi Persisted Task Plan",
+  "description": "Structural contract of a persisted plan (plan_lifecycle.validate_plan). Every task must declare id, deps, acceptance_criteria, allowed_paths, allowed_resources, test_refs, expected_evidence, owner and risk; high/critical risk (or requires_independent_review) also needs a reviewer. An empty allowed_paths means the WHOLE-REPO footprint (serialized against every other task) unless the task is explicitly read_only.",
+  "type": "object",
+  "required": ["id", "root", "revision", "tasks"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"type": "string", "minLength": 1},
+    "root": {"type": "string", "minLength": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "cancelled": {"type": "boolean"},
+    "integration_review": {"type": "object"},
+    "data_classification": {"type": "string"},
+    "context_budget": {"type": "object"},
+    "source_verification": {"type": "object"},
+    "unavailable_capabilities": {"type": "array", "items": {"type": "string"}},
+    "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}}
+  },
+  "$defs": {
+    "resource": {
+      "description": "Named resource a task touches: db, port or artifact (used by parallel overlap detection).",
+      "oneOf": [
+        {"type": "string", "pattern": "^(db|port|artifact):[^\\s:][^:]*$"},
+        {"type": "object", "required": ["kind", "name"], "additionalProperties": false,
+         "properties": {"kind": {"enum": ["db", "port", "artifact"]},
+                        "name": {"oneOf": [{"type": "string", "minLength": 1}, {"type": "integer", "minimum": 0}]}}}
+      ]
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "deps", "acceptance_criteria", "allowed_paths", "allowed_resources", "test_refs",
+                  "expected_evidence", "owner", "risk"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "deps": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "acceptance_criteria": {"type": "array", "minItems": 1},
+        "allowed_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "allowed_resources": {"type": "array", "items": {"$ref": "#/$defs/resource"}},
+        "test_refs": {"type": "array", "items": {"type": "string"}},
+        "expected_evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "owner": {"type": "string", "minLength": 1},
+        "risk": {"enum": ["low", "medium", "high", "critical"]},
+        "reviewer": {"type": ["string", "null"]},
+        "requires_independent_review": {"type": "boolean"},
+        "read_only": {"type": "boolean"},
+        "mode": {"enum": ["read_only", "write"]},
+        "read_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "write_paths": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "max_retries": {"type": "integer", "minimum": 0, "maximum": 5},
+        "state": {"enum": ["planned", "running", "blocked", "failed", "review-needed", "verified", "completed", "cancelled"]},
+        "attempts": {"type": "integer", "minimum": 0},
+        "evidence": {"type": "object"},
+        "history": {"type": "array", "items": {"type": "object"}},
+        "evidence_files": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "commands": {"type": "array"},
+        "title": {"type": "string"},
+        "goal": {"type": "string"},
+        "timeout_seconds": {"type": "number", "exclusiveMinimum": 0},
+        "conflict_declarations": {"type": ["object", "array", "null"]},
+        "data_classification": {"type": "string"},
+        "cross_task": {"type": "boolean"},
+        "phase": {"enum": ["investigate", "edit"]},
+        "escalation": {"type": "object"},
+        "capabilities": {"type": "array", "items": {"type": "string", "pattern": "^(agent|skill|tool|workflow):[A-Za-z0-9_.-]+$"}},
+        "requirement_ids": {"type": "array", "items": {"type": "string"}},
+        "source_refs": {"type": "array"},
+        "index_claims": {"type": "array", "items": {"type": "object"}}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {"if": {"properties": {"risk": {"enum": ["high", "critical"]}}, "required": ["risk"]},
+         "then": {"required": ["reviewer"], "properties": {"reviewer": {"type": "string", "minLength": 1}}}},
+        {"if": {"properties": {"requires_independent_review": {"const": true}}, "required": ["requires_independent_review"]},
+         "then": {"required": ["reviewer"], "properties": {"reviewer": {"type": "string", "minLength": 1}}}}
+      ]
+    }
+  }
+}

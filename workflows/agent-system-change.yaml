@@ -1,0 +1,60 @@
+id: agent-system-change
+version: 1
+description: >-
+  Adds or changes an agent, skill, tool, or workflow definition in this
+  platform's own configuration, registers it correctly, validates it against
+  the schemas, and confirms routing works without requiring a Python runtime change.
+triggers:
+  - request to add or change an agent, skill, tool, or workflow definition
+  - request to add or change a routing trigger between workflows and agents
+preconditions:
+  - the relevant registry file(s) (agents/registry.yaml, skills/registry.yaml, workflows/registry.yaml) are located
+  - the schema file(s) governing the change are identified
+agents:
+  - agent-system-architect
+  - senior-qa
+skills:
+  - agent-skill-authoring
+  - change-management
+  - test-coverage-analysis
+tools:
+  - github
+steps:
+  - define-new-or-changed-agent-skill-tool-workflow-definition
+  - register-in-relevant-registry-yaml
+  - add-routing-trigger
+  - validate-schema-and-cross-reference
+  - run-registry-integrity-tests
+  - run-routing-matrix-test
+  - update-documentation
+  - final-evidence
+parallelizable_steps: []
+gates:
+  - every new definition must pass its schema validation with additionalProperties false enforced
+  - every id referenced in a workflow (agents, skills, tools) must exist in its corresponding registry
+  - registry integrity tests must pass before the change is considered complete
+  - this workflow must not require or introduce a Python runtime code change; if one seems necessary, stop and escalate
+failure_handling:
+  - if schema validation fails, fix the definition file rather than relaxing the schema
+  - if a routing-matrix test shows the new trigger is unreachable or ambiguous, revise the trigger wording and re-test
+  - if a runtime code change appears required, halt and escalate to a human reviewer instead of proceeding
+retry_policy: re-run validation and routing-matrix tests after each fix; no fixed retry limit since these are deterministic checks, not flaky tests
+evidence:
+  - the new or changed definition file(s) (agent/skill/tool/workflow)
+  - diff of the registry file(s) showing the registration
+  - schema validation output confirming no additionalProperties violations
+  - registry integrity test results
+  - routing-matrix test results showing the new trigger resolves correctly
+outputs:
+  - new or updated agent/skill/tool/workflow definition file
+  - updated registry entry
+  - updated documentation reflecting the change
+definition_of_done:
+  - definition file conforms to its schema with no disallowed properties
+  - the id is registered in the correct registry.yaml
+  - a routing trigger exists and resolves to the correct agent/workflow
+  - registry integrity tests pass
+  - routing-matrix test passes for the new or changed trigger
+  - documentation is updated to describe the new capability
+  - no Python runtime change was required to deliver the change
+  - final evidence package is attached and reviewable

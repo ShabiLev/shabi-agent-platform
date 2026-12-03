@@ -1,0 +1,65 @@
+id: data-export-reconciliation
+version: 1
+description: >-
+  Builds or changes a MongoDB-to-file data export with an explicit
+  reconciliation step so that every row is accounted for as filtered,
+  eligible, or exported, and no data is ever silently dropped.
+triggers:
+  - new tenant, order, receipt, or customer export requirement
+  - change to export filter rules or canonical schema
+  - reported mismatch between source counts and exported rows
+preconditions:
+  - target tenants, databases, and collections are identified
+  - existing filter rules and canonical schema (if any) have been located and read
+agents:
+  - python-data-engineer
+  - data-quality-reconciliation
+  - senior-qa
+skills:
+  - python-data-engineering
+  - mongo-data-pipeline
+  - data-integrity-testing
+  - contract-testing
+tools:
+  - mongosh
+  - python
+  - pytest
+steps:
+  - understand-source-and-tenants
+  - discovery-of-databases-and-collections
+  - apply-config-driven-filter-rules-before-schema-discovery
+  - canonical-schema-build
+  - export-implementation
+  - reconciliation-accounting-mongo-read-minus-filtered-equals-eligible-equals-exported
+  - data-integrity-tests
+  - independent-qa
+  - final-evidence
+parallelizable_steps: []
+gates:
+  - filter rules must be applied and documented before canonical schema discovery begins
+  - reconciliation accounting must reach zero unexplained delta between source rows read and rows exported
+  - any row excluded by a filter must be logged with a reason code, never dropped silently
+  - independent QA must re-run the reconciliation math from raw counts, not from the export tool's own summary
+failure_handling:
+  - if reconciliation shows an unexplained delta, halt export delivery and re-run discovery before re-attempting export
+  - if filter rules are ambiguous or undocumented, stop and clarify with the requester rather than guessing intent
+  - if schema drift is detected mid-export, re-run canonical schema build before continuing
+retry_policy: reconciliation mismatches are not retried blindly; re-run discovery and filter application first, then retry export once the delta is explained
+evidence:
+  - source discovery notes listing every database and collection scanned per tenant
+  - filter rule configuration used for the run, with version or timestamp
+  - canonical schema definition used for the export
+  - reconciliation table showing mongoRead, filtered, eligible, and exportedRows counts with the delta explained
+  - data integrity test results
+  - independent QA reconciliation re-check report
+outputs:
+  - exported data file(s) (CSV/Excel or equivalent) per tenant
+  - reconciliation report with row-level accounting
+  - filter rule and canonical schema documentation
+definition_of_done:
+  - filter rules are applied before schema discovery and are documented
+  - canonical schema is defined and versioned
+  - reconciliation accounting balances with every excluded row explained by a reason code
+  - data integrity tests pass against the exported output
+  - independent QA has independently re-derived the reconciliation totals and confirms no silent data loss
+  - final evidence package is attached and reviewable

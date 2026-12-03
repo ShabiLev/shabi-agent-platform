@@ -1,0 +1,141 @@
+name: quality
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: {fetch-depth: 0}  # tests check that recorded commits are ancestors of HEAD; a shallow checkout fails them (hosted run 46597054620)
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "${{ matrix.python-version }}"}
+      - run: python -m pip install pip==26.3
+      - run: pip install --require-hashes -r requirements/ci-lock.txt
+      - run: pip install --no-deps --no-build-isolation -e .
+      - run: pytest -n auto --dist=loadfile --ignore=tests/browser --ignore=tests/test_clean_install.py --cov=shabi_platform --cov-report=term-missing --cov-fail-under=85 -rs  # -rs: every skip and its reason is printed in the log
+      - name: Named evidence for platform-sensitive tests (each test id and any skip reason appear in the log)
+        run: pytest tests/test_engineering_worktrees.py tests/test_artifacts_core.py::test_write_atomic_refuses_link_target tests/test_round16_windows_first_class.py -v -rs --no-cov -p no:cacheprovider
+      - name: Platform audit (registry + cross-reference validation)
+        run: shabi audit
+      - name: Adaptive runtime security scan
+        run: shabi security-scan .
+      - name: Native behavioral evaluation
+        run: shabi eval --definition security-secret-detection --execute --attempts 3 -k 2
+      - name: Project-aware verification resolves required external gates honestly
+        run: python -c "from pathlib import Path; from shabi_platform.registry import load_yaml; from shabi_platform.verification import verify_project; p=load_yaml(Path('examples/agent-platform-self/.shabi/project.yaml')); e=verify_project(p,Path('.'),timeout=600); assert e['status']=='NOT_VERIFIED' and any('independent_qa' in x for x in e['unverifiedItems'])"
+      - name: Generated command artifacts are reproducible
+        run: |
+          shabi generate-commands
+          git diff --exit-code
+  clean-install:
+    # Builds the wheel, installs it into a fresh virtualenv, runs the CLI from the INSTALLED package, then
+    # uninstalls (tests/test_clean_install.py). Evidence is measured by that run, never hand-written.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      SHABI_WRITE_EVIDENCE: ${{ github.workspace }}/clean-install-evidence
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "${{ matrix.python-version }}"}
+      - run: python -m pip install pip==26.3
+      - run: pip install --require-hashes -r requirements/ci-lock.txt
+      - run: pip install --no-deps --no-build-isolation -e .
+      - name: Clean install / uninstall verification (wheel -> fresh venv -> CLI -> uninstall)
+        run: pytest tests/test_clean_install.py -v --no-cov
+      - name: linux-validation evidence (Linux runner only; records what actually ran here)
+        if: runner.os == 'Linux'
+        run: |
+          python - <<'PY'
+          import json, platform, subprocess, sys, time, pathlib, os
+          out = pathlib.Path(os.environ["SHABI_WRITE_EVIDENCE"]); out.mkdir(parents=True, exist_ok=True)
+          def run(*argv):
+              t = time.monotonic()
+              cp = subprocess.run(argv, capture_output=True, text=True)
+              return {"argv": list(argv), "exit_code": cp.returncode, "seconds": round(time.monotonic() - t, 2)}
+          doc = {"schema": "shabi-linux-validation/1", "kernel": platform.platform(), "python": platform.python_version(),
+                 "machine": platform.machine(), "commit": os.environ.get("GITHUB_SHA"),
+                 "steps": [run("shabi", "audit"), run("shabi", "security-scan", "."),
+                           run("shabi", "doctor", "--json", "--no-probe"), run("shabi", "native-verify", "--json"),
+                           run(sys.executable, "-m", "pytest", "-q", "--no-cov", "tests/test_cli_v040.py", "tests/test_initdetect.py")],
+                 "note": "Measured on the CI Linux runner by this step; a local Windows run does not establish Linux behaviour."}
+          (out / "linux-validation.json").write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+          bad = [s for s in doc["steps"] if s["exit_code"] not in (0,)]
+          sys.exit(1 if bad else 0)
+          PY
+      - name: Upload clean-install evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: clean-install-evidence-${{ matrix.os }}
+          path: clean-install-evidence/
+          if-no-files-found: warn
+  browser:
+    # Real-browser acceptance for the Mission Control dashboard (required for UI changes), one job per engine. Browsers are
+    # downloaded ONLY here, never by the package or the local test run (which auto-skips an uninstalled browser).
+    # chromium also runs the artifact/Browser-Intelligence tests; firefox and webkit run the Mission Control suite.
+    # P1-L-11 is PARTIAL until these matrix results are verified at head.
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      # the lock includes the `artifacts` extra (lxml is needed by test_render_check_svg_diagram, which was once silently skipped) and the `browser` extra
+      - run: python -m pip install pip==26.3
+      - run: pip install --require-hashes -r requirements/ci-lock.txt
+      - run: pip install --no-deps --no-build-isolation -e .
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Mission Control browser tests (${{ matrix.browser }})
+        env:
+          SHABI_MC_WRITE_EVIDENCE: "1"
+        run: |
+          if [ "${{ matrix.browser }}" = "chromium" ]; then T="tests/browser"; else T="tests/browser/test_mission_control_browser.py"; fi
+          pytest $T -v --no-cov -rs --browser-name ${{ matrix.browser }} --junitxml=browser-junit-${{ matrix.browser }}.xml
+      - name: Fail if browser tests failed or were skipped outside the documented list (${{ matrix.browser }})
+        run: python tests/browser/check_evidence.py ${{ matrix.browser }} 25 --junit browser-junit-${{ matrix.browser }}.xml
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: mission-control-browser-evidence-${{ matrix.browser }}
+          path: |
+            docs/release/v0.4.0/evidence/mission-control-browser*.json
+            browser-junit-${{ matrix.browser }}.xml
+            .mc-shots/
+          if-no-files-found: warn
+  optional-pilot-network-checks:
+    # OPTIONAL and MANUAL: runs only on workflow_dispatch, is never a required check, and never replaces or hides the
+    # deterministic jobs above (test, clean-install, browser). Anything it reports is informational pilot evidence;
+    # unmet acceptance stays NOT_VERIFIED in the backlog regardless of this job's result.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: {python-version: "3.12"}
+      - run: python -m pip install pip==26.3
+      - run: pip install --require-hashes -r requirements/ci-lock.txt
+      - run: pip install --no-deps --no-build-isolation -e .
+      - name: Optional pilot - read-only release-gate assessment against the live repository (network via gh)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: shabi release-gate || true
+      - name: Optional pilot - known-vulnerability audit of the lock (pip-audit is installed unpinned in this manual, never-required job only)
+        run: pip install pip-audit && pip-audit --require-hashes -r requirements/ci-lock.txt || true

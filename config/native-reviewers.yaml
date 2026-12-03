@@ -1,0 +1,12 @@
+version: 1
+description: >
+  Pinned INDEPENDENT reviewer keys for native live-session records (src/shabi_platform/native_live.py). A live record reaches VERIFIED only
+  if a reviewer key listed here signed that exact record. The list is EMPTY on purpose: no harness can be VERIFIED until the OWNER pins a
+  reviewer's public key. Adding an entry is an owner decision (compare the key fingerprint out of band); the implementer of a run must
+  never pin their own key. A reviewer whose reviewer_id equals the record's executor_id is rejected as a self-review.
+max_age_days: 90        # a record older than this is stale
+min_commands: 1
+reviewers: []
+# entry shape:
+#   - {key_id: "reviewer-2026-01", reviewer_id: "<handle>", alg: ed25519, public_key: "<base64 of the 32-byte raw public key>",
+#      not_before: "2026-01-01T00:00:00+00:00", expires: "2027-01-01T00:00:00+00:00"}

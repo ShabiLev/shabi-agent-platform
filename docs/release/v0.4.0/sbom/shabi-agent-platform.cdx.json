@@ -1,0 +1,3431 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:fb3ce017-51ff-57d4-91e8-b879476f2220",
+  "version": 1,
+  "metadata": {
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "shabi sbom",
+          "version": "0.4.0rc1",
+          "group": "shabi_platform"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:pypi/shabi-agent-platform",
+      "name": "shabi-agent-platform",
+      "version": "0.4.0rc1",
+      "description": "Central capability platform (private repository; no public license granted)."
+    },
+    "properties": [
+      {
+        "name": "shabi:generated-by",
+        "value": "shabi sbom (shabi_platform.sbom)"
+      },
+      {
+        "name": "shabi:timestamp",
+        "value": "omitted for reproducibility"
+      },
+      {
+        "name": "shabi:source-commit",
+        "value": "770ccccd63dc2d38c0f7b14bae858e860a70e82f"
+      },
+      {
+        "name": "shabi:version-note",
+        "value": "component version is the VERSION file (0.4.0rc1); the v0.4.0 bump is deferred to release (P2-42-01), so this inventory describes the release-candidate tree under the pre-bump version string"
+      },
+      {
+        "name": "shabi:scope-note",
+        "value": "python-dependency components list installed versions for the generating environment; external-capability components are governed candidates, not installed."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/attrs",
+      "name": "attrs",
+      "version": "26.1.0",
+      "purl": "pkg:pypi/attrs@26.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "attrs>=22.2.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/build",
+      "name": "build",
+      "version": "1.3.0",
+      "purl": "pkg:pypi/build@1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "build==1.3.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:dev"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cffi",
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "cffi>=2.0.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT-0"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/charset-normalizer",
+      "name": "charset-normalizer",
+      "version": "3.5.2",
+      "purl": "pkg:pypi/charset-normalizer@3.5.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "charset-normalizer==3.5.2"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:pypi-sha256:charset_normalizer-3.5.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+          "value": "3d31298449090ab8d47b7b1b2a555ff73cac7ed438a08b7ac160980c7ebed649"
+        },
+        {
+          "name": "shabi:pypi-sha256:charset_normalizer-3.5.2-cp312-cp312-win_amd64.whl",
+          "value": "780fbe7cab297b81dad9fb8dc5eb003c0468ffb0d9e5f65068c53a34661a96bc"
+        },
+        {
+          "name": "shabi:pypi-sha256:charset_normalizer-3.5.2-cp313-cp313-win_amd64.whl",
+          "value": "78456a747de8dc58360ffa581f30a002baf5aa28cb262536545e91f113ed7639"
+        },
+        {
+          "name": "shabi:pypi-sha256:charset_normalizer-3.5.2-py3-none-any.whl",
+          "value": "b6b751274acb69d77b3323d6b7dbaa3c7fdfc1eb829b7eb61d262f32e1af9685"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/colorama",
+      "name": "colorama",
+      "version": "0.4.6",
+      "purl": "pkg:pypi/colorama@0.4.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "colorama>=0.4"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD License"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/coverage",
+      "name": "coverage",
+      "version": "7.18.0",
+      "purl": "pkg:pypi/coverage@7.18.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "coverage[toml]>=7.10.6"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/cryptography",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "purl": "pkg:pypi/cryptography@50.0.2",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "cryptography>=44.0.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "Apache-2.0 OR BSD-3-Clause"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "runtime"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/et-xmlfile",
+      "name": "et_xmlfile",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/et-xmlfile@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "et-xmlfile==2.0.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/execnet",
+      "name": "execnet",
+      "version": "2.1.2",
+      "purl": "pkg:pypi/execnet@2.1.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "execnet>=2.1"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/greenlet",
+      "name": "greenlet",
+      "version": "3.5.6",
+      "purl": "pkg:pypi/greenlet@3.5.6",
+      "licenses": [
+        {
+          "expression": "MIT AND PSF-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "greenlet<4.0.0,>=3.1.1"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT AND PSF-2.0"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/iniconfig",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "purl": "pkg:pypi/iniconfig@2.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "iniconfig>=2"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema",
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "jsonschema>=4.23.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "runtime"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/jsonschema-specifications",
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "jsonschema-specifications>=2023.03.6"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/lxml",
+      "name": "lxml",
+      "version": "6.1.3",
+      "purl": "pkg:pypi/lxml@6.1.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "lxml==6.1.3"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "shabi:pypi-sha256:lxml-6.1.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "value": "379f8a75cf6eb7eef0af074b55f49ab73b868388a98de14646abcdfa4564bb11"
+        },
+        {
+          "name": "shabi:pypi-sha256:lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+          "value": "909f4e927bb051f7740d6367285fc60cdcfdaf0258c2dba4ff5ba7eadadc250c"
+        },
+        {
+          "name": "shabi:pypi-sha256:lxml-6.1.3-cp312-cp312-win_amd64.whl",
+          "value": "3e9a00d1c2c30936f7add097c41afc5da6556c580909104aafd382cac92a855c"
+        },
+        {
+          "name": "shabi:pypi-sha256:lxml-6.1.3-cp313-cp313-win_amd64.whl",
+          "value": "e477aca0bc0d19f3b4ae9e4f2a1cfd687c31bf772d78734910658186b40b2477"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/openpyxl",
+      "name": "openpyxl",
+      "version": "3.1.5",
+      "purl": "pkg:pypi/openpyxl@3.1.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "openpyxl==3.1.5"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/packaging",
+      "name": "packaging",
+      "version": "26.4",
+      "purl": "pkg:pypi/packaging@26.4",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-2-Clause"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "packaging>=24"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "Apache-2.0 OR BSD-2-Clause"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow",
+      "name": "pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT-CMU"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "Pillow==13.0.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT-CMU"
+        },
+        {
+          "name": "shabi:pypi-sha256:pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "value": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca"
+        },
+        {
+          "name": "shabi:pypi-sha256:pillow-13.0.0-cp312-cp312-win_amd64.whl",
+          "value": "ff3fe9eb621fbb9db4c4be33ab946f6bac5f98ab50ca8d3260503653656c961b"
+        },
+        {
+          "name": "shabi:pypi-sha256:pillow-13.0.0-cp313-cp313-win_amd64.whl",
+          "value": "9dda0788a9932776a75d8bcc020076edc308ce2508b51f6739a45e3158b3fc42"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts,extra:browser,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/playwright",
+      "name": "playwright",
+      "version": "1.62.0",
+      "purl": "pkg:pypi/playwright@1.62.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "playwright==1.62.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:browser"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pluggy",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "purl": "pkg:pypi/pluggy@1.7.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pluggy<2,>=1.6"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pycparser",
+      "name": "pycparser",
+      "version": "3.12",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pycparser"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyee",
+      "name": "pyee",
+      "version": "13.0.1",
+      "purl": "pkg:pypi/pyee@13.0.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pyee<14,>=13"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pygments",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "purl": "pkg:pypi/pygments@2.21.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pygments>=2.15"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD-2-Clause"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pypdf",
+      "name": "pypdf",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/pypdf@7.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47cca6b24bdcf4c4d65b5f7b8b972535c61710a061261e737688777cfd9a7bfb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pypdf==7.1.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD-3-Clause"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyproject-hooks",
+      "name": "pyproject_hooks",
+      "version": "1.3.3",
+      "purl": "pkg:pypi/pyproject-hooks@1.3.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pyproject_hooks"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest",
+      "name": "pytest",
+      "version": "9.2.0",
+      "purl": "pkg:pypi/pytest@9.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pytest>=8.3.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:dev,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-cov",
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "purl": "pkg:pypi/pytest-cov@7.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pytest-cov>=6.0.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:dev"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pytest-xdist",
+      "name": "pytest-xdist",
+      "version": "3.8.0",
+      "purl": "pkg:pypi/pytest-xdist@3.8.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "pytest-xdist==3.8.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:dev"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-docx",
+      "name": "python-docx",
+      "version": "1.2.0",
+      "purl": "pkg:pypi/python-docx@1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3fd478f3250fbbbfd3b94fe1e985955737c145627498896a8a6bf81f4baf66c7"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "python-docx==1.2.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/python-pptx",
+      "name": "python-pptx",
+      "version": "1.0.2",
+      "purl": "pkg:pypi/python-pptx@1.0.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "160838e0b8565a8b1f67947675886e9fea18aa5e795db7ae531606d68e785cba"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "python-pptx==1.0.2"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "PyYAML>=6.0.2"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "runtime"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/referencing",
+      "name": "referencing",
+      "version": "0.37.0",
+      "purl": "pkg:pypi/referencing@0.37.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "referencing>=0.28.4"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/reportlab",
+      "name": "reportlab",
+      "version": "5.1.0",
+      "purl": "pkg:pypi/reportlab@5.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD License"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "59fdbaec5efe437095ad1d7292ec9a271c8ca2d3ec75e889c6e61400929b90df"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "reportlab==5.1.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD License"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts"
+        }
+      ],
+      "scope": "optional"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/rpds-py",
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "purl": "pkg:pypi/rpds-py@2026.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "rpds-py>=0.25.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/typing-extensions",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "typing-extensions==4.16.0"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "PSF-2.0"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/xlsxwriter",
+      "name": "xlsxwriter",
+      "version": "3.3.1",
+      "purl": "pkg:pypi/xlsxwriter@3.3.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8e2c89e59d733fe59e112317218c64fbbc276d90a8c144ebd6f7fa15e7ab184a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "python-dependency"
+        },
+        {
+          "name": "shabi:declared-spec",
+          "value": "XlsxWriter==3.3.1"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:installed",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-text-source",
+          "value": "BSD-2-Clause"
+        },
+        {
+          "name": "shabi:scope",
+          "value": "extra:artifacts,transitive"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/context7",
+      "name": "context7",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "metadata_only"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/playwright",
+      "name": "playwright",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/skillui",
+      "name": "skillui",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/strix",
+      "name": "strix",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/github",
+      "name": "github",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/python",
+      "name": "python",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "none"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/pytest",
+      "name": "pytest",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "none"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/node",
+      "name": "node",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "none"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/docker",
+      "name": "docker",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/mongosh",
+      "name": "mongosh",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/sqlcmd",
+      "name": "sqlcmd",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/postman",
+      "name": "postman",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/newman",
+      "name": "newman",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/curl",
+      "name": "curl",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/gradle",
+      "name": "gradle",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/adb",
+      "name": "adb",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/codeql",
+      "name": "codeql",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "none"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/sbom",
+      "name": "sbom",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "none"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/supabase",
+      "name": "supabase",
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "NOASSERTION"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "UNKNOWN"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "CORE"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "user_directed"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/codebase-memory",
+      "name": "codebase-memory",
+      "version": "v0.12.1 (PyPI codebase-memory-mcp 0.12.1 also exists)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/DeusData/codebase-memory-mcp"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "PILOT_CANDIDATE"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "a7158ac2f48ca646b4527341b76f930f2aeff87e (tag v0.12.1)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "local"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/serena",
+      "name": "serena",
+      "version": "v2.1.0 (PyPI serena-agent 2.1.0)",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-or-later AND MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/oraios/serena"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "GPL-3.0-or-later AND MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "COPYLEFT-STRONG"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "PILOT_CANDIDATE"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "5e4f5cd173c7ff3eed37ee3f1de6c266b937c5dc (tag v2.1.0)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "local"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/graft",
+      "name": "graft",
+      "version": "Repo tag v0.21.1 (no GitHub Releases); npm @trailhq/trail-code latest 0.30.5. Repo tag and npm version DISAGREE (unexplained).",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/trailhq/Trail-Code"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "375a37e0b6a21d28f12fce2d220d692726bb0730 (tag v0.21.1)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "unknown"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/repomix",
+      "name": "repomix",
+      "version": "v1.19.0 (npm repomix 1.19.0)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/yamadashy/repomix"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "PILOT_CANDIDATE"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "20cc7837e9a72e646c7dbfeeb20dbf7b6f5ea12d (tag v1.19.0)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "local"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/headroom",
+      "name": "headroom",
+      "version": "v0.45.0 (PyPI headroom-ai 0.45.0; npm headroom-ai 0.45.0)",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/headroomlabs-ai/headroom"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "PILOT_CANDIDATE"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "ce0460cfa8598dc939243dbc7aec4b2d35f4e44a (tag v0.45.0)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "local"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/tokview",
+      "name": "tokview",
+      "version": "v0.0.7 (PyPI token-viewer 0.0.7; command `tokview`)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/chopratejas/tokview"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "DEFERRED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "50f891e97f104600a4773ff5f1deb7018cfc0ba9 (tag v0.0.7)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "local"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/litellm",
+      "name": "litellm",
+      "version": "v1.111.0 (PyPI litellm 1.111.0; Rust-core wheels)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/BerriAI/litellm"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "e3370c9d6152cc4407a55e06c101e3c7dd4168ab (tag v1.111.0)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "unknown"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/omniroute",
+      "name": "omniroute",
+      "version": "v3.8.54 (npm omniroute 3.8.54; fork KooshaPari has v3.9.0, not upstream)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/cheaper-inference/OmniRoute"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "1c880c5c95b3f0240d5e4c6c8f0947ec46b5d25e (tag v3.8.54)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "unknown"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/agency-agents",
+      "name": "agency-agents",
+      "version": "No releases or tags; pin by commit 8ae6164602c95ca78828b148b9052460ee426885 (main, 2026-11-09)",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/msitarzewski/agency-agents"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "DEFERRED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "8ae6164602c95ca78828b148b9052460ee426885"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "remote"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/gitnexus",
+      "name": "gitnexus",
+      "version": "v1.6.12 (npm gitnexus 1.6.12)",
+      "licenses": [
+        {
+          "license": {
+            "id": "PolyForm-Noncommercial-1.0.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/abhigyanpatwari/GitNexus"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "PolyForm-Noncommercial-1.0.0"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "noncommercial"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "NONCOMMERCIAL"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "26ddd95685f13d07f3661ef37c7ca1b62d29c409 (tag v1.6.12)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "unknown"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/claude-mem",
+      "name": "claude-mem",
+      "version": "v17.0.2 (npm claude-mem 17.0.2)",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/thedotmack/claude-mem"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "Apache-2.0"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "BLOCKED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "019a36df177c9e952a125d9be4a32e23dd59cbf9 (tag v17.0.2)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "unknown"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/openmontage",
+      "name": "openmontage",
+      "version": "No releases or tags; pin by commit 2e003e65fa99a0f329478a2c1cdcf26bc481933a (main, 2026-11-16)",
+      "licenses": [
+        {
+          "license": {
+            "name": "AGPL-3.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/OpenMontageInc/OpenMontage"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "AGPL-3.0"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "COPYLEFT-STRONG"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "DEFERRED"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "2e003e65fa99a0f329478a2c1cdcf26bc481933a"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "unknown"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    },
+    {
+      "type": "application",
+      "bom-ref": "shabi:external-capability/mcp-inspector",
+      "name": "mcp-inspector",
+      "version": "2.17.0 (npm @modelcontextprotocol/inspector; GitHub release 2.17.0; v2 line, v2-alpha-N tags also exist)",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 AND MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/modelcontextprotocol/inspector"
+        }
+      ],
+      "properties": [
+        {
+          "name": "shabi:kind",
+          "value": "external-capability"
+        },
+        {
+          "name": "shabi:in-active-registry",
+          "value": "true"
+        },
+        {
+          "name": "shabi:license-spdx-recorded",
+          "value": "Apache-2.0 AND MIT"
+        },
+        {
+          "name": "shabi:license-restriction",
+          "value": "none"
+        },
+        {
+          "name": "shabi:license-risk",
+          "value": "PERMISSIVE-LIKELY"
+        },
+        {
+          "name": "shabi:trust-tier",
+          "value": "EXPERIMENTAL"
+        },
+        {
+          "name": "shabi:verification-status",
+          "value": "NOT_VERIFIED"
+        },
+        {
+          "name": "shabi:disposition",
+          "value": "PILOT_CANDIDATE"
+        },
+        {
+          "name": "shabi:commit-sha",
+          "value": "2069a1a4d8c777360621f4c90c04017012bd5fae (commit from git ref lookup of 2.17.0)"
+        },
+        {
+          "name": "shabi:locality",
+          "value": "local"
+        },
+        {
+          "name": "shabi:data-egress",
+          "value": "unknown"
+        }
+      ],
+      "description": "Governed external capability, not an installed dependency of this package; recorded license/provenance/disposition come from tools/*.yaml and the intake records."
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:pypi/shabi-agent-platform",
+      "dependsOn": [
+        "pkg:pypi/cryptography",
+        "pkg:pypi/jsonschema",
+        "pkg:pypi/pyyaml"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/build",
+      "dependsOn": [
+        "pkg:pypi/colorama",
+        "pkg:pypi/packaging",
+        "pkg:pypi/pyproject-hooks"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cffi",
+      "dependsOn": [
+        "pkg:pypi/pycparser"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/cryptography",
+      "dependsOn": [
+        "pkg:pypi/cffi"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jsonschema",
+      "dependsOn": [
+        "pkg:pypi/attrs",
+        "pkg:pypi/jsonschema-specifications",
+        "pkg:pypi/referencing",
+        "pkg:pypi/rpds-py"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/jsonschema-specifications",
+      "dependsOn": [
+        "pkg:pypi/referencing"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/openpyxl",
+      "dependsOn": [
+        "pkg:pypi/et-xmlfile"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/playwright",
+      "dependsOn": [
+        "pkg:pypi/greenlet",
+        "pkg:pypi/pyee"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pyee",
+      "dependsOn": [
+        "pkg:pypi/typing-extensions"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pytest",
+      "dependsOn": [
+        "pkg:pypi/colorama",
+        "pkg:pypi/iniconfig",
+        "pkg:pypi/packaging",
+        "pkg:pypi/pluggy",
+        "pkg:pypi/pygments"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pytest-cov",
+      "dependsOn": [
+        "pkg:pypi/coverage",
+        "pkg:pypi/pluggy",
+        "pkg:pypi/pytest"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/pytest-xdist",
+      "dependsOn": [
+        "pkg:pypi/execnet",
+        "pkg:pypi/pytest"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/python-docx",
+      "dependsOn": [
+        "pkg:pypi/lxml",
+        "pkg:pypi/typing-extensions"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/python-pptx",
+      "dependsOn": [
+        "pkg:pypi/lxml",
+        "pkg:pypi/pillow",
+        "pkg:pypi/typing-extensions",
+        "pkg:pypi/xlsxwriter"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/referencing",
+      "dependsOn": [
+        "pkg:pypi/attrs",
+        "pkg:pypi/rpds-py"
+      ]
+    },
+    {
+      "ref": "pkg:pypi/reportlab",
+      "dependsOn": [
+        "pkg:pypi/charset-normalizer",
+        "pkg:pypi/pillow"
+      ]
+    },
+    {
+      "ref": "shabi:external-capability/context7",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/playwright",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/skillui",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/strix",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/github",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/python",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/pytest",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/node",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/docker",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/mongosh",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/sqlcmd",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/postman",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/newman",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/curl",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/gradle",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/adb",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/codeql",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/sbom",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/supabase",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/codebase-memory",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/serena",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/graft",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/repomix",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/headroom",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/tokview",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/litellm",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/omniroute",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/agency-agents",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/gitnexus",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/claude-mem",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/openmontage",
+      "dependsOn": []
+    },
+    {
+      "ref": "shabi:external-capability/mcp-inspector",
+      "dependsOn": []
+    }
+  ]
+}

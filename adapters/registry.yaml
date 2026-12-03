@@ -1,0 +1,113 @@
+version: 1
+adapters:
+  claude:
+    version: 1
+    label: Claude Code
+    artifact_root: .claude/skills
+    features:
+      skills: NATIVE
+      commands: ADAPTER_BACKED
+      hooks: PARTIAL
+      sessions: PARTIAL
+      checkpoints: INSTRUCTION_BACKED
+      learning: INSTRUCTION_BACKED
+    event_mappings:
+      SessionStart: session.started
+      UserPromptSubmit: turn.started
+      PreToolUse: tool.before
+      PostToolUse: tool.after
+      PostToolUseFailure: tool.failed
+      PreCompact: context.before_compact
+      PostCompact: context.after_compact
+      Stop: turn.completed
+      SessionEnd: session.ended
+    unsupported:
+      - "Hooks: sync never writes .claude/settings.json or any hook script. An opt-in, project-scoped installer and a runtime hook dispatcher exist (docs/ENGINEERING_LAYER.md), but live harness enforcement is NOT verified until a native-session verification record exists."
+    # Harness-specific hook facts consumed by the harness-neutral engineering hook code.
+    hook_contract:
+      settings_path: .claude/settings.json
+      event_name_field: hook_event_name
+      cwd_field: cwd
+      payload_fields: [tool_name, tool_input, tool_response, tool_use_id, prompt, trigger, stop_hook_active, reason, error]
+      tool_events: [PreToolUse, PostToolUse, PostToolUseFailure]
+      blocking_exit_code: 2
+    # Harness-native worktree isolation (spec D4). Shabi prefers the native mechanism ONLY when status is VERIFIED with a
+    # recorded evidence reference; otherwise its own WorktreeManager is used. Nothing here is verified yet.
+    native_worktree:
+      status: NOT_VERIFIED
+      evidence: null
+      note: "No native-session verification of this harness's worktree isolation exists in this repository; Shabi's own worktree manager is used."
+  codex:
+    version: 1
+    label: Codex
+    artifact_root: .codex/skills
+    features:
+      skills: NATIVE
+      commands: ADAPTER_BACKED
+      hooks: PARTIAL
+      sessions: PARTIAL
+      checkpoints: INSTRUCTION_BACKED
+      learning: INSTRUCTION_BACKED
+    event_mappings:
+      SessionStart: session.started
+      UserPromptSubmit: turn.started
+      PreToolUse: tool.before
+      PostToolUse: tool.after
+      PreCompact: context.before_compact
+      PostCompact: context.after_compact
+      Stop: turn.completed
+      SessionEnd: session.ended
+    unsupported:
+      - Hook availability depends on the installed Codex version and project trust.
+      - "Hooks are a validated event-mapping contract only: sync never writes Codex hook configuration or scripts, and no dispatcher yet turns a real Codex hook invocation into a RuntimeEvent. Wire hooks manually via shabi_platform.runtime.events.record_event."
+    native_worktree:
+      status: NOT_VERIFIED
+      evidence: null
+      note: "No native-session verification of this harness's worktree isolation exists; Shabi's own worktree manager is used."
+  gemini:
+    version: 1
+    label: Gemini CLI
+    artifact_root: .gemini/skills
+    features:
+      skills: NATIVE
+      commands: ADAPTER_BACKED
+      hooks: PARTIAL
+      sessions: PARTIAL
+      checkpoints: INSTRUCTION_BACKED
+      learning: INSTRUCTION_BACKED
+    event_mappings:
+      SessionStart: session.started
+      BeforeAgent: turn.started
+      BeforeTool: tool.before
+      AfterTool: tool.after
+      PreCompress: context.before_compact
+      AfterAgent: turn.completed
+      SessionEnd: session.ended
+    unsupported:
+      - "Source: google-gemini/gemini-cli documentation read on 2026-12-01 (licence Apache-2.0). Nothing here was run against an installed Gemini CLI: it was not installed on the development host."
+      - "Hooks are a validated event-mapping contract only: sync never writes .gemini/settings.json or any hook script, and no dispatcher turns a real Gemini hook invocation into a RuntimeEvent. Gemini hook failures other than exit code 2 are fail-open."
+      - "The SKILL.md frontmatter schema was not confirmed in the official docs read; the generated skills use name and description only. Verify with `gemini skills list` after an authorized live run."
+      - "Headless authentication needs GEMINI_API_KEY, Vertex or a Code Assist licence: Google ended free-tier consumer Google-login access to Gemini CLI on 2026-06-18."
+    native_worktree:
+      status: NOT_VERIFIED
+      evidence: null
+      note: "No native-session verification of this harness's worktree isolation exists; Shabi's own worktree manager is used."
+  generic:
+    version: 1
+    label: Generic export
+    export_only: true
+    artifact_root: .shabi/adapters/generic
+    features:
+      skills: REFERENCE_ONLY
+      commands: ADAPTER_BACKED
+      hooks: UNSUPPORTED
+      sessions: UNSUPPORTED
+      checkpoints: INSTRUCTION_BACKED
+      learning: INSTRUCTION_BACKED
+    event_mappings: {}
+    unsupported:
+      - No lifecycle hook protocol is assumed for an unknown harness.
+    native_worktree:
+      status: UNSUPPORTED
+      evidence: null
+      note: "A generic export has no native worktree mechanism; Shabi's own worktree manager is used."

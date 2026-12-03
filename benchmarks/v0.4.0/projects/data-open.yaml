@@ -1,0 +1,29 @@
+schemaVersion: 3
+project:
+  name: fixture-data
+  type:
+  - data
+platform:
+  version: 0.4.0rc1
+technology:
+  backend:
+  - python
+  database:
+  - mongodb
+  - sqlserver
+tools:
+  context7: true
+  mongosh: true
+  sqlcmd: true
+  pytest: true
+data:
+  classification: PUBLIC
+  external_egress: true
+tool_policy:
+  profile: private
+  allowed_trust_tiers:
+  - CORE
+  - VERIFIED
+  allow_external_egress: true
+  allow_write: false
+  denied_tools: []

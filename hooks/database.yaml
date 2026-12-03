@@ -1,0 +1,23 @@
+rules:
+  - id: require-approval-for-production-destructive-write
+    event: before_database_write
+    when:
+      environment: {equals: production}
+      operation: {in: [DELETE, DROP, TRUNCATE]}
+    action: REQUIRE_APPROVAL
+    message: "Production DELETE/DROP/TRUNCATE requires explicit authorization plus a preview, backup, and rollback plan (see the data-safety policy)."
+  - id: deny-production-update-without-preview
+    event: before_database_write
+    when:
+      environment: {equals: production}
+      operation: {equals: UPDATE}
+      preview_run: {truthy: false}
+    action: DENY
+    message: "Production UPDATE without a preceding SELECT preview of the affected rows is blocked."
+  - id: require-approval-for-production-write-without-rollback-plan
+    event: before_database_write
+    when:
+      environment: {equals: production}
+      rollback_plan_present: {truthy: false}
+    action: REQUIRE_APPROVAL
+    message: "Production write has no documented rollback plan; get explicit authorization before proceeding."

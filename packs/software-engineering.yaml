@@ -1,0 +1,90 @@
+id: software-engineering
+version: 0.1.0
+summary: Composes engineering agents, skills and workflows for features, bug fixes, API contracts and mobile work, with requirements, test-first and independent code-review playbooks.
+maturity: DRAFT
+dependencies: []
+optional_packs: []
+optional_tools:
+- github
+- python
+- pytest
+- node
+- gradle
+- context7
+install:
+  default_profiles:
+  - standard
+  default_enabled: false
+triggers:
+  tags:
+  - software-engineering
+  - feature
+  - bug-fix
+  - backend
+  - frontend
+  - api
+  - mobile
+  - refactoring
+agents:
+- backend
+- frontend
+- solution-architect
+- android-mobile
+- technical-documentation
+- product
+- senior-qa
+skills:
+- task-decomposition
+- solution-architecture-design
+- backend-development
+- frontend-development
+- android-development
+- technical-debt-review
+- root-cause-analysis
+- contract-testing
+- test-design
+- risk-analysis
+- current-documentation
+- requirements-elicitation
+- test-driven-development
+- safe-refactoring
+- code-review-practice
+workflows:
+- feature
+- bug-fix
+- api-contract-change
+- mobile-feature
+- requirements-to-tdd
+gaps: []
+risks:
+- Pack is a composition, not new engineering capability
+- Code changes remain subject to workflow gates and independent QA
+- Structural validation only; no domain-expert review or live execution evidence
+permissions:
+  write_access: propose-only
+  auto_publish: false
+  auto_send: false
+  financial_transactions: false
+  requires_explicit_approval_for:
+  - external side effects
+  authorized_targets_only: true
+representative_workflow:
+  workflow: requirements-to-tdd
+source_evidence:
+  origin: in-repo composition of existing agents, skills and workflows
+  license: unknown
+  verified: false
+  notes: Composed from existing in-repo capabilities; no upstream content copied. No claim of domain expertise beyond the referenced existing capabilities.
+examples:
+- 'Select this pack for tasks tagged: software-engineering, feature, bug-fix.'
+tests:
+- tests/test_packs.py
+- tests/test_pack_functional.py
+- tests/test_pack_exercise.py
+functional_evidence:
+  path: docs/release/v0.4.0/evidence/packs/software-engineering.json
+  command: shabi packs exercise software-engineering
+expert_review:
+  status: PENDING_EXPERT_REVIEW
+  required_reviewer_qualification: Senior software engineer or engineering manager with production TDD and code-review experience, independent of the pack author
+  tracking: docs/release/v0.4.0/BLOCKED_EXTERNAL.md#b5

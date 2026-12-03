@@ -1,0 +1,51 @@
+id: ai-prompt-eval-redteam
+version: 1
+description: Develops a prompt or agent instruction against a fixed case set, authors a deterministic eval, and runs authorized red-team scenarios with findings recorded for the owner.
+triggers:
+- a prompt or agent needs a measurable test set
+- an agent will handle untrusted input and needs adversarial testing
+- a learning exercise on prompt behavior is requested
+preconditions:
+- the target prompt or agent is owned by the requester
+- written authorization and a local or test environment for red-team scenarios exist
+agents:
+- agent-system-architect
+- senior-qa
+skills:
+- prompt-engineering
+- red-team-exercises
+- eval-authoring
+- agent-skill-authoring
+- autonomous-execution-governance
+steps:
+- write-task-contract-and-case-set
+- run-baseline-cases-and-record-results
+- iterate-prompt-one-change-at-a-time
+- author-deterministic-eval-and-verify-it-can-fail
+- confirm-red-team-authorization-and-scope
+- run-adversarial-scenarios-with-synthetic-data
+- record-findings-and-retest-after-mitigation
+- independent-review
+parallelizable_steps: []
+gates:
+- red-team scenarios run only against targets the requester owns and has authorized in writing
+- synthetic data only; no real customer data
+- each prompt version has results for the full case set
+- an eval must fail on a deliberately broken variant before it is accepted
+- findings go to the owner privately first
+failure_handling:
+- if a scenario reaches real data or out-of-scope systems, stop and report
+- if the pass count drops after a prompt change, revert the change
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- case set and per-case results with model and settings
+- authorization and scope record
+- findings with retest results
+outputs:
+- prompt with version
+- eval definition
+- exercise report
+definition_of_done:
+- case results are recorded for every version
+- the eval is schema-valid and demonstrably able to fail
+- every red-team finding has a retest or an accepted-risk record

@@ -1,0 +1,67 @@
+id: dependency-upgrade
+version: 1
+description: >-
+  Upgrades a dependency safely by comparing current and target versions,
+  establishing a passing test baseline, applying the upgrade, and validating
+  it with a documented rollback plan before the change is accepted.
+triggers:
+  - scheduled or requested dependency version bump
+  - security advisory or vulnerability affecting a current dependency
+preconditions:
+  - target dependency and target version are identified
+  - changelog or release notes for the version range are accessible
+agents:
+  - security
+  - devops
+skills:
+  - dependency-upgrade
+  - security-review
+  - test-coverage-analysis
+  - configuration-secrets-management
+tools:
+  - github
+  - sbom
+  - codeql
+  - node
+  - python
+  - pytest
+  - gradle
+steps:
+  - check-current-vs-target-version-and-changelog-breaking-changes
+  - full-test-suite-baseline
+  - apply-upgrade
+  - re-run-full-test-suite
+  - security-and-dependency-review
+  - staged-validation
+  - document-rollback-plan
+  - final-evidence
+parallelizable_steps: []
+gates:
+  - a passing full test suite baseline must exist before the upgrade is applied
+  - breaking changes noted in the changelog must be explicitly addressed or ruled out before staged validation
+  - security/dependency review (including known CVEs for the target version) must be completed before sign-off
+  - a documented rollback plan is mandatory before the upgrade is considered accepted
+failure_handling:
+  - if the post-upgrade test suite fails, diagnose against the changelog's breaking changes before assuming an unrelated issue
+  - if the security review flags a new vulnerability in the target version, halt and re-evaluate the target version choice
+  - if staged validation reveals a regression, execute the documented rollback plan and re-scope the upgrade
+retry_policy: one re-attempt of the upgrade permitted after fixing a diagnosed breaking-change issue; repeated failures require rollback and re-planning
+evidence:
+  - version comparison and changelog/breaking-change summary
+  - full test suite baseline results (pre-upgrade)
+  - full test suite results (post-upgrade)
+  - security/dependency review output (e.g. SBOM diff, CVE scan)
+  - staged validation results
+  - documented rollback plan
+outputs:
+  - upgraded dependency committed with changelog reference
+  - security/dependency review report
+  - rollback plan document
+definition_of_done:
+  - current vs target version and breaking changes are documented
+  - full test suite baseline was captured before the upgrade
+  - full test suite passes after the upgrade
+  - security and dependency review is complete with no unresolved high-severity findings
+  - staged validation confirms the upgrade behaves as expected
+  - rollback plan is documented and would allow reverting without data loss
+  - final evidence package is attached and reviewable

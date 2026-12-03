@@ -1,0 +1,58 @@
+id: security-review
+version: 1
+description: "Performs a scoped security review covering dependency/secret scanning, static analysis, SBOM, and manual review of auth and data exposure, blocking on unresolved critical findings."
+triggers:
+  - "a change touches authentication, authorization, input handling, secrets, or externally-facing surfaces"
+  - "a scheduled or pre-release security review is requested"
+preconditions:
+  - "the review scope and authorized targets are explicitly confirmed before any scan is run"
+  - "scanning tools (CodeQL, SBOM generator) are available in the target environment, or their absence is noted"
+agents:
+  - security
+  - senior-qa
+skills:
+  - security-review
+  - risk-analysis
+  - configuration-secrets-management
+  - test-evidence-collection
+tools:
+  - codeql
+  - sbom
+  - github
+steps:
+  - scope-confirmation-authorized-targets-only
+  - dependency-and-secret-scan
+  - sast-codeql-scan-if-available
+  - sbom-generation-if-available
+  - manual-review-of-auth-authz-input-validation-data-exposure
+  - finding-validation-with-severity
+  - exception-documentation-for-accepted-risk
+  - final-evidence
+parallelizable_steps:
+  - ["dependency-and-secret-scan", "sast-codeql-scan-if-available", "sbom-generation-if-available"]
+gates:
+  - "review scope and authorized targets must be confirmed before any scan or manual review begins"
+  - "critical confirmed findings block release unless a documented, approved exception exists"
+  - "every finding must be validated (not just tool-reported) and assigned a severity before it is closed or excepted"
+failure_handling:
+  - "if a scanning tool is unavailable, note the gap explicitly and rely on manual review for that area rather than skipping it silently"
+  - "if a critical finding cannot be remediated before release, require an explicit, approved, documented exception or block release"
+retry_policy: "re-scan after each remediation until no unresolved critical or high findings remain, or an exception is documented"
+evidence:
+  - "dependency and secret scan results"
+  - "CodeQL/SAST findings, if run"
+  - "generated SBOM, if run"
+  - "manual review notes on auth/authz/input-validation/data-exposure"
+  - "finding list with validated severities"
+  - "exception documentation for any accepted risk"
+outputs:
+  - "security review report"
+  - "SBOM artifact, if generated"
+  - "exception log for accepted risks"
+definition_of_done:
+  - "review scope and authorized targets were confirmed before scanning began"
+  - "dependency and secret scans were run and results reviewed"
+  - "CodeQL/SAST and SBOM were run where available, or their absence was explicitly noted"
+  - "manual review of auth, authz, input validation, and data exposure was completed"
+  - "every finding was validated and assigned a severity"
+  - "no unresolved critical finding remains without a documented, approved exception"

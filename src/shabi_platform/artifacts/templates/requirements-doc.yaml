@@ -1,0 +1,28 @@
+id: requirements-doc
+version: 1
+title: Requirements document
+description: Requirements specification with acceptance criteria, scope boundaries
+  and open questions.
+kind: requirements-doc
+formats:
+- docx
+- pdf
+- md
+- html
+languages:
+- en
+- he
+input: blocks
+required_sections:
+  en:
+  - Overview
+  - Requirements
+  - Acceptance Criteria
+  - Out of Scope
+  - Open Questions
+  he:
+  - סקירה
+  - דרישות
+  - קריטריוני קבלה
+  - מחוץ להיקף
+  - שאלות פתוחות

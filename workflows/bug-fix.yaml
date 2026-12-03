@@ -1,0 +1,76 @@
+id: bug-fix
+version: 2
+description: >
+  Root-cause-driven bug fix workflow that reproduces the defect, gathers evidence,
+  identifies the actual cause (not just the symptom), fixes it, and independently
+  verifies the fix through targeted and broader regression testing.
+triggers:
+  - "A defect, incorrect behavior, or failing test is reported"
+  - "A user or QA process observes behavior that does not match the specification"
+preconditions:
+  - "The reported symptom can be reproduced or its evidence (logs, steps, data) is available"
+agents:
+  - shabi-conductor
+  - backend
+  - frontend
+  - senior-qa
+  - dba
+  - mongodb
+  - sql
+skills:
+  - root-cause-analysis
+  - risk-analysis
+  - test-design
+  - regression-analysis
+  - negative-testing
+  - boundary-testing
+tools:
+  - github
+  - playwright
+  - pytest
+  - python
+  - sqlcmd
+  - mongosh
+steps:
+  - reproduce
+  - collect-evidence
+  - root-cause-analysis
+  - impact-analysis
+  - fix
+  - targeted-regression-tests
+  - broader-regression-tests
+  - independent-verification
+  - final-evidence
+parallelizable_steps:
+  - ["targeted-regression-tests", "broader-regression-tests"]
+gates:
+  - root-cause-confirmed
+  - targeted-regression
+  - broader-regression
+  - independent-qa
+failure_handling:
+  - "A fix is never accepted without a documented root cause; a symptom patch (e.g. suppressing an error, adding a null check with no explanation of why the null occurred) is rejected and sent back to root-cause-analysis"
+  - "If reproduction fails, do not proceed to root-cause-analysis on assumption; gather more evidence (logs, data snapshots, reproduction steps) until the defect can be reproduced or conclusively explained"
+  - "If targeted or broader regression tests fail after the fix, return to root-cause-analysis; the initial root cause hypothesis may be incomplete"
+  - "If independent verification finds the original symptom still present or a new regression introduced, the fix is rejected and returned to the fix step"
+retry_policy: "Re-run reproduction and root-cause-analysis with additional evidence after any failed verification; escalate to incident-root-cause-investigator if two root-cause attempts fail to explain all observed symptoms."
+evidence:
+  - reproduction-log
+  - root-cause-report
+  - impact-analysis-report
+  - targeted-regression-result
+  - broader-regression-result
+  - qa-verification-report
+outputs:
+  - "Confirmed root cause statement, distinguished from the observed symptom"
+  - "Fix addressing the root cause"
+  - "Targeted and broader regression test results"
+  - "Independent QA verification report"
+definition_of_done:
+  - "Defect is reproduced (or evidence conclusively explains it without reproduction)"
+  - "Root cause is identified and documented, explicitly distinct from the symptom; no fix is merged that only patches the symptom"
+  - "Impact analysis identifies other affected areas sharing the same root cause"
+  - "Targeted regression tests confirm the specific defect is resolved"
+  - "Broader regression tests confirm no existing functionality was broken by the fix"
+  - "Independent QA (senior-qa) has verified the fix and produced a verification report"
+  - "Final evidence package assembled and attached to the change"

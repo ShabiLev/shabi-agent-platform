@@ -1,0 +1,55 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: serena
+type:
+- mcp
+purpose:
+- symbol-search
+- find-references
+- semantic-navigation
+detect:
+  commands:
+  - serena
+platform_required: false
+relevance:
+  tool_ids:
+  - serena
+installation:
+  provider: uv
+risk:
+  level: high
+permissions:
+  filesystem: scoped
+  network: none
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: EXPERIMENTAL
+  maturity: 'candidate: pending intake (intended pilot)'
+  capability: codebase-intelligence
+  license:
+    spdx: GPL-3.0-or-later AND MIT
+    restriction: none
+  source_repository: https://github.com/oraios/serena
+  version_policy: unknown
+  tested_version: null
+  locality: local
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities:
+  - find_symbol
+  - find_referencing_symbols
+  write_capabilities:
+  - replace_symbol_body
+  - insert_after_symbol
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  task_tags:
+  - codebase-investigation
+  - symbol-navigation
+  prefer_when_tags:
+  - symbol-navigation
+  selection_priority: 20

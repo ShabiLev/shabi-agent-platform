@@ -1,0 +1,57 @@
+id: documentation-kt
+version: 1
+description: >-
+  Produces a knowledge-transfer document by gathering historical and current
+  sources, drafting with clearly separated fact and assumption sections, and
+  verifying accuracy before handoff, with RTL/Hebrew formatting when relevant.
+triggers:
+  - request for a knowledge-transfer or handoff document
+  - onboarding of a new contributor or agent needing system context
+  - request to document architecture, decisions, or release history
+preconditions:
+  - the scope of the knowledge transfer (system, module, or process) is defined
+  - access to git history, architecture docs, and issue/decision records is available
+agents:
+  - technical-documentation
+  - knowledge-architect
+skills:
+  - knowledge-ingestion-graph
+  - knowledge-transfer
+  - documentation-accuracy-review
+  - accessibility-rtl-review
+tools:
+  - github
+steps:
+  - define-scope-and-target-audience
+  - gather-sources-git-history-architecture-decisions-issues-release-history
+  - draft-with-verified-facts-historical-facts-assumptions-recommendations-unknowns-sections
+  - accuracy-review-run-documented-commands-check-paths-and-versions
+  - rtl-hebrew-formatting-pass-if-relevant
+  - independent-review
+  - final-evidence
+parallelizable_steps: []
+gates:
+  - the document must clearly separate verified-facts, historical-facts, assumptions, recommendations, and unknowns into distinct sections
+  - every documented command, path, or version reference must be independently re-run or re-checked before sign-off
+  - unknowns must be listed explicitly rather than omitted or guessed at
+  - RTL/Hebrew formatting review is mandatory whenever the document targets Hebrew-speaking readers or contains Hebrew content
+failure_handling:
+  - if a documented command or path fails when re-run, correct the document and re-verify rather than leaving it as-is
+  - if sources conflict (e.g. git history vs. stated decisions), record the conflict under unknowns rather than silently picking one
+  - if RTL formatting review finds direction or alignment issues, fix and re-review before final evidence
+retry_policy: re-run the accuracy review after each correction; no arbitrary retry cap since verification is deterministic
+evidence:
+  - source list (git history range, architecture docs, decision records, issues, release notes reviewed)
+  - draft document with the five required sections present
+  - accuracy review log showing each checked command/path/version and its result
+  - RTL/Hebrew formatting review notes, when applicable
+outputs:
+  - finished knowledge-transfer document
+  - accuracy review log
+definition_of_done:
+  - document contains clearly separated verified-facts, historical-facts, assumptions, recommendations, and unknowns sections
+  - every command, path, and version cited in the document has been re-checked and confirmed accurate
+  - unknowns and open questions are explicitly listed, not omitted
+  - RTL/Hebrew formatting pass is complete for any Hebrew-facing content
+  - an independent reviewer has read the document and confirmed it is usable for handoff
+  - final evidence package is attached and reviewable

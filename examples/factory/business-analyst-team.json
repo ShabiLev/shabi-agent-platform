@@ -1,0 +1,5 @@
+{
+  "name": "business-analyst-team",
+  "generator": "factory-author",
+  "requirement": "Create a business analyst team that clarifies stakeholder requirements, analyzes data read-only for KPIs and produces a validated report whose numbers are independently reconciled."
+}

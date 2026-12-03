@@ -1,0 +1,60 @@
+id: artifact-production
+version: 1
+description: Produces a typed document, workbook, deck, dashboard or diagram as a real file with provenance, validates its structure and content with independent checks, renders HTML/SVG in a real browser, and states which checks could not be run.
+triggers:
+- a report, requirements or architecture document, deck, workbook, dashboard, diagram or mind map must be delivered as a file
+- an existing DOCX, XLSX, PPTX, PDF, HTML or Markdown file must be validated before it is shared
+- Hebrew RTL deliverables need direction and layout attributes verified
+preconditions:
+- the content, audience, language and confidentiality constraints are stated
+- an approved output directory exists and no confidential content will be sent to an external service
+- the optional artifacts extra (and browser extra for render checks) are installed, or the missing capability is reported as NOT_AVAILABLE
+agents:
+- technical-documentation
+- ui-ux
+- accessibility-i18n-rtl
+skills:
+- artifact-production
+- documentation-accuracy-review
+- accessibility-rtl-review
+- visual-quality-review
+- browser-verification
+tools:
+- playwright
+steps:
+- select-kind-and-template-and-write-the-spec
+- confirm-output-root-and-no-overwrite
+- generate-the-artifact-file
+- validate-structure-text-citations-and-formulas
+- verify-rtl-and-accessibility-attributes
+- render-check-html-or-svg-in-real-chromium
+- record-not-verified-checks-for-office-pdf-and-media
+- verify-checksum-and-provenance-sidecar
+- independent-review-of-the-actual-file
+- final-evidence
+parallelizable_steps: []
+gates:
+- the output file exists, re-opens with an independent library call and its checksum matches the provenance sidecar
+- no placeholder, missing required text or unresolved citation remains
+- untrusted HTML is sanitized and contains no scripts, handlers, javascript URLs or external resources
+- spreadsheet formulas are recomputed, hostile cells are neutralized, and totals, duplicates, types and rounding match the expectation
+- Hebrew deliverables carry RTL attributes
+- visual rendering is claimed only for HTML or SVG that passed a real browser render check; every other format is reported NOT_VERIFIED
+- generated images or video are never claimed unless a valid media file exists
+failure_handling:
+- if a library or font is missing report NOT_AVAILABLE and write nothing
+- if validation fails fix the spec and regenerate with an explicit overwrite; do not edit the produced file by hand
+- if the output path is rejected choose a relative name inside the approved root
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- command lines with exit codes
+- artifact file paths with sha256 and provenance sidecars
+- validation report with PASS, FAIL and NOT_VERIFIED checks
+- render-check evidence with hashed screenshots for HTML or SVG
+outputs:
+- artifact files
+- validation and render-check reports
+definition_of_done:
+- every delivered file exists on disk, validates, and has a matching checksum
+- every NOT_VERIFIED check is listed in the handover
+- an independent review of the actual generated file is recorded

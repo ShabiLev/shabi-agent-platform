@@ -1,0 +1,76 @@
+schemaVersion: 2
+project:
+  name: Android Message Reader
+  type: [mobile, android]
+  description: >
+    Android app that reads incoming notifications (WhatsApp, SMS, Outlook)
+    aloud via text-to-speech, with Bluetooth headset support and Hebrew/English
+    bilingual RTL-aware UI.
+repository:
+  url: "https://example.local/android-message-reader.git"
+  localPath: "C:/projects/android-message-reader"
+  defaultBranch: main
+platform:
+  version: "0.4.0rc1"
+languages:
+  code: [kotlin]
+  ui: [he, en]
+  documentation: [en]
+directionality:
+  rtl: true
+  ltr: true
+technology:
+  mobile: [android, kotlin, "jetpack-compose"]
+capabilities:
+  mobile_android: true
+  voice_tts_stt: true
+  bluetooth: true
+  rtl_hebrew: true
+  browser_testing: false
+  security_testing: false
+  database_sqlserver: false
+  database_mongodb: false
+tools:
+  adb: true
+  gradle: true
+  context7: true
+  playwright: false
+  skillui: false
+  strix: false
+  github: false
+environments:
+  dev:
+    description: Debug builds on emulator and physical test devices
+  staging:
+    description: Internal test track (Play Console closed testing)
+  prod:
+    description: Play Store production track
+security:
+  permissions_reviewed: true
+  notification_access_scope: read_only
+  microphone_use: speech_recognition_only
+quality:
+  unit_tests: required
+  integration_tests: optional
+  e2e_tests: required
+  browser_verification: false
+  security_scan: optional
+  independent_qa: required
+release:
+  version_update: required
+  changelog: required
+  pull_request: required
+  ci_green: required
+  post_release_verification: required
+flowproof:
+  enabled: false
+project_conventions:
+  notification_listener_service: NotificationListenerService
+  tts_engine: android.speech.tts.TextToSpeech
+  locale_resource_dirs: ["values", "values-he"]
+known_risks:
+  - Notification access and microphone permissions require careful Play Store privacy disclosure.
+  - Bluetooth headset routing behavior varies across OEM devices and Android versions.
+  - Locked-screen and background/foreground service behavior differs by Android version.
+owners:
+  - owner@example.com

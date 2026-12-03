@@ -1,0 +1,136 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: database
+  description: Analyze database behavior with type, correctness, safety, and performance evidence.
+  implementation_type: data-command
+  syntax: /command <query-or-subject> [--tenant value] [--format report]
+  arguments: {subject: required, flags: [project, repo, tenant, env, from, to, format, depth, scope, output]}
+  when_to_use: [When querying, reviewing, reporting, reconciling, or tuning MongoDB or SQL Server data.]
+  when_not_to_use: [When database schema and source relationships have not been inspected and cannot be provided.]
+  prompt_template: "Analyze {subject} as a database task. Verify data types and relationships, preserve typed filtering and sorting, assess correctness, null/missing behavior, duplication, tenancy, performance and safe execution. Provide validation queries and {format}; do not fabricate results."
+  capabilities: {agents: [dba, senior-qa], skills: [database-change-review, data-integrity-testing], tools: [], workflow: database-change}
+  expected_output: [A safe query or review with assumptions, validation evidence, performance risks, and rollback guidance where relevant.]
+  guardrails: [Never guess relationships, execute destructive production changes, or expose credentials or production data.]
+  examples: [/mongo-audit tenant collections]
+  related_commands: [mongo, sql-check]
+  output_formats: [report, markdown, table, code, json, yaml]
+  tags: [database, data, validation]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: mongo
+    description: Select the appropriate MongoDB analysis or query workflow.
+    capabilities: {agents: [mongodb, dba], skills: [mongodb-reporting, data-integrity-testing], tools: [mongosh], workflow: database-change}
+    examples: [/mongo inspect tenant data]
+    related_commands: [mongo-query, mongo-schema, mongo-audit]
+  - <<: *defaults
+    name: mongo-query
+    description: Create or review a typed, selective MongoDB query with safe projection.
+    capabilities: {agents: [mongodb], skills: [mongodb-reporting], tools: [mongosh], workflow: database-change}
+    examples: [/mongo-query recent park actions --tenant demo]
+    related_commands: [mongo-aggregate, mongo-index, mongo-performance]
+  - <<: *defaults
+    name: mongo-aggregate
+    description: Design or review an aggregation pipeline with early selective matching.
+    capabilities: {agents: [mongodb], skills: [mongodb-reporting, mongo-data-pipeline], tools: [mongosh], workflow: database-change}
+    examples: [/mongo-aggregate payments by tenant]
+    related_commands: [mongo-query, mongo-performance, mongo-schema]
+  - <<: *defaults
+    name: mongo-schema
+    description: Inspect observed BSON field shapes, optionality, and type variation.
+    capabilities: {agents: [mongodb, data-quality-reconciliation], skills: [mongodb-reporting, data-integrity-testing], tools: [mongosh], workflow: database-change}
+    examples: [/mongo-schema park-actions]
+    related_commands: [mongo-audit, mongo-distinct, mongo-query]
+  - <<: *defaults
+    name: mongo-audit
+    description: Audit multi-tenant MongoDB structure, provenance, quality, and query safety.
+    capabilities: {agents: [mongodb, data-quality-reconciliation, senior-qa], skills: [mongodb-reporting, data-integrity-testing, mongo-data-pipeline], tools: [mongosh], workflow: data-export-reconciliation}
+    examples: [/mongo-audit all tenant collections]
+    related_commands: [mongo-schema, mongo-performance, mongo-index]
+  - <<: *defaults
+    name: mongo-performance
+    description: Assess query shape, cardinality, scan bounds, projections, and explain evidence.
+    capabilities: {agents: [mongodb, performance-observability], skills: [mongodb-reporting, performance-reliability-engineering], tools: [mongosh], workflow: performance-investigation}
+    examples: [/mongo-performance park-actions aggregation]
+    related_commands: [mongo-index, mongo-query, performance-test]
+  - <<: *defaults
+    name: mongo-index
+    description: Recommend MongoDB indexes from verified query patterns and selectivity evidence.
+    capabilities: {agents: [mongodb, dba], skills: [mongodb-reporting, database-change-review], tools: [mongosh], workflow: database-change}
+    examples: [/mongo-index transactions query]
+    related_commands: [mongo-performance, mongo-query, mongo-audit]
+  - <<: *defaults
+    name: mongo-count
+    description: Define exact MongoDB count semantics and validate filters and duplicate risks.
+    capabilities: {agents: [mongodb, data-quality-reconciliation], skills: [mongodb-reporting, data-integrity-testing], tools: [mongosh], workflow: database-change}
+    examples: [/mongo-count active EVSEs]
+    related_commands: [mongo-distinct, mongo-query, sql-compare]
+  - <<: *defaults
+    name: mongo-distinct
+    description: Inspect distinct values with type, missing-field, cardinality, and tenant context.
+    capabilities: {agents: [mongodb, data-quality-reconciliation], skills: [mongodb-reporting, data-integrity-testing], tools: [mongosh], workflow: database-change}
+    examples: [/mongo-distinct park-actions type]
+    related_commands: [mongo-count, mongo-schema, mongo-query]
+  - <<: *defaults
+    name: mongo-export
+    description: Design a bounded privacy-safe MongoDB export with reconciliation evidence.
+    capabilities: {agents: [python-data-engineer, data-quality-reconciliation, mongodb], skills: [mongo-data-pipeline, python-data-engineering, data-integrity-testing], tools: [mongosh, python], workflow: data-export-reconciliation}
+    examples: [/mongo-export tenant transactions --format table]
+    related_commands: [mongo-query, sql-compare, test-data]
+  - <<: *defaults
+    name: sql
+    description: Select the appropriate SQL Server query, report, or validation workflow.
+    capabilities: {agents: [sql, dba], skills: [sql-server-reporting, database-change-review], tools: [sqlcmd], workflow: database-change}
+    examples: [/sql monthly revenue report]
+    related_commands: [sql-check, sql-report, sql-validation]
+  - <<: *defaults
+    name: sql-check
+    description: Review T-SQL correctness, dates, joins, duplicates, nulls, aggregation, safety, and performance.
+    capabilities: {agents: [sql, dba, senior-qa], skills: [sql-server-reporting, database-change-review, data-integrity-testing], tools: [sqlcmd], workflow: database-change}
+    prompt_template: "Review the T-SQL in {subject}. Check correctness, half-open date ranges, data types, JOIN cardinality and duplication, NULL presentation, aggregation denominators, divide-by-zero, injection risk, index use, and Metabase compatibility when relevant. Preserve native types until presentation. Return corrected code plus evidence and {format}; do not execute writes without explicit authorization."
+    examples: [/sql-check monthly KPI query]
+    related_commands: [sql-fix, sql-explain, sql-validation]
+  - <<: *defaults
+    name: sql-fix
+    description: Produce the smallest safe T-SQL correction after evidence establishes a defect.
+    capabilities: {agents: [sql, dba], skills: [sql-server-reporting, database-change-review], tools: [sqlcmd], workflow: database-change}
+    examples: [/sql-fix duplicate totals query]
+    related_commands: [sql-check, sql-validation, rootcause]
+  - <<: *defaults
+    name: sql-explain
+    description: Explain T-SQL logic, cardinality, filters, calculations, and operational risks.
+    capabilities: {agents: [sql], skills: [sql-server-reporting], tools: [], workflow: database-change}
+    examples: [/sql-explain stored procedure output]
+    related_commands: [sql-check, sql-report, curl-explain]
+  - <<: *defaults
+    name: sql-optimize
+    description: Tune T-SQL using plans, cardinality, sargability, indexes, and measured evidence.
+    capabilities: {agents: [sql, dba, performance-observability], skills: [sql-server-reporting, performance-reliability-engineering], tools: [sqlcmd], workflow: performance-investigation}
+    examples: [/sql-optimize slow tenant report]
+    related_commands: [sql-check, sql-validation, performance-test]
+  - <<: *defaults
+    name: sql-report
+    description: Build a business-correct SQL Server report with explicit metric semantics.
+    capabilities: {agents: [sql, data-quality-reconciliation], skills: [sql-server-reporting, data-integrity-testing], tools: [sqlcmd], workflow: database-change}
+    examples: [/sql-report vehicle activity]
+    related_commands: [sql-metabase, sql-validation, sql-check]
+  - <<: *defaults
+    name: sql-metabase
+    description: Produce Metabase-compatible T-SQL with safe parameters and Unicode presentation.
+    capabilities: {agents: [sql], skills: [sql-server-reporting, metabase-reporting], tools: [sqlcmd], workflow: database-change}
+    examples: [/sql-metabase Hebrew KPI report]
+    related_commands: [sql-report, sql-check, dashboard]
+  - <<: *defaults
+    name: sql-compare
+    description: Reconcile SQL datasets with defined keys, tolerances, duplicates, and mismatch evidence.
+    capabilities: {agents: [sql, data-quality-reconciliation], skills: [sql-server-reporting, data-integrity-testing], tools: [sqlcmd, python], workflow: data-export-reconciliation}
+    examples: [/sql-compare Mongo export and SQL table]
+    related_commands: [sql-validation, mongo-export, mongo-audit]
+  - <<: *defaults
+    name: sql-validation
+    description: Create read-only validation queries that prove scope, counts, totals, and edge behavior.
+    capabilities: {agents: [sql, senior-qa], skills: [sql-server-reporting, data-integrity-testing], tools: [sqlcmd], workflow: database-change}
+    examples: [/sql-validation migration results]
+    related_commands: [sql-check, sql-compare, testcases]

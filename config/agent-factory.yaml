@@ -1,0 +1,295 @@
+version: 1
+description: >
+  Registry-driven constants for the Agent Factory (src/shabi_platform/agent_factory.py).
+  Capability matching, role separation, tool least-capability filtering and budgets are
+  data here; changing behavior means editing this file, never adding branches in Python.
+  Generation is DRAFT-only: bundles are written to the draft dir and are non-executable
+  until governed promotion (independent approval verified by ApprovalAuthority).
+modes:
+  DETERMINISTIC:
+    enabled: true
+    trust: TEMPLATE_GENERATED
+  MODEL_ASSISTED:
+    enabled: false
+    status: NOT_CONNECTED
+    trust: UNTRUSTED_DRAFT
+    note: Interface only. No model provider is connected. Any externally produced proposal is stored as data, marked untrusted and never executed.
+draft_dir: .shabi/factory-drafts
+export_format: shabi-factory-export/1
+patch_format: shabi-factory-patch/1
+limits:
+  min_requirement_chars: 10
+  max_requirement_chars: 4000
+  max_capabilities: 12
+  max_tools: 4
+  max_bundle_files: 40
+  max_file_bytes: 65536
+allowed_file_prefixes: [agents/, skills/, workflows/]
+allowed_tool_tiers: [CORE, VERIFIED]
+exclude_external_write_tools: true
+gate_authorities: [verification, review, release-authority]
+budgets_by_risk:
+  low: {max_steps: 8, max_tool_calls: 20, max_wall_minutes: 30, max_retries_per_step: 1}
+  medium: {max_steps: 14, max_tool_calls: 40, max_wall_minutes: 60, max_retries_per_step: 1}
+  high: {max_steps: 20, max_tool_calls: 60, max_wall_minutes: 120, max_retries_per_step: 0}
+default_policies: [evidence-required, quality-standard]
+# Duplicate detection (P1-F-03): a requested capability/role phrase that overlaps the responsibilities of an EXISTING agent or
+# skill is reused instead of generated. Deterministic role/capability-overlap, not token-set similarity: the phrase is reduced
+# to its domain tokens (stopwords and role-generic words such as "engineer" dropped, synonyms canonicalised) and its COVERAGE by
+# each existing entry's capability signature (agents: id + name + description + responsibilities + skill names; skills: id +
+# description) is measured. Highest coverage wins (agents before skills on a tie, then id).
+duplicate_detection:
+  enabled: true
+  min_label_coverage: 0.6    # share of the phrase's domain tokens an entry must cover to be a duplicate on its own (long sentences); a SHORT role phrase (<= short_phrase_tokens domain words) needs FULL coverage
+  short_phrase_tokens: 3     # round 17: "design pattern chef" must not reuse ui-consistency because "chef" is covered by nothing
+  min_partial_coverage: 0.5  # lower coverage accepted only when the requirement text also overlaps the entry ...
+  min_context_shared: 2      # ... on at least this many domain tokens
+  # An existing agent whose privilege EXCEEDS a plain capability request is never reused by overlap (crafted text could
+  # otherwise route work to a release owner or an agent with external-write tools). The overlap is still DETECTED: the
+  # factory reports a duplicate_responsibility_privileged conflict and generates NO duplicate agent; name the agent by id to reuse it.
+  exclude_privileged_agents: true
+  privileged_authorities: [release-authority]
+  # words that name a job title rather than a capability; removed from phrases and from entry signatures before comparing
+  role_words: [senior, junior, principal, staff, tester, engineer, manager, analyst, auditor, writer, author, lead, owner, expert, officer, developer, consultant, assistant, helper, operator, person, role, job, work, administrator, professional, responder]
+  stopwords: [a, an, and, or, of, the, for, to, in, on, with, by, as, at, is, are, be, that, this, it, its, from, into, any, all, can, will, should, must, new, use, using, via, needs, need, team, specialist, practice, agent, skill]
+  # multi-word aliases rewritten BEFORE tokenising (so "on-call" is one concept, not the stopword "on" plus "call")
+  phrase_synonyms:
+    on-call: incident
+    on call: incident
+    oncall: incident
+    front-end: frontend
+    front end: frontend
+    back-end: backend
+    back end: backend
+    dev-ops: devops
+    site reliability: incident
+  # Role phrases are also EXTRACTED from the requirement text, so a plain sentence ("Need a docs writer for our team") and the
+  # same request given as a mapping with capabilities_required resolve identically. Extraction only ever causes REUSE; an
+  # unmatched extracted phrase is ignored (generation stays driven by capabilities_required / the whole requirement).
+  role_phrase_extraction:
+    enabled: true
+    prefixes: [we need, i need, need, we want, i want, want, we require, require, looking for, we are looking for, we're looking for, hire, hiring, add, get us, create, build, generate, make, set up, seeking, find]
+    articles: [a, an, the, some, one, another, our, new, dedicated, specialist, specialists, an agent for, a team for]
+    delimiters: [" for ", " to ", " who ", " that ", " which ", " with ", " in ", " on ", " so ", " when ", " because ", " of ", " from ", " at ", " by ", ".", ";", ":", "!", "?"]
+    max_words: 5
+    non_role_words: [team, teams, squad, group, crew, workflow, workflows, pipeline, system, platform, process, project]
+    bare_max_words: 3   # without a lead-in such as "need a", only a short bare role phrase ("docs writer for the team") is extracted
+  # Domain-synonym table (P1-F-03 round 12). DATA, not code: a role phrase whose every content word is a trigger, a modifier or a
+  # qualifier of one domain (and that contains at least one trigger) names an EXISTING registry entry and never generates a duplicate.
+  #   triggers   words/phrases that put the phrase in the domain
+  #   modifiers  harmless extra words ("software architect", "bluetooth audio specialist")
+  #   targets    existing agent/skill ids, closest first; every id must exist in the registry (an unknown id fails loudly)
+  #   qualifiers per-target words that select that target over its siblings
+  #   default    the target used when no qualifier matches; with several targets and no default/qualifier winner the factory reports
+  #              an ambiguous_role conflict listing the candidates and generates nothing
+  role_domains:
+    - id: architecture
+      triggers: [architect, architects, architecture, system design, technical design, solution design]
+      modifiers: [software, application, enterprise, technical, cloud, backend, platform, system, systems, senior, principal, chief, lead]
+      targets: [solution-architect, agent-system-architect]
+      qualifiers:
+        solution-architect: [software, solution, application, enterprise, technical, cloud, backend, system, systems]
+        agent-system-architect: [agent, agents, prompt, prompts, routing, skill, skills, workflow, workflows, registry, multi-agent, ai, llm, capability, system, systems]
+      default: solution-architect
+    - id: voice-bluetooth
+      triggers: [bluetooth, audio, voice, tts, stt, speech, headset, a2dp, hfp, hsp, text-to-speech, speech-to-text, hands-free, handsfree]
+      modifiers: [integration, android, mobile, driving, recognition, playback, routing, connectivity]
+      targets: [voice-bluetooth-integration]
+    - id: code-review
+      triggers: [reviewer, reviewers, code review, code reviewer, peer review, peer reviewer, pull request review, pr review, pr reviewer]
+      modifiers: [code, pull, request, pr, peer, review, reviewer, quality]
+      targets: [code-review-practice]
+    # Round-13 corpus (P1-F-03): finite, registry-bound role taxonomy. Every target exists (an unknown id fails loudly).
+    - id: ux-ui
+      triggers: [ux, ui, usability, user experience, user interface, interaction design, information architecture, ux researcher, user researcher]
+      modifiers: [researcher, researchers, research, designer, designers, design, visual, product, interaction, user, experience, interface, expert, reviewer, accessibility]
+      targets: [ui-ux]
+    - id: documentation
+      triggers: [readme, documentation, docs, doc, technical writing]
+      modifiers: [technical, api, user, project, product]
+      targets: [technical-documentation]
+    - id: localization
+      triggers: [localization, localisation, i18n, internationalization, internationalisation, l10n, localizer]
+      modifiers: [software, app, application, mobile, content, language, rtl, hebrew]
+      targets: [accessibility-i18n-rtl]
+    - id: security-testing
+      triggers: [pentester, pentesters, pen tester, penetration tester, penetration testers, penetration testing, pen test, pen testing, red team, red teamer, ethical hacker]
+      modifiers: [penetration, security, application, web, network, ethical, tester, testers, testing, offensive]
+      targets: [security]
+    - id: security-review
+      triggers: [security reviewer, security reviewers, security review, security auditor, security audit, security analyst, security engineer, appsec, application security]
+      modifiers: [application, code, security, software, senior, principal]
+      targets: [security]
+    - id: database-administration
+      triggers: [dba, dbas, database administrator, database administrators, database admin]
+      modifiers: [database, administrator, admin, mongodb, mongo, sql, server, mssql, postgres, data]
+      targets: [dba]
+  # token -> canonical token (applied after light stemming); keeps near-synonyms comparable
+  synonyms:
+    testing: test
+    tests: test
+    tester: qa
+    testers: qa
+    tested: test
+    review: verification
+    reviewing: verification
+    verify: verification
+    verifying: verification
+    validate: verification
+    validation: verification
+    audit: verification
+    reviewer: verification
+    doc: documentation
+    docs: documentation
+    documents: documentation
+    pipelines: pipeline
+    assurance: qa
+    quality: qa
+    regress: regression
+    regressions: regression
+    independently: independent
+    releases: release
+    releasing: release
+    shipping: release
+    ship: release
+    bug: defect
+    bugs: defect
+    defects: defect
+    sre: incident
+    sres: incident
+    responder: incident
+    response: incident
+    respond: incident
+    responders: incident
+    responding: incident
+# Capability catalog. role: producer (does work) or gate (independent verification, never the producer).
+# agents are ordered candidates; the first candidate not already used in another role is selected.
+capabilities:
+  - id: api-testing
+    role: producer
+    parallel: true
+    keywords: [api, apis, endpoint, endpoints, rest, contract, contracts, postman]
+    agents: [api-test-automation-engineer]
+    skills: [api-testing, contract-testing]
+    step: run-api-contract-and-negative-tests
+    evidence: api-test-results
+    needs_tools: [postman, newman]
+  - id: database-testing
+    role: producer
+    parallel: true
+    keywords: [db, database, databases, sql, schema, migration, integrity, mongodb]
+    agents: [data-quality-reconciliation]
+    skills: [data-integrity-testing]
+    step: run-database-integrity-checks
+    evidence: database-check-results
+    needs_tools: [python, pytest]
+  - id: ui-testing
+    role: producer
+    parallel: true
+    keywords: [ui, browser, e2e, end-to-end, frontend, visual, screen, screens]
+    agents: [senior-qa]
+    skills: [e2e-testing, browser-verification]
+    step: run-ui-end-to-end-checks
+    evidence: ui-test-results
+    needs_tools: [playwright]
+  - id: performance-testing
+    role: producer
+    parallel: true
+    keywords: [performance, load, latency, throughput, stress, slow]
+    agents: [performance-observability]
+    skills: [performance-smoke]
+    step: run-performance-smoke-checks
+    evidence: performance-results
+    needs_tools: [curl]
+  - id: accessibility-review
+    role: producer
+    parallel: true
+    keywords: [accessibility, a11y, rtl, hebrew, i18n]
+    agents: [accessibility-i18n-rtl]
+    skills: [accessibility-testing, accessibility-rtl-review]
+    step: review-accessibility-and-rtl
+    evidence: accessibility-findings
+    needs_tools: []
+  - id: security-analysis
+    role: producer
+    parallel: false
+    keywords: [security, threat, threats, vulnerability, vulnerabilities, secrets]
+    agents: [security]
+    skills: [threat-modeling, security-review]
+    step: analyze-threats-within-authorized-scope
+    evidence: threat-model
+    needs_tools: []
+  - id: requirements-analysis
+    role: producer
+    parallel: false
+    keywords: [requirements, stakeholder, stakeholders, prd, scope, business]
+    agents: [product]
+    skills: [requirements-elicitation, kpi-outcome-definition]
+    step: clarify-requirements-and-outcomes
+    evidence: requirements-document
+    needs_tools: []
+  - id: data-analysis
+    role: producer
+    parallel: false
+    keywords: [analyst, analysis, analyze, analytics, kpi, kpis, metrics, bi, dashboard, data]
+    agents: [python-data-engineer, sql]
+    skills: [python-data-engineering, cardinality-analysis, type-safe-queries]
+    step: analyze-data-read-only
+    evidence: analysis-queries-and-counts
+    needs_tools: [python]
+  - id: research
+    role: producer
+    parallel: false
+    keywords: [research, sources, source, citations, citation, literature, provenance, traceability]
+    agents: [knowledge-architect]
+    skills: [source-provenance-research, knowledge-ingestion-graph]
+    step: research-with-source-register
+    evidence: source-register
+    needs_tools: []
+  - id: report-writing
+    role: producer
+    parallel: false
+    keywords: [report, reports, writeup, brief, document, summary]
+    agents: [technical-documentation]
+    skills: [documentation-accuracy-review]
+    step: write-report-from-verified-findings
+    evidence: report-draft
+    needs_tools: []
+  - id: implementation
+    role: producer
+    parallel: false
+    keywords: [implement, develop, build, backend, coding]
+    agents: [backend]
+    skills: [backend-development, test-driven-development]
+    step: implement-test-first
+    evidence: red-green-test-output
+    needs_tools: [python, pytest]
+  - id: independent-release-gate
+    role: gate
+    keywords: [gate, gates, release, signoff, sign-off, approval, go/no-go]
+    agents: [release-manager]
+    skills: [release-gating, release-validation]
+    step: independent-release-gate
+    evidence: gate-verdict
+    needs_tools: []
+  - id: report-validation
+    role: gate
+    keywords: [validated, validation, validate, reconcile, reconciliation, verified]
+    agents: [data-quality-reconciliation, senior-qa]
+    skills: [data-integrity-testing, accounting-aware-review]
+    step: independent-report-validation
+    evidence: validation-verdict
+    needs_tools: []
+  - id: source-verification
+    role: gate
+    keywords: [traceability, provenance, citations, citation]
+    agents: [senior-qa]
+    skills: [source-provenance-research, documentation-accuracy-review]
+    step: independent-citation-recheck
+    evidence: citation-recheck-log
+    needs_tools: []
+# Which gate capability is auto-selected when no gate capability is matched.
+default_gate_by_producer_capability:
+  research: source-verification
+  data-analysis: report-validation
+  default: independent-release-gate

@@ -1,0 +1,32 @@
+id: context7
+type: [mcp]
+purpose: [current-documentation, dependency-api-reference]
+detect:
+  commands: [ctx7]
+platform_required: false
+relevance:
+  tool_ids: [context7]
+risk:
+  level: low
+permissions:
+  filesystem: none
+  network: allowed
+  external_write: false
+evidence: [command]
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: CORE
+  maturity: stable
+  license: {spdx: NOASSERTION, restriction: none}
+  network_access: external
+  data_egress: metadata_only
+  telemetry: unknown
+  persistent_storage: local
+  verification_status: NOT_VERIFIED
+  accepted_risk:
+    recorded: "2026-11-29"
+    expires: "2027-05-29"
+    covers: [telemetry, version_policy]
+    reason: "Grandfathered CORE primitive that predates tool governance: telemetry behaviour is not verified and no version is pinned because it is a user-installed system executable. It runs only when the project enables it, with read-only declared probes."
+    approval: PENDING_INDEPENDENT_REVIEW

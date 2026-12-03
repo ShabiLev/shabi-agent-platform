@@ -1,0 +1,8 @@
+id: example-data-export
+aliases: [Example-Data-Export, example data export]
+repo: Example-Data-Export
+tech_stack: [Python, MongoDB, Excel]
+rules:
+  - Preserve tenant provenance and BSON types through extraction and normalize only at the export boundary.
+  - Reconcile counts, keys, duplicates, missing fields, and totals between source data and generated workbooks.
+  - Never include credentials or unmasked production data in generated artifacts or logs.

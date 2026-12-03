@@ -1,0 +1,49 @@
+id: research-with-provenance
+version: 1
+description: Researches a question with a source register, claim table with exact locations, conflict handling and a citation re-check before any document is finalized.
+triggers:
+- a report needs traceable sources
+- conflicting sources must be compared
+- a document needs verified citations
+preconditions:
+- the research question and any confidentiality constraints are stated
+agents:
+- knowledge-architect
+- technical-documentation
+skills:
+- source-provenance-research
+- documentation-accuracy-review
+- knowledge-transfer
+- accessibility-rtl-review
+steps:
+- state-question-and-confidentiality-constraints
+- search-with-non-confidential-terms-only
+- register-each-source-with-access-date-and-reliability-note
+- extract-claims-with-exact-locations-and-verbatim-quotes
+- label-claims-verified-reported-or-inferred
+- record-conflicts-and-unknowns
+- re-open-every-citation-to-confirm
+- rtl-formatting-pass-if-hebrew
+- final-evidence
+parallelizable_steps: []
+gates:
+- private project data is never sent to external search services
+- every claim has a source ID and location or is labelled INFERRED or UNKNOWN
+- every quote matches the source exactly
+- no source is listed that was not actually read
+- conflicts between sources are recorded, never silently resolved
+failure_handling:
+- if a citation cannot be re-confirmed, remove it and re-label the claim
+- if sources conflict, list both and state the reliability reasoning
+retry_policy: no automatic retry; a failed gate returns the work to the previous step with the reason recorded
+evidence:
+- source register
+- claim table with locations
+- citation re-check log
+outputs:
+- research brief with citations
+- unknowns and conflicts list
+definition_of_done:
+- all citations were re-opened and confirmed
+- inferences are separate from cited facts
+- unknowns are listed

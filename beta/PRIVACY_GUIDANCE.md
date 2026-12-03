@@ -1,0 +1,11 @@
+# Privacy guidance for beta participants
+
+Design intent: the platform is local-first. The core commands used in this beta (`doctor`, `quickstart`, `init`, `validate`, `plan`, `run` with the reference provider, `trust`, `mission-control`) run on your machine, need no account and no AI service. A source search of the package found only one module that imports an HTTP client, the model-gateway client, which is disabled by default (claim ledger rows 16 and 17). That is a static check of the code, not a network capture and not an independent audit; treat it as design intent and watch your own firewall if you care.
+
+- By design the core commands do not send your data anywhere: the project files you use, `.shabi/project.yaml`, run state and Mission Control data are written on your computer. Run state, the trust records and signing keys live outside your project, under `%LOCALAPPDATA%\shabi` on Windows or the per-user state folder on other systems (or `SHABI_STATE_DIR` / `SHABI_MC_HOME` if you set them). Keys are local files; protect them like any local secret and never post them.
+- By design the platform does not transmit data by default; this is a code-search finding (claim ledger row 16), not a network capture. If you later connect an AI tool or a model provider yourself, that tool and its provider may send prompts and code under their own policies and with your own account and quota. The platform does not read your AI credentials. The beta does not ask you to connect any.
+- Use only synthetic data in the beta: the sample project, or a throwaway repository you created. No employer or customer code, no production credentials, no personal data.
+- Feedback is anonymous (participant ID). Do not write your name, employer or email in the form, in issue text, or in pasted output. Replace usernames and paths with `<USER>` and `<PATH>`. Public quoting needs your separate yes on the form, can be withdrawn, and excerpts are anonymized.
+- Mission Control binds to loopback (127.0.0.1) by default. Do not use `--allow-remote` or `--enable-ingest` in the beta.
+- Redaction and secret scanning are heuristic. Do not rely on them to remove secrets from output you share; read it yourself first.
+- You can stop at any time and remove everything with `UNINSTALL.md`.

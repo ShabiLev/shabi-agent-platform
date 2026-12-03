@@ -1,0 +1,94 @@
+version: 1
+description: >
+  Runtime hook dispatcher policy (workstream W2, spec D5). Data only. Event names
+  below are the canonical Shabi names; the per-harness native names come from
+  adapters/registry.yaml (event_mappings) -- an event a harness does not map is
+  UNSUPPORTED for it. The decision comes from hooks.py rules, never from this file.
+schema_version: 1
+max_event_bytes: 65536
+stdin_timeout_seconds: 5
+max_dedup_entries: 5000
+hmac_key_env: SHABI_HOOK_KEY
+min_key_bytes: 16
+recursion_env: SHABI_HOOK_ACTIVE
+owner_marker: shabi-engineering-hooks-v1
+hook_timeout_seconds: 10
+canonical_events: [session_start, turn_start, pre_tool, post_tool, failure, compaction, stop, session_end]
+# canonical event -> adapters/registry.yaml mapped runtime event(s)
+runtime_event_names:
+  session_start: [session.started]
+  turn_start: [turn.started]
+  pre_tool: [tool.before]
+  post_tool: [tool.after]
+  failure: [tool.failed]
+  compaction: [context.before_compact]
+  stop: [turn.completed]
+  session_end: [session.ended]
+# Harness used when none is given (CLI --harness / native payload without one). Harness-specific
+# facts live in adapters/registry.yaml (hook_contract) and in native_events below; core code is
+# harness-neutral and selects by adapter id.
+default_harness: claude
+# Per harness: canonical event -> native hook name (validated against that adapter's
+# event_mappings in adapters/registry.yaml at load time).
+native_events:
+  claude:
+    session_start: SessionStart
+    turn_start: UserPromptSubmit
+    pre_tool: PreToolUse
+    post_tool: PostToolUse
+    failure: PostToolUseFailure
+    compaction: PreCompact
+    stop: Stop
+    session_end: SessionEnd
+# Events whose DOCUMENTED native contract lets a hook block (exit code 2). Whether
+# blocking really works is only ENFORCED after a live native-session verification
+# record exists; otherwise it is reported PARTIAL.
+blocking_capable: [pre_tool, turn_start, stop]
+# Canonical event -> hooks/registry.yaml lifecycle event used for the decision.
+lifecycle_event:
+  pre_tool: before_tool_call
+  post_tool: before_tool_call
+  stop: task_complete
+  failure: on_failure
+# Tool-specific refinements (first match wins) applied to pre_tool events.
+tool_rules:
+  # ``git_subcommand`` rules match the PARSED git argv (engineering/gitcmd.py), not a regex over the command string.
+  # Order is priority: a command line that both commits and pushes is gated as a push (the stricter gate).
+  - {tool_names: [Bash], git_subcommand: push, lifecycle_event: before_push}
+  - {tool_names: [Bash], git_destructive: true, lifecycle_event: before_destructive_git}
+  - {tool_names: [Bash], git_subcommand: commit, lifecycle_event: before_commit}
+  - {tool_names: [Write, Edit, MultiEdit, NotebookEdit], lifecycle_event: before_file_write}
+# Mandatory gates: the decision FAILS CLOSED (REQUIRE_EVIDENCE) unless an authenticated
+# event carries every required_context key. Unauthenticated events cannot satisfy them.
+# Push gate (engineering/gitcmd.py): an ADVISORY speed bump against accidental plain pushes, NOT a security boundary (round 9). Only
+# `git [-C path] push [-u] [remote] [branch|HEAD]` to a non-protected destination is allowed; other push-capable git/gh text, unknown git
+# subcommands and shell-metacharacter forms are denied, but scripts/make targets/concatenated commands are invisible to it. The real
+# control is server-side branch protection (`shabi branch-protection` verifies it; `shabi release-gate` requires it).
+protected_branches: [main, master]
+# Recovery steps recorded with a BLOCKED action (result["recovery"]), keyed by the lifecycle event that blocked it.
+recovery_steps:
+  before_destructive_git:
+    - "Commit or `git stash push -u` your work first so nothing is lost."
+    - "Prefer a reversible form: `git switch -c <new-branch>`, `git restore --staged <path>`, `git clean -n` (dry run)."
+    - "If the destructive step is truly intended, ask the user to authorize that exact command and run it from a human shell."
+# Completion gate evidence store (EvidenceRefStore home; null = default ledger home). The resolver is built from it only if
+# the store directory exists; otherwise the completion gate fails closed. A record must carry this plan_id/task_id.
+evidence_store_home: null
+mandatory_gates:
+  - {id: commit-gate, lifecycle_event: before_commit, required_context: [secrets_found, branch]}
+  - {id: push-gate, lifecycle_event: before_push, required_context: [branch, force]}
+  - {id: completion-gate, lifecycle_event: task_complete, required_context: [evidence_present]}
+redact_key_patterns: ['(?i)(token|secret|passw(or)?d|api[_-]?key|authorization|credential|private[_-]?key|cookie)']
+redact_value_patterns:
+  - 'sk-[A-Za-z0-9_-]{16,}'
+  - 'gh[pousr]_[A-Za-z0-9]{20,}'
+  - 'AKIA[0-9A-Z]{16}'
+  - '(?i)bearer\s+[A-Za-z0-9._~+/=-]{12,}'
+  - 'eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}'
+  - '(?i)(https?://)[^/\s:@]+:[^/\s@]+@'
+# Replay protection: a timestamped event outside [now - event_max_age_seconds, now + event_max_future_seconds] is
+# REJECTED; its dedup entry is pruned only after it can no longer be replayed. Events without a timestamp are accepted
+# unless require_event_timestamp is true (their dedup entries are never pruned; a full store refuses new events).
+event_max_age_seconds: 300
+event_max_future_seconds: 60
+require_event_timestamp: false

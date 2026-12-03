@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shabi.local/schemas/source-disposition.schema.json",
+  "title": "Upstream source disposition record (docs/release/v0.4.0/intake/upstream-sources.yaml entry)",
+  "type": "object",
+  "required": ["source", "url", "url_status", "commit_sha", "license_spdx", "disposition", "evidence", "retrieved"],
+  "properties": {
+    "source": {"type": "string", "minLength": 1},
+    "url": {"type": "string", "pattern": "^https://"},
+    "url_status": {"type": "string", "minLength": 1, "description": "'exists', 'UNAVAILABLE', or a renamed/redirect note"},
+    "current_ref": {"type": "string"},
+    "commit_sha": {"type": "string", "pattern": "[a-f0-9]{40}", "description": "contains the exact pinned 40-hex ref"},
+    "license_spdx": {"type": "string", "minLength": 1},
+    "disposition": {"enum": ["adopt-with-license", "adopt-concept", "evaluate-only", "blocked"]},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "retrieved": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}
+  }
+}

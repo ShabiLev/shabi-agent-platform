@@ -1,0 +1,12 @@
+id: status-deck
+version: 1
+title: Status deck
+description: 'Slide deck: one titled slide per topic with bullets, optional sources
+  and speaker notes.'
+kind: presentation
+formats:
+- pptx
+languages:
+- en
+- he
+input: slides

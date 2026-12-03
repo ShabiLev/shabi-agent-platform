@@ -1,0 +1,78 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: api
+  description: Inspect or test an API contract and its observable behavior.
+  implementation_type: workflow-command
+  syntax: /command <API-or-request> [--env value] [--format report]
+  arguments: {subject: required, flags: [project, repo, env, platform, format, depth, scope, output]}
+  when_to_use: [When API contracts, authentication, reliability, errors, or automation require analysis.]
+  when_not_to_use: [When no endpoint, contract, payload, trace, or reachable authorized target is available.]
+  prompt_template: "Analyze {subject} as an API task. Trace request and response, authentication and authorization, required and optional fields, status and error contracts, malformed and partial inputs, idempotency, retry and timeout behavior, rate limits, privacy, and backward compatibility. Produce {format} with verified evidence and explicit gaps."
+  capabilities: {agents: [api-test-automation-engineer, backend, senior-qa], skills: [api-testing, contract-testing, negative-testing], tools: [curl], workflow: api-contract-change}
+  expected_output: [An evidence-based API analysis or test artifact covering contract, negative, security, and reliability risks.]
+  guardrails: [Use only authorized targets and never expose credentials, tokens, or private payloads.]
+  examples: [/api-inspect orders endpoint]
+  related_commands: [api-test, api-contract]
+  output_formats: [report, markdown, checklist, table, json, code]
+  tags: [api, contract, testing]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: api
+    description: Select the appropriate API inspection, test, or debugging workflow.
+    examples: [/api orders service]
+    related_commands: [api-inspect, api-test, api-debug]
+  - <<: *defaults
+    name: api-inspect
+    description: Map an API surface, contract, consumers, authentication, and failure behavior.
+    examples: [/api-inspect orders endpoint]
+    related_commands: [api-contract, api-auth, api-test]
+  - <<: *defaults
+    name: api-test
+    description: Design or execute API tests with traceable assertions and evidence.
+    examples: [/api-test create-order endpoint]
+    related_commands: [api-testpack, api-negative, api-contract]
+  - <<: *defaults
+    name: api-contract
+    description: Validate request and response schemas, compatibility, and consumer impact.
+    capabilities: {agents: [api-test-automation-engineer, backend], skills: [contract-testing, api-testing], tools: [curl], workflow: api-contract-change}
+    examples: [/api-contract customer API v2]
+    related_commands: [api-inspect, api-test, api-negative]
+  - <<: *defaults
+    name: api-negative
+    description: Generate malformed, unauthorized, boundary, and partial-response API scenarios.
+    capabilities: {agents: [api-test-automation-engineer, senior-qa], skills: [negative-testing, boundary-testing, api-testing], tools: [curl], workflow: api-contract-change}
+    examples: [/api-negative payment endpoint]
+    related_commands: [api-test, api-auth, api-contract]
+  - <<: *defaults
+    name: api-auth
+    description: Verify API authentication and authorization boundaries without credential exposure.
+    capabilities: {agents: [security, api-test-automation-engineer], skills: [security-review, api-testing], tools: [curl], workflow: security-review}
+    examples: [/api-auth admin endpoints]
+    related_commands: [security-review, api-negative, api-inspect]
+  - <<: *defaults
+    name: api-load
+    description: Design controlled API load scenarios with thresholds and observability evidence.
+    capabilities: {agents: [performance-observability, api-test-automation-engineer], skills: [performance-reliability-engineering, api-testing], tools: [], workflow: performance-investigation}
+    examples: [/api-load transaction service]
+    related_commands: [performance-test, api-test, api-debug]
+  - <<: *defaults
+    name: api-debug
+    description: Trace API failures across client, network, gateway, service, and dependency layers.
+    capabilities: {agents: [incident-root-cause-investigator, backend], skills: [root-cause-analysis, api-testing], tools: [curl], workflow: bug-fix}
+    examples: [/api-debug intermittent 502]
+    related_commands: [rootcause, log-analysis, api-inspect]
+  - <<: *defaults
+    name: postman-convert
+    description: Convert API evidence into a maintainable Postman collection and automation plan.
+    capabilities: {agents: [api-test-automation-engineer], skills: [api-postman-automation, contract-testing], tools: [postman, newman], workflow: api-contract-change}
+    examples: [/postman-convert OpenAPI orders.yaml]
+    related_commands: [api-testpack, api-contract, curl-explain]
+  - <<: *defaults
+    name: curl-explain
+    description: Explain a curl request, its safety implications, payload, and expected contract.
+    capabilities: {agents: [backend, api-test-automation-engineer], skills: [api-testing], tools: [curl], workflow: api-contract-change}
+    examples: [/curl-explain curl request to orders API]
+    related_commands: [api-inspect, postman-convert, sql-explain]

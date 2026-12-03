@@ -1,0 +1,21 @@
+# Provenance: ported from PR #3 commit 5178351 (integrations/v0.4.0-tool-intake.yaml), unchanged data.
+# CLAIMS ONLY, NOT VERIFIED: upstream URLs/licenses below were recorded by PR #3 without verification.
+# Canonical per-tool governance lives in tools/<id>.yaml (all NOT_VERIFIED there); do not treat this file
+# as evidence. Use it as a worklist when running an intake (fill source_repository, license, exact version).
+schemaVersion: 1
+release: 0.4.0
+evidence_status: NOT_VERIFIED
+note: Registry decisions are conservative until exact-version, security, license, Windows and live compatibility evidence is attached.
+tools:
+  codebase-memory: {use: broad code graph, source: "https://github.com/DeusData/codebase-memory-mcp", license: UNKNOWN, exact_version: null, windows: NOT_VERIFIED, benchmark: NOT_VERIFIED, trust: PILOT, decision: disabled}
+  serena: {use: symbol navigation and controlled semantic editing, source: "https://github.com/oraios/serena", license: MIT, exact_version: null, windows: NOT_VERIFIED, benchmark: NOT_VERIFIED, trust: PILOT, decision: disabled}
+  graft: {use: structural analysis benchmark, source: null, license: UNKNOWN, exact_version: null, conformance: NOT_VERIFIED, trust: EXPERIMENTAL, decision: corporate-blocked}
+  headroom: {use: context compression, source: null, license: UNKNOWN, exact_version: null, security_advisories: NOT_VERIFIED, exactness: NOT_VERIFIED, trust: PILOT, decision: disabled}
+  tokview: {use: token benchmark observability, source: "https://github.com/headroomlabs-ai/tokview", license: UNKNOWN, exact_version: null, capture_controls: NOT_VERIFIED, trust: EXPERIMENTAL, decision: disabled}
+  litellm: {use: model gateway adapter, source: "https://github.com/BerriAI/litellm", license: MIT, exact_version: null, prohibited_versions: ["1.82.7", "1.82.8"], advisories: NOT_VERIFIED, trust: EXPERIMENTAL, decision: corporate-blocked}
+  omniroute: {use: private model-routing lab, source: "https://github.com/KooshaPari/OmniRoute", license: UNKNOWN, exact_version: null, provider_controls: NOT_VERIFIED, trust: EXPERIMENTAL, decision: corporate-blocked}
+  agency-agents: {use: external capability scout source, source: null, license: UNKNOWN, exact_version: null, trust: EXPERIMENTAL, decision: metadata-only}
+  repomix: {use: transient repository packaging, source: "https://github.com/yamadashy/repomix", license: MIT, exact_version: null, security_scan: required, trust: PILOT, decision: disabled}
+  gitnexus: {use: code graph, source: null, license: PolyForm-Noncommercial, license_restriction: commercial_use_not_approved, exact_version: null, trust: BLOCKED, decision: blocked}
+  external-memory: {use: claude-mem or Grok Mem experiment, source: null, license: UNKNOWN, canonical: false, trust: BLOCKED, decision: blocked}
+  openmontage: {use: media production, source: "https://github.com/calesthio/OpenMontage", license: UNKNOWN, exact_version: null, trust: EXPERIMENTAL, decision: corporate-blocked}

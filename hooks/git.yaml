@@ -1,0 +1,32 @@
+rules:
+  - id: deny-direct-commit-to-protected-branch
+    event: before_commit
+    when:
+      branch: {in: [main, master]}
+    action: DENY
+    message: "Direct commits to main/master are blocked; use a feature branch and open a PR."
+  - id: deny-force-push-to-protected-branch
+    event: before_push
+    when:
+      branch: {in: [main, master]}
+      force: {truthy: true}
+    action: DENY
+    message: "Force-push to main/master is blocked; open a PR instead."
+  - id: deny-unverifiable-or-protected-push
+    event: before_push
+    when:
+      force: {truthy: true}
+    action: DENY
+    message: "unverifiable git push (fail closed); use the plain form or push from a human shell. Pushes to main/master are never allowed from an agent command."
+  - id: deny-destructive-git-operation
+    event: before_destructive_git
+    when:
+      destructive: {truthy: true}
+    action: DENY
+    message: "Destructive git operation (hard reset, forced clean, discarding checkout/restore, forced branch delete, stash drop) is blocked; see the recovery steps."
+  - id: deny-overwrite-of-uncommitted-work
+    event: before_external_write
+    when:
+      discards_uncommitted_work: {truthy: true}
+    action: DENY
+    message: "This action would discard uncommitted work; stash or commit it first."

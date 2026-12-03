@@ -1,0 +1,46 @@
+# Governed external candidate. All security-relevant facts are 'unknown'/NOT_VERIFIED until an intake report verifies them; the Tool Broker fails closed on unknowns.
+id: gitnexus
+type:
+- mcp
+purpose:
+- code-graph
+detect:
+  commands:
+  - gitnexus
+platform_required: false
+relevance:
+  tool_ids:
+  - gitnexus
+installation:
+  provider: manual
+risk:
+  level: high
+permissions:
+  filesystem: scoped
+  network: allowed
+  external_write: false
+required_by_default: false
+project_controls_enablement: true
+governance:
+  trust_tier: BLOCKED
+  maturity: blocked
+  capability: codebase-intelligence
+  license:
+    spdx: PolyForm-Noncommercial-1.0.0
+    restriction: noncommercial
+  source_repository: https://github.com/abhigyanpatwari/GitNexus
+  version_policy: unknown
+  tested_version: null
+  locality: unknown
+  network_access: unknown
+  data_egress: unknown
+  telemetry: unknown
+  persistent_storage: unknown
+  read_capabilities: []
+  write_capabilities: []
+  canonical_memory: false
+  verification_status: NOT_VERIFIED
+  fingerprint: null
+  known_limitations:
+  - 'license_restriction: commercial_use_not_approved; do not route work projects to
+    it'

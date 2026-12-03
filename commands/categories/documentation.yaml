@@ -1,0 +1,81 @@
+version: 1
+defaults: &defaults
+  aliases: []
+  category: documentation
+  description: Create or review accurate documentation grounded in current implementation evidence.
+  implementation_type: documentation-command
+  syntax: /command <subject> [--format document]
+  arguments: {subject: required, flags: [project, repo, env, platform, format, depth, scope, output]}
+  when_to_use: [When architecture, operations, onboarding, release, API, or user documentation is needed.]
+  when_not_to_use: [When behavior has not been inspected and cannot be documented truthfully.]
+  prompt_template: "Create the requested documentation for {subject}. Inspect current sources and commands, distinguish current behavior from plans, include prerequisites, verification and troubleshooting where relevant, remove stale claims, and output {format}."
+  capabilities: {agents: [technical-documentation], skills: [documentation-accuracy-review, knowledge-transfer], tools: [], workflow: documentation-kt}
+  expected_output: [A maintainable documentation artifact with verified commands, scope, limitations, and ownership context.]
+  guardrails: [Do not invent architecture, commands, API behavior, versions, status, or test evidence.]
+  examples: [/doc slash command platform]
+  related_commands: [readme, architecture-doc]
+  output_formats: [document, markdown, report, checklist, table, json, yaml, diagram]
+  tags: [documentation, knowledge, accuracy]
+  version: 1
+  status: active
+commands:
+  - <<: *defaults
+    name: doc
+    description: Select and create the appropriate evidence-grounded documentation artifact.
+    examples: [/doc slash command platform]
+    related_commands: [readme, user-guide, troubleshooting]
+  - <<: *defaults
+    name: readme
+    description: Create or update a README with purpose, setup, usage, validation, and support boundaries.
+    examples: [/readme command platform]
+    related_commands: [user-guide, architecture-doc, troubleshooting]
+  - <<: *defaults
+    name: architecture-doc
+    description: Document system boundaries, components, data flow, decisions, and quality attributes.
+    capabilities: {agents: [solution-architect, technical-documentation], skills: [solution-architecture-design, documentation-accuracy-review], tools: [], workflow: documentation-kt}
+    examples: [/architecture-doc command resolution pipeline]
+    related_commands: [repo-map, adr, flowchart]
+  - <<: *defaults
+    name: kt
+    description: Prepare a focused knowledge-transfer session with prerequisites and verification.
+    examples: [/kt Mongo reporting workflow]
+    related_commands: [kt-doc, runbook, studyguide]
+  - <<: *defaults
+    name: kt-doc
+    description: Produce a comprehensive handover document covering technical and operational reality.
+    prompt_template: "Create a knowledge-transfer document for {subject} covering: Purpose; Current status; Repositories; Architecture; Dependencies; Data model; Operational workflow; Testing; CI/CD; Known issues; Known fixes; Things that did not work; Open tasks; Risks; Technical debt; Important files; Important commands; Environment setup; Release procedure. Verify each claim and output {format}."
+    examples: [/kt-doc Example-Web-App]
+    related_commands: [kt, architecture-doc, runbook]
+  - <<: *defaults
+    name: sop
+    description: Write a controlled standard operating procedure with roles, steps, checks, and exceptions.
+    examples: [/sop production data export]
+    related_commands: [runbook, decision, release-readiness]
+  - <<: *defaults
+    name: runbook
+    description: Create an operational runbook with detection, diagnosis, recovery, rollback, and escalation.
+    examples: [/runbook API outage]
+    related_commands: [sop, troubleshooting, log-analysis]
+  - <<: *defaults
+    name: adr
+    description: Record an architecture decision with context, options, outcome, and consequences.
+    capabilities: {agents: [solution-architect, technical-documentation], skills: [solution-architecture-design, documentation-accuracy-review], tools: [], workflow: documentation-kt}
+    examples: [/adr canonical YAML command registry]
+    related_commands: [decision, architecture-doc, risk]
+  - <<: *defaults
+    name: api-doc
+    description: Document an API contract, authentication, examples, errors, and compatibility guarantees.
+    capabilities: {agents: [technical-documentation, backend], skills: [documentation-accuracy-review, contract-testing], tools: [], workflow: api-contract-change}
+    examples: [/api-doc orders API]
+    related_commands: [api-contract, user-guide, troubleshooting]
+  - <<: *defaults
+    name: user-guide
+    description: Write task-oriented user guidance matching actual product behavior and limitations.
+    examples: [/user-guide command CLI]
+    related_commands: [readme, troubleshooting, accessibility]
+  - <<: *defaults
+    name: troubleshooting
+    description: Create symptom-to-evidence troubleshooting guidance with safe recovery steps.
+    capabilities: {agents: [technical-documentation, incident-root-cause-investigator], skills: [documentation-accuracy-review, root-cause-analysis], tools: [], workflow: documentation-kt}
+    examples: [/troubleshooting command validation]
+    related_commands: [runbook, debug, readme]

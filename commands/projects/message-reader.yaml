@@ -1,0 +1,8 @@
+id: message-reader
+aliases: [Message Reader, android-message-reader]
+repo: Message Reader
+tech_stack: [Kotlin, Jetpack Compose, Android, Gradle, ADB]
+rules:
+  - Treat notification classification, lifecycle, TTS, speech recognition, Bluetooth, permissions, and locked-screen behavior as safety-sensitive.
+  - Exclude call-style and non-message notifications using evidence-based attributes, and do not deduplicate on text alone.
+  - Do not claim background, locked-screen, Bluetooth, or device behavior from unit tests alone; use emulator or device evidence.

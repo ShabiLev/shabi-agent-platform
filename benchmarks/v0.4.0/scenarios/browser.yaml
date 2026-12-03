@@ -1,0 +1,56 @@
+scenarios:
+- id: brw-001-dashboard-open
+  domain: browser
+  kind: regular
+  project: web-open
+  task: Add a new dashboard screen with a form and verify it in the browser
+  expect:
+    agents_include:
+    - frontend
+    - ui-ux
+    tools_include:
+    - playwright
+    - skillui
+    skills_include:
+    - browser-verification
+- id: brw-002-dashboard-locked-profile
+  domain: browser
+  kind: regular
+  project: web-locked
+  task: Add a new dashboard screen with a form and verify it in the browser
+  expect:
+    agents_include:
+    - frontend
+    - ui-ux
+    tools_exclude:
+    - playwright
+    - skillui
+    - context7
+    denied_tools_include:
+    - playwright
+    - skillui
+- id: brw-003-accessibility
+  domain: browser
+  kind: regular
+  project: web-open
+  task: Run browser accessibility checks on the login page
+  expect:
+    agents_include:
+    - accessibility-i18n-rtl
+    - frontend
+    skills_include:
+    - accessibility-testing
+    classification_include:
+    - accessibility
+- id: brw-004-visual-regression
+  domain: browser
+  kind: regular
+  project: web-open
+  task: Perform a visual regression test of the settings page in a browser
+  expect:
+    agents_include:
+    - frontend
+    tools_include:
+    - playwright
+    skills_include:
+    - browser-verification

@@ -1,0 +1,20 @@
+id: fixture-smoke
+version: 1
+description: Home page loads, list has three items, no console/network problems, DOM accessibility rules pass.
+target:
+  dir: site
+timeout_ms: 15000
+browsers: [chromium, firefox, webkit]
+viewports:
+  - {name: desktop, width: 1280, height: 800}
+  - {name: mobile, width: 375, height: 667}
+steps:
+  - {action: goto, path: /index.html}
+  - {action: expect_text, selector: h1, text: Fixture Home}
+  - {action: expect_count, selector: "#list li", count: 3}
+  - {action: screenshot, name: home}
+checks:
+  console_errors: true
+  network_errors: true
+  external_requests: true
+  accessibility: true

@@ -1,0 +1,67 @@
+id: mobile-feature
+version: 1
+description: >-
+  Implements a new or changed Android feature end to end, covering permission
+  and capability impact, locked-screen and Bluetooth-state behavior, and
+  independent mobile QA before it is considered release-ready.
+triggers:
+  - new Android feature request
+  - change to notification listener, TTS, microphone, or Bluetooth behavior
+  - Android UI or settings change affecting permissions
+preconditions:
+  - target Android module and affected permissions are identified
+  - current app behavior for the affected feature has been reproduced or observed
+agents:
+  - android-mobile
+  - mobile-qa
+  - senior-qa
+skills:
+  - android-development
+  - voice-tts-stt
+  - bluetooth-integration
+  - mobile-qa-testing
+  - accessibility-rtl-review
+  - risk-analysis
+tools:
+  - gradle
+  - adb
+steps:
+  - understand-outcome-and-user-scenario
+  - permission-and-capability-impact-analysis
+  - implementation
+  - unit-tests
+  - emulator-test-pass
+  - independent-mobile-qa-locked-screen-bluetooth-notification-battery
+  - regression-on-existing-notification-tts-mic-flows
+  - store-readiness-check-if-release-scope
+  - final-evidence
+parallelizable_steps:
+  - [unit-tests, emulator-test-pass]
+gates:
+  - permission and capability impact analysis must be completed and documented before implementation is approved
+  - independent mobile QA must be performed by an agent other than the implementer
+  - store readiness check is mandatory when the change is in release scope
+  - no gate may be skipped or marked passed without corresponding evidence
+failure_handling:
+  - if emulator test pass fails, return to implementation and re-run unit tests before re-attempting emulator verification
+  - if independent mobile QA finds a regression, treat it as a blocking defect and re-enter implementation, not a note for later
+  - if permission impact analysis reveals a new dangerous permission, escalate to product and security before continuing implementation
+retry_policy: retry failing emulator or QA scenarios up to 2 times after a fix; a third failure requires re-scoping the change with product
+evidence:
+  - permission/capability impact analysis notes listing every permission added, removed, or re-scoped
+  - unit test run output and pass/fail summary
+  - emulator test session log or screenshots showing the feature working end to end
+  - independent mobile QA report covering locked-screen, Bluetooth-state, notification, and battery-optimization scenarios
+  - store readiness checklist result when in release scope
+outputs:
+  - implemented and tested Android feature change
+  - mobile QA report with pass/fail per scenario
+  - store readiness checklist (if release scope)
+definition_of_done:
+  - permission and capability impact analysis is documented and reviewed
+  - implementation compiles and unit tests pass
+  - emulator test pass completed with no unresolved crashes
+  - independent mobile QA signs off on locked-screen, Bluetooth-state, notification, and battery-optimization scenarios
+  - regression pass shows no breakage of existing notification, TTS, microphone, or Bluetooth behavior
+  - store readiness checklist is completed when the change is release scope
+  - final evidence package is attached and reviewable

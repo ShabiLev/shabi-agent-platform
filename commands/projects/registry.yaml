@@ -1,0 +1,6 @@
+version: 1
+profiles:
+  - my-agent-platform.yaml
+  - example-web-app.yaml
+  - example-data-export.yaml
+  - message-reader.yaml

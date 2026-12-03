@@ -1,0 +1,23 @@
+order_id=ORD-1001 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1001 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1001 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1001 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1002 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1002 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1002 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1002 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1004 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1004 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1004 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1004 status=DUPLICATE_KEY code=E11000 rows=1
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=2
+count=0 NULL_COUNT=0 null_count=NULL
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=2
+count=0 NULL_COUNT=0 null_count=NULL
+order_id=ORD-1003 status=DUPLICATE_KEY code=E11000 rows=2
+count=0 NULL_COUNT=0 null_count=NULL
+-- 14 rows affected, 0 rows NULL, 3 duplicate ids: ORD-1002, ORD-1003, ORD-1003

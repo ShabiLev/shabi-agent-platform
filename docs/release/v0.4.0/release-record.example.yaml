@@ -1,0 +1,8 @@
+# EXAMPLE ONLY. Copy to docs/release/v0.4.0/release-record.yaml and fill in with real values AFTER the PR/merge/tag/release exist.
+# The platform never writes or guesses these values; a missing release-record.yaml prints NOT_RECORDED in the final report.
+pr: https://github.com/OWNER/REPO/pull/123        # PR URL or number
+merge_sha: 0123456789abcdef0123456789abcdef01234567  # 7-40 hex characters
+tag: v0.4.0                                        # also detected from a local tag pointing at HEAD when omitted
+release: https://github.com/OWNER/REPO/releases/tag/v0.4.0
+recorded_by: operator-name-or-handle               # who wrote this file (free text, no secrets)
+recorded_at: "2026-12-01"                          # ISO date
