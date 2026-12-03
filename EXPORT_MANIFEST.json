@@ -1,8 +1,8 @@
 {
  "copyright_holder": "Shabi Levanda",
  "counts": {
-  "excluded_by_rule": 221,
-  "included": 1441,
+  "excluded_by_rule": 238,
+  "included": 1456,
   "internal_tests_not_exported": 34,
   "privacy_violations": 0
  },
@@ -11,7 +11,7 @@
   "launch/",
   "prompts/"
  ],
- "export_tree_sha256": "ddd0c604041ac0d4a247266ab57b4946775c318fa20748ffea9d8ccaf302ac4a",
+ "export_tree_sha256": "37b0d93c0848981f0e0769fc197167c1c07c33fb515504fb4e4dfd491335e29e",
  "files": [
   {
    "path": ".env.example",
@@ -50,8 +50,8 @@
   },
   {
    "path": ".github/workflows/pages.yml",
-   "sha256": "23be5ddcc0144ba38d50e95dfa116aa2818a77f720bc2c11fcac6fe9f0b55197",
-   "size": 1101
+   "sha256": "68576b87f35f71d5f719e0c02457f9790ccb5aebdee6941c0083915bf338e8df",
+   "size": 1044
   },
   {
    "path": ".github/workflows/quality.yml",
@@ -70,8 +70,8 @@
   },
   {
    "path": "CHANGELOG.md",
-   "sha256": "346eb89207b1319185a35dc403aa440a378ad413f484be310ed08dfc3713160d",
-   "size": 21947
+   "sha256": "c5d025081253bd6a173721ce55cb723e728f1fdf9acd40db49a9fc7b148b6e98",
+   "size": 21924
   },
   {
    "path": "CODE_OF_CONDUCT.md",
@@ -105,13 +105,13 @@
   },
   {
    "path": "README.md",
-   "sha256": "4ae79864213fe8d5c67efa8767953f2b284391413ce2b70bbdc05baf773eadac",
-   "size": 27898
+   "sha256": "d22d70b2a5f8b8bb5860e31a065d628591da298b35c9687f7d1aac86ca26322d",
+   "size": 28577
   },
   {
    "path": "SECURITY.md",
-   "sha256": "ebad41b742feca5ec79264ae36defbba4d81da2739507836391292f3f6ecd4a9",
-   "size": 4126
+   "sha256": "b700728069b3185de3f554aea88afe1697cf0b8b0a34cd786d5d8cc175c75b46",
+   "size": 4140
   },
   {
    "path": "TRADEMARK.md",
@@ -610,8 +610,8 @@
   },
   {
    "path": "beta/KNOWN_LIMITATIONS.md",
-   "sha256": "e4880f5244466155d7ba2cbcb1d623279f57d47874300069fee913ce4f16550b",
-   "size": 3210
+   "sha256": "4170eac354a86d63fafbe3f70c9288da434a709667574f64f85eb4b15c9a1f82",
+   "size": 3201
   },
   {
    "path": "beta/PRIVACY_GUIDANCE.md",
@@ -620,8 +620,8 @@
   },
   {
    "path": "beta/README.md",
-   "sha256": "314a177b9e4abb8e84372cb1bb457b8f0282b2ee65868fc1858f53613f3a0a8f",
-   "size": 1448
+   "sha256": "b0d0faf4a41ac95109d5adb7d9cd4b921960e391950bbedded8d0632d9f1ec7b",
+   "size": 1413
   },
   {
    "path": "beta/UNINSTALL.md",
@@ -1125,18 +1125,18 @@
   },
   {
    "path": "docs/github/PUBLIC_REPO_PROTECTION_PLAN.md",
-   "sha256": "28ad4e6537ec8bba8e08b261f657ececb837417dd638a3ec9e2dae94ed64a603",
-   "size": 3804
+   "sha256": "8f7ab97c84716b4408ee5a3d2df17b3e09f3935c9a0d33d32dfc909b16ee597b",
+   "size": 4417
   },
   {
    "path": "docs/github/main-ruleset.json",
-   "sha256": "5d56e52a2439c8802ebb23562c57c60dd9989661d4af51c5f4fb3395de23b584",
-   "size": 1322
+   "sha256": "7c2c62232d8485a9914527d781fafc2f9e3f42b4c444e048faba6d149fe4f4a9",
+   "size": 1329
   },
   {
    "path": "docs/github/tags-ruleset.json",
-   "sha256": "569efdfc7f7c0435aaad8b3112d6648b6449186f751023a9bc6496c8acccdacc",
-   "size": 321
+   "sha256": "e730b642df645f957f65de582e18a85c38688d6e0413e33bdc5a19bb3db8ea84",
+   "size": 329
   },
   {
    "path": "docs/legal/THIRD_PARTY_INVENTORY.csv",
@@ -1150,8 +1150,8 @@
   },
   {
    "path": "docs/public/EXAMPLES.md",
-   "sha256": "af973bd9653437ea3940b21a9f3c4d49afc2d7234468ba0701d476a2ad8c89cd",
-   "size": 2513
+   "sha256": "6d7c5c83dfcb4e757d7a6912b65eba3be31731dd71dfbe23efe8371a6322f49d",
+   "size": 2433
   },
   {
    "path": "docs/public/FAQ_TROUBLESHOOTING.md",
@@ -1165,13 +1165,13 @@
   },
   {
    "path": "docs/public/RELEASE_NOTES_v0.4.0-preview.1.md",
-   "sha256": "2da093ae6382a3ee60e2e3ea7c3bd30446d0995e4610bebea02248c3a07edba1",
-   "size": 4950
+   "sha256": "3c9bacf61d6875a2203bfff54697dde174d26c85d8f14e0e64308b2510bbe31e",
+   "size": 5347
   },
   {
    "path": "docs/public/SUPPORT_MATRIX.md",
-   "sha256": "0f213088303e510f98f33b6df37691606f578cdf424ee13351f9e08b3a8f0d3d",
-   "size": 4557
+   "sha256": "a8467da06fbad4b39c3d98c1f4aa371d9922f1946a9c77f31cc003b1dbe4eb2d",
+   "size": 4548
   },
   {
    "path": "docs/release/v0.4.0/ADR-codebase-routing.md",
@@ -4335,8 +4335,8 @@
   },
   {
    "path": "security/registry.yaml",
-   "sha256": "80dc2936e27ca1a68d06e40a71e94d4b0741ace54bf8dd148488ca1fc291e5d4",
-   "size": 16556
+   "sha256": "bf2af701fdd7bec0763bc6700bb291c264edcd9b8a44a109989f527a1b4ad07c",
+   "size": 16577
   },
   {
    "path": "setup.py",
@@ -4384,9 +4384,84 @@
    "size": 43488
   },
   {
+   "path": "site/assets/video/01-teaser.webm",
+   "sha256": "accf3f7ab704708c5cba59fea77dde82125aa57fd38c214fc468f8a6dc945915",
+   "size": 2106049
+  },
+  {
+   "path": "site/assets/video/02-how-it-works.webm",
+   "sha256": "ddf383a63774f5d8d04cdbf79c3370612dbfe02715a25bf3cf4b7dbd6255139f",
+   "size": 5164714
+  },
+  {
+   "path": "site/assets/video/03-first-project.webm",
+   "sha256": "c3044bda1213684902fb0cee3209211b1c59df0d32b7090ba616d39cfa68b95b",
+   "size": 13393581
+  },
+  {
+   "path": "site/assets/video/04-mission-control.webm",
+   "sha256": "dbdd9d17ed51b9fb4e90b95c1ae7ed6da25febb167ac6b118e06ecab01bf81f6",
+   "size": 10022544
+  },
+  {
+   "path": "site/assets/video/05-practical-workflow.webm",
+   "sha256": "699b4a5e31e7239a51c9705cb2635c76deeab359b53ef4e261564a15b4dd4b37",
+   "size": 4744184
+  },
+  {
+   "path": "site/assets/video/captions/01-teaser.vtt",
+   "sha256": "8a5f27a5a97fb80e3954ff907b0f2dc0fe3ccb3287ea2b3a3bbcb095ce2fa4fa",
+   "size": 520
+  },
+  {
+   "path": "site/assets/video/captions/02-how-it-works.vtt",
+   "sha256": "0525fb7586f50e281ffa91946c06ca0ee4c8932906103d067b85b735b99c1c7d",
+   "size": 1627
+  },
+  {
+   "path": "site/assets/video/captions/03-first-project.vtt",
+   "sha256": "248f95a760d7b3cd61feafa1c975c7fef36bace8af3f96f7d6300b0b48abdedd",
+   "size": 3312
+  },
+  {
+   "path": "site/assets/video/captions/04-mission-control.vtt",
+   "sha256": "9d68e0e5647051e6244958f3af297759ca80e1ee95bed200f0fc8583906cda2b",
+   "size": 1754
+  },
+  {
+   "path": "site/assets/video/captions/05-practical-workflow.vtt",
+   "sha256": "57ef4abe8fd4252ee855d3b9c9e9e9277436ef4ed3278a86f3fe6ac69ab0a45f",
+   "size": 1323
+  },
+  {
+   "path": "site/assets/video/thumbnails/01-teaser.png",
+   "sha256": "144aac0ff5bb37fa16334faa21426a50b38f58d1a0c5a3f7f13e02e873055e03",
+   "size": 46486
+  },
+  {
+   "path": "site/assets/video/thumbnails/02-how-it-works.png",
+   "sha256": "00b461aa1570040656fbb61a1f582e48d3724ed3f8511acba448e152822e2180",
+   "size": 33219
+  },
+  {
+   "path": "site/assets/video/thumbnails/03-first-project.png",
+   "sha256": "8529ab115e70163447aca0f5cb10ac50df0dfa4871e2300267dc9c8bc3fdbd60",
+   "size": 38373
+  },
+  {
+   "path": "site/assets/video/thumbnails/04-mission-control.png",
+   "sha256": "ff64dea6425bc4da85e1352c25f99e725fd231c534fd874cdc8a7f030cae7cc6",
+   "size": 37566
+  },
+  {
+   "path": "site/assets/video/thumbnails/05-practical-workflow.png",
+   "sha256": "0b71ea8175cc27efb1e585ff18bdb16ea8f371c514aab78065184d95f9c9ff80",
+   "size": 40003
+  },
+  {
    "path": "site/index.html",
-   "sha256": "e3a9eee40f47ad2a0ffff1133a1d2c1e85406f4c2b3994c617d80e7ebbcc4f98",
-   "size": 48016
+   "sha256": "43297b6d24b66864ae98a5af5643b8df4f5677455732531195502e18ae2b4e08",
+   "size": 55329
   },
   {
    "path": "skills/accessibility-rtl-review/SKILL.md",
@@ -7369,6 +7444,66 @@
    "to": "NOTICE"
   },
   {
+   "from": "launch/video/01-teaser.webm",
+   "to": "site/assets/video/01-teaser.webm"
+  },
+  {
+   "from": "launch/video/captions/01-teaser.vtt",
+   "to": "site/assets/video/captions/01-teaser.vtt"
+  },
+  {
+   "from": "launch/video/thumbnails/01-teaser.png",
+   "to": "site/assets/video/thumbnails/01-teaser.png"
+  },
+  {
+   "from": "launch/video/02-how-it-works.webm",
+   "to": "site/assets/video/02-how-it-works.webm"
+  },
+  {
+   "from": "launch/video/captions/02-how-it-works.vtt",
+   "to": "site/assets/video/captions/02-how-it-works.vtt"
+  },
+  {
+   "from": "launch/video/thumbnails/02-how-it-works.png",
+   "to": "site/assets/video/thumbnails/02-how-it-works.png"
+  },
+  {
+   "from": "launch/video/03-first-project.webm",
+   "to": "site/assets/video/03-first-project.webm"
+  },
+  {
+   "from": "launch/video/captions/03-first-project.vtt",
+   "to": "site/assets/video/captions/03-first-project.vtt"
+  },
+  {
+   "from": "launch/video/thumbnails/03-first-project.png",
+   "to": "site/assets/video/thumbnails/03-first-project.png"
+  },
+  {
+   "from": "launch/video/04-mission-control.webm",
+   "to": "site/assets/video/04-mission-control.webm"
+  },
+  {
+   "from": "launch/video/captions/04-mission-control.vtt",
+   "to": "site/assets/video/captions/04-mission-control.vtt"
+  },
+  {
+   "from": "launch/video/thumbnails/04-mission-control.png",
+   "to": "site/assets/video/thumbnails/04-mission-control.png"
+  },
+  {
+   "from": "launch/video/05-practical-workflow.webm",
+   "to": "site/assets/video/05-practical-workflow.webm"
+  },
+  {
+   "from": "launch/video/captions/05-practical-workflow.vtt",
+   "to": "site/assets/video/captions/05-practical-workflow.vtt"
+  },
+  {
+   "from": "launch/video/thumbnails/05-practical-workflow.png",
+   "to": "site/assets/video/thumbnails/05-practical-workflow.png"
+  },
+  {
    "from": "launch/live-verify/make_fixture.py",
    "to": "scripts/make_fixture.py"
   },
@@ -7494,12 +7629,12 @@
   }
  ],
  "public_url": "https://github.com/ShabiLev/shabi-agent-platform",
- "rules_sha256": "f2995df90ae196b4ef7241ea9c9564c7dee9c500d5debe1a9940884ec0273294",
- "rules_source": "cf2773769225e0f8b0ae5862ba0c2edcafe8af16:launch/export/export-rules.yaml",
+ "rules_sha256": "09d00dcfe807c68fbe63e205da020151363180481b3bb082fadd7537ec3ecb52",
+ "rules_source": "be1e7371baf6b7f9aa7167bf2cf962857f5c76e4:launch/export/export-rules.yaml",
  "schema": "shabi-public-export-manifest/1",
- "source_sha": "cf2773769225e0f8b0ae5862ba0c2edcafe8af16",
- "source_tree": "0cb48b753520ee4c5d04b5752e8ea205f8ae3ebb",
- "status": "FINAL candidate (not published)",
+ "source_sha": "be1e7371baf6b7f9aa7167bf2cf962857f5c76e4",
+ "source_tree": "0a6a668298822ade199bf5f8d7610e4a7a5f0763",
+ "status": "FINAL (clean public export; no history)",
  "substitution_counts": {
   "rule-0": 1,
   "rule-1": 1,
@@ -7523,15 +7658,14 @@
   "rule-26": 0,
   "rule-27": 3,
   "rule-28": 1,
-  "rule-29": 14,
+  "rule-29": 13,
   "rule-3": 1,
   "rule-30": 1,
-  "rule-31": 1,
-  "rule-32": 10,
-  "rule-33": 0,
-  "rule-34": 1,
-  "rule-35": 0,
-  "rule-36": 1,
+  "rule-31": 37,
+  "rule-32": 0,
+  "rule-33": 1,
+  "rule-34": 0,
+  "rule-35": 1,
   "rule-4": 26,
   "rule-5": 4,
   "rule-6": 1,
@@ -7542,8 +7676,8 @@
  "unmatched_substitutions": [
   "rule-10",
   "rule-26",
-  "rule-33",
-  "rule-35"
+  "rule-32",
+  "rule-34"
  ],
  "unresolved_placeholders": []
 }

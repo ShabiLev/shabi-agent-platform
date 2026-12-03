@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.514 --> 00:00:06.530
+Mission Control is a local dashboard that reads recorded plans
+and evidence. It does not run anything.
+
+00:00:07.111 --> 00:00:13.119
+Projects are listed on the left. This is the synthetic project
+Alpha, marked LIVE because it has recent recorded activity.
+
+00:00:13.123 --> 00:00:21.137
+Progress is verified tasks over planned tasks: 1 of 3. It
+comes from the plan itself, never from an estimate.
+
+00:00:21.146 --> 00:00:29.150
+Token and cost figures are labelled known, estimated or
+unavailable, and known and estimated are never added together.
+
+00:00:29.153 --> 00:00:35.163
+The event log is hash-chained. Corrupt or forged lines are
+quarantined and counted, not trusted.
+
+00:00:35.167 --> 00:00:40.171
+Reports download as JSON or Markdown, with sensitive text
+redacted.
+
+00:00:40.174 --> 00:00:46.215
+The task table shows state, owner, review status, tool calls,
+errors and retries. State comes from the plan.
+
+00:00:46.215 --> 00:00:54.374
+T1 is verified. Its evidence is re-hashed and shown as
+verified, missing or corrupt.
+
+00:00:54.374 --> 00:01:02.376
+T2 is still running: 2 tool calls, 2 errors and 1 retry.
+Failures are shown, not hidden.
+
+00:01:02.376 --> 00:01:10.384
+The dependency graph shows that T3 waits for T2, and T2 waits
+for T1.
+
+00:01:10.384 --> 00:01:15.407
+T3 has not started, so it is planned, not verified.
+
+00:01:15.407 --> 00:01:23.416
+The Catalog lists the agents, skills, tools and workflows
+registered in the platform.
+
+00:01:23.470 --> 00:01:31.484
+What this shows: the UI reads recorded data. It was not fed by
+a live agent session, so live behaviour is not demonstrated.
+
+00:01:31.484 --> 00:01:36.496
+Try it yourself: shabi mission-control serve --demo shows
+labelled demo data.

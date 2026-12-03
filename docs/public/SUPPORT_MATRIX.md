@@ -8,8 +8,8 @@ Verification levels used here: `VERIFIED` (a live native session ran and passed;
 | Platform | Python | Level | Evidence |
 |---|---|---|---|
 | Windows 11 (AMD64) | 3.13.13 | tested locally: editable install into a fresh venv, CLI commands and Mission Control demo run on 2026-12-01 | this document; local suite 7203 passed, 0 failed, 26 skipped |
-| Windows (hosted CI, windows-latest) | 3.12 | CI green (regression, clean install, browsers) at `e8ccd40`; not yet on the version-staged candidate | `the maintainer's private claim ledger` row 8 |
-| Linux (hosted CI, ubuntu-latest) | 3.12 | CI green at the same commits; never run locally by the maintainer | same |
+| Windows (hosted CI, windows-latest) | 3.12 | CI green (tests, clean install, browsers) on the released revision `819ffc0` | `the maintainer's private claim ledger` row 8 |
+| Linux (hosted CI, ubuntu-latest) | 3.12 | CI green on the released revision `819ffc0`; never run locally by the maintainer | same |
 | macOS | any | untested, unsupported | none |
 | Python 3.11 | | declared minimum (`requires-python >=3.11`), not tested | `pyproject.toml` |
 

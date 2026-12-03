@@ -27,5 +27,5 @@ shabi plan "add a login end-to-end test"
 ```
 Nothing is written to your own project unless you run `shabi init --apply` there. The plan is a plan: no browser or test is run.
 
-## Owner review pending before publication
-Several examples reflect the maintainer's own work domains (Hebrew right-to-left reports, SQL and Mongo reporting). The files contain placeholders only, but a final confirmation that no employer-specific detail remains is still outstanding; until then, treat these as illustrative.
+## Examples are synthetic
+Several examples touch domains such as Hebrew right-to-left reports and SQL or database reporting. All names, schemas and data in them are synthetic placeholders written for this repository; treat them as illustrative.

@@ -60,6 +60,7 @@ footer{padding:24px 0 44px;color:var(--muted);font-size:13.5px;border-top:1px so
 .tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin:0 6px 2px 0;color:var(--text);background:var(--bg);white-space:nowrap}
 .tag.warn{border-color:var(--warn)}.tag.ok{border-color:var(--accent)}
 .nolink{display:inline-block;border:2px dashed var(--warn);border-radius:8px;padding:8px 14px;color:var(--text);background:var(--panel);font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}.vcard{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.vcard video{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}.vcard figcaption{font-size:14px;margin-top:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media (max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
 /* architecture */
@@ -106,12 +107,12 @@ ul.plain{padding-left:20px;margin:0 0 14px;color:var(--muted)}ul.plain li{margin
     <button type="button" class="themebtn" id="themebtn" aria-label="Colour theme: automatic. Activate to change.">Theme: auto</button>
   </div>
   <nav class="main" aria-label="Main">
-    <a href="#value">Value</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#wizard">First project</a><a href="#workflows">Workflows</a><a href="#matrix">Support matrix</a><a href="#mission-control">Mission Control</a><a href="#install">Install</a><a href="#demos">Demonstrations</a><a href="#security">Security</a><a href="#limits">Limitations</a><a href="#faq">FAQ</a><a href="#roadmap">Roadmap</a><a href="#community">Community</a><a href="#download">Download</a>
+    <a href="#value">Value</a><a href="#how">How it works</a><a href="#architecture">Architecture</a><a href="#wizard">First project</a><a href="#workflows">Workflows</a><a href="#matrix">Support matrix</a><a href="#mission-control">Mission Control</a><a href="#install">Install</a><a href="#demos">Demonstrations</a><a href="#videos">Videos</a><a href="#security">Security</a><a href="#limits">Limitations</a><a href="#faq">FAQ</a><a href="#roadmap">Roadmap</a><a href="#community">Community</a><a href="#download">Download</a>
   </nav>
 </header>
 <main id="main">
 <span id="top"></span>
-<div class="banner" role="note"><p><strong>Preview candidate v0.4.0-preview.1 (package 0.4.0rc1). Not yet published.</strong> The public repository does not exist yet, so this page contains no repository links. Evidence levels are shown per capability, and most live-agent integrations are not live-verified. Items marked <span class="tag warn">NOT_VERIFIED</span> have no evidence yet.</p></div>
+<div class="banner" role="note"><p><strong>Public preview v0.4.0-preview.1 (package 0.4.0rc1), published as a GitHub pre-release.</strong> Not a production release. Evidence levels are shown per capability, and most live-agent integrations are not live-verified. Items marked <span class="tag warn">NOT_VERIFIED</span> have no evidence yet.</p></div>
 
 <div class="hero" id="hero">
   <div class="eyebrow">Shabi Agent Platform</div>
@@ -119,7 +120,7 @@ ul.plain{padding-left:20px;margin:0 0 14px;color:var(--muted)}ul.plain li{margin
   <p class="tagline">AI that works. Quality that proves it.</p>
   <p class="qualifier"><strong>Read this with the labels.</strong> These lines describe the design goal, not a guarantee. Evidence levels are shown per capability on this page, and most live-agent integrations (Claude Code, Codex, Gemini CLI and others) are not live-verified.</p>
   <p class="lead">Connect an existing project to one central library of agents, skills, tools and workflows. A Conductor plans the work; the runtime executes only what a real harness runs; a task counts as verified only with evidence and an independent check.</p>
-  <a class="btn primary" href="#wizard">Start your first project</a><a class="btn" href="#architecture">Explore the architecture</a><a class="btn" href="#matrix">See what is supported</a>
+  <a class="btn primary" href="https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1">Get the release</a><a class="btn" href="https://github.com/ShabiLev/shabi-agent-platform">Repository</a><a class="btn" href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/public/QUICKSTARTS.md">Quickstart</a><a class="btn" href="https://github.com/ShabiLev/shabi-agent-platform/discussions">Discussions</a><a class="btn" href="#videos">Videos</a><a class="btn" href="#wizard">Start your first project</a><a class="btn" href="#architecture">Explore the architecture</a><a class="btn" href="#matrix">See what is supported</a>
 </div>
 
 <section id="value">
@@ -266,7 +267,7 @@ ul.plain{padding-left:20px;margin:0 0 14px;color:var(--muted)}ul.plain li{margin
 
 <section id="install">
   <div class="eyebrow">Installation and documentation</div><h2>Install from source</h2>
-  <p>Requires Git and Python 3.11 or newer. There is no PyPI package and no Docker image; do not look for one. Windows (Git Bash) is the platform the author exercised; Linux has passed hosted CI at an earlier revision, macOS is <span class="tag warn">NOT_VERIFIED</span>.</p>
+  <p>Requires Git and Python 3.11 or newer. There is no PyPI package and no Docker image; do not look for one. Windows (Git Bash) is the platform the author exercised; Linux and Windows pass hosted CI on the released revision, macOS is <span class="tag warn">NOT_VERIFIED</span>.</p>
 <pre tabindex="0"><code>git clone https://github.com/ShabiLev/shabi-agent-platform shabi-agent-platform
 cd shabi-agent-platform
 python -m venv .venv
@@ -274,7 +275,7 @@ source .venv/bin/activate        # Windows Git Bash: source .venv/Scripts/activa
 python -m pip install -e .
 shabi doctor
 shabi audit                      # expect: PASS: all registries and cross-references are valid</code></pre>
-  <p><span class="nolink" role="note">Repository link available at launch</span></p>
+  <p>Links: <a href="https://github.com/ShabiLev/shabi-agent-platform">repository</a>, <a href="https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1">release v0.4.0-preview.1</a> (source export and checksums attached), <a href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/public/QUICKSTARTS.md">quickstart</a>, <a href="https://github.com/ShabiLev/shabi-agent-platform/discussions">discussions</a>.</p>
   <h3>Documentation in the repository</h3>
   <ul class="plain">
     <li><code>docs/QUICKSTART.md</code>: first successful run, offline, in a few steps (no time claim is made).</li>
@@ -287,7 +288,7 @@ shabi audit                      # expect: PASS: all registries and cross-refere
 
 <section id="demos">
   <div class="eyebrow">Real demonstrations</div><h2>Only what exists</h2>
-  <p>Three real outputs captured on 2026-12-01 from a source checkout, plus the Mission Control fixture recording above. There are no recorded end-to-end agent sessions and no benchmarks yet. Five recordings on synthetic data exist as drafts for later publication; none shows a live AI agent.</p>
+  <p>Three real outputs captured on 2026-12-01 from a source checkout, plus the Mission Control fixture recording above. There are no recorded end-to-end agent sessions and no benchmarks yet. Five recordings on synthetic data are in the <a href="#videos">video gallery</a>; none shows a live AI agent.</p>
   <div class="grid2">
     <div><h3>Dry-run quickstart on a synthetic project</h3>
 <pre tabindex="0"><code>$ shabi quickstart
@@ -318,6 +319,54 @@ Gates: automated_tests, evidence_report</code></pre>
   <p>Abbreviated from the real output (skills list omitted). The plan names the work; it did not execute it.</p>
 </section>
 
+<section id="videos">
+  <div class="eyebrow">Video gallery</div><h2>Five short recordings on synthetic data</h2>
+  <p>Real sessions of the product on <strong>synthetic fixture data</strong>; none shows a live AI agent, none has narration, and every one carries English captions. A video loads only when you press play.</p>
+  <div class="vgrid">
+    <figure class="vcard">
+      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/01-teaser.png" aria-label="Teaser, 30 s">
+        <source src="assets/video/01-teaser.webm" type="video/webm">
+        <track kind="captions" src="assets/video/captions/01-teaser.vtt" srclang="en" label="English" default>
+        <a href="assets/video/01-teaser.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/01-teaser.vtt">captions</a>.
+      </video>
+      <figcaption><strong>Teaser</strong> (30 s, no audio, captions on). A short preview: why repeating AI instructions in every project does not scale, the one small project file, the honest PLAN_ONLY result of the quickstart, and a look at Mission Control on synthetic data. <a href="assets/video/01-teaser.webm" download>Download WebM</a></figcaption>
+    </figure>
+    <figure class="vcard">
+      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/02-how-it-works.png" aria-label="How it works, 1 min 30 s">
+        <source src="assets/video/02-how-it-works.webm" type="video/webm">
+        <track kind="captions" src="assets/video/captions/02-how-it-works.vtt" srclang="en" label="English" default>
+        <a href="assets/video/02-how-it-works.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/02-how-it-works.vtt">captions</a>.
+      </video>
+      <figcaption><strong>How it works</strong> (1 min 30 s, no audio, captions on). How a request flows from the Conductor through the plan, governed capabilities, runtime, evidence and review to the release gate, with real command output. <a href="assets/video/02-how-it-works.webm" download>Download WebM</a></figcaption>
+    </figure>
+    <figure class="vcard">
+      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/03-first-project.png" aria-label="Your first project, 3 min 39 s">
+        <source src="assets/video/03-first-project.webm" type="video/webm">
+        <track kind="captions" src="assets/video/captions/03-first-project.vtt" srclang="en" label="English" default>
+        <a href="assets/video/03-first-project.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/03-first-project.vtt">captions</a>.
+      </video>
+      <figcaption><strong>Your first project</strong> (3 min 39 s, no audio, captions on). A walkthrough on a synthetic project: install from source, doctor and audit, quickstart and init, a failing test, the plan, a dry run, a policy refusal and rollback. <a href="assets/video/03-first-project.webm" download>Download WebM</a></figcaption>
+    </figure>
+    <figure class="vcard">
+      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/04-mission-control.png" aria-label="Mission Control, 1 min 37 s">
+        <source src="assets/video/04-mission-control.webm" type="video/webm">
+        <track kind="captions" src="assets/video/captions/04-mission-control.vtt" srclang="en" label="English" default>
+        <a href="assets/video/04-mission-control.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/04-mission-control.vtt">captions</a>.
+      </video>
+      <figcaption><strong>Mission Control</strong> (1 min 37 s, no audio, captions on). A tour of the local dashboard on synthetic fixture data: progress, token labels that are never added together, log integrity, task detail and the catalog. <a href="assets/video/04-mission-control.webm" download>Download WebM</a></figcaption>
+    </figure>
+    <figure class="vcard">
+      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/05-practical-workflow.png" aria-label="Practical workflow, 1 min 27 s">
+        <source src="assets/video/05-practical-workflow.webm" type="video/webm">
+        <track kind="captions" src="assets/video/captions/05-practical-workflow.vtt" srclang="en" label="English" default>
+        <a href="assets/video/05-practical-workflow.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/05-practical-workflow.vtt">captions</a>.
+      </video>
+      <figcaption><strong>Practical workflow</strong> (1 min 27 s, no audio, captions on). A failing test, a plan, a dry run, a policy refusal, a real FAILED run, a fix and a second run, with the labels the platform actually reports. <a href="assets/video/05-practical-workflow.webm" download>Download WebM</a></figcaption>
+    </figure>
+  </div>
+  <p>The same files are attached to the <a href="https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1">release</a> with checksums.</p>
+</section>
+
 <section id="security">
   <div class="eyebrow">Security and privacy</div><h2>What the controls are, and are not</h2>
   <div class="cards">
@@ -333,10 +382,10 @@ Gates: automated_tests, evidence_report</code></pre>
 <section id="limits">
   <div class="eyebrow">Preview limitations</div><h2>Read before you rely on it</h2>
   <ul class="plain">
-    <li>Preview candidate. A full production release gate (<code>shabi release-gate</code>) is not passed, and a public-preview verdict is not yet GO.</li>
+    <li>Public preview, not a production release. The full production release gate (<code>shabi release-gate</code>) is not passed.</li>
     <li>0 of 8 harnesses are live-verified. Results from a live run are self-reported unless run in an isolation backend, and none has been validated live.</li>
     <li>No paired live benchmark exists, so no token, time or cost saving is claimed.</li>
-    <li>Self-run test results (7203 passed, 0 failed, 26 skipped at an earlier revision; hosted CI green on Ubuntu and Windows, Python 3.12) are consistency checks, not independent verification, and the version-staged candidate has not yet run hosted CI.</li>
+    <li>Test results are consistency checks, not independent verification: hosted CI on the released revision <code>819ffc0</code> is green (tests on Ubuntu and Windows with Python 3.12, clean install on both, and Chromium, Firefox and WebKit browser jobs; the public export's coverage floor is 80%), and the private development suite passed 7279, failed 0, skipped 26.</li>
     <li>Reviews so far are AI-assisted and labelled as such; no qualified human review is recorded.</li>
     <li>This site was checked by scripted tests (browser, keyboard, contrast, automated accessibility rules). That is not a manual audit and not a screen-reader certification.</li>
     <li>Licence: Apache-2.0 (see the LICENSE and NOTICE files in the repository).</li>
@@ -345,7 +394,7 @@ Gates: automated_tests, evidence_report</code></pre>
 
 <section id="faq">
   <div class="eyebrow">FAQ</div><h2>Common questions</h2>
-  <details><summary>Is it available now?</summary><p>Not yet. This is a preview candidate. The public repository, the tagged release and the download links appear only after the owner's approvals.</p></details>
+  <details><summary>Is it available now?</summary><p>Yes, as a public preview: the <a href="https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1">pre-release v0.4.0-preview.1</a> and the <a href="https://github.com/ShabiLev/shabi-agent-platform">repository</a> are public. It is not a production release; install is from source.</p></details>
   <details><summary>Do I need a model subscription or a paid service?</summary><p>No paid service is needed for planning, validation and Mission Control. Executing real tasks needs a harness you provide (for example Claude Code or Codex), under that tool's own terms.</p></details>
   <details><summary>What does the platform install in my project?</summary><p>One small <code>.shabi/project.yaml</code>, and only when you run <code>shabi init --apply</code>. The platform checkout is separate from your project.</p></details>
   <details><summary>Which data leaves my machine?</summary><p>The core features are designed to keep data local. A harness or model provider you connect may send prompts and code according to its own policy. Use synthetic data first.</p></details>
@@ -361,7 +410,7 @@ Gates: automated_tests, evidence_report</code></pre>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Roadmap, scrollable"><table>
     <thead><tr><th scope="col">Version</th><th scope="col">Theme</th><th scope="col">Status</th></tr></thead>
     <tbody>
-    <tr><th scope="row">v0.4.0</th><td>Verified agent runtime and governance (preview candidate)</td><td><span class="tag ok">preview candidate</span></td></tr>
+    <tr><th scope="row">v0.4.0</th><td>Verified agent runtime and governance (public preview)</td><td><span class="tag ok">public preview</span></td></tr>
     <tr><th scope="row">v0.5.0</th><td>FlowProof integration: independent gate evidence exchange and a release decision contract</td><td><span class="tag">planned</span></td></tr>
     <tr><th scope="row">v0.6.0</th><td>Knowledge layer: project knowledge packs and decision/history retrieval</td><td><span class="tag">planned</span></td></tr>
     <tr><th scope="row">v1.0.0</th><td>A stable, versioned release (planned)</td><td><span class="tag">planned</span></td></tr>
@@ -371,13 +420,18 @@ Gates: automated_tests, evidence_report</code></pre>
 
 <section id="community">
   <div class="eyebrow">Community and contributing</div><h2>Help improve it</h2>
-  <p>Contribution guidelines, a code of conduct and issue templates are prepared for the public repository. New agents, skills, tools and workflows are added by editing registered YAML or Markdown (see <code>docs/CONTRIBUTING_CAPABILITIES.md</code>); contributions that raise an evidence level must include the evidence. There is no community channel yet; one will be announced with the repository.</p>
+  <p>Contribution guidelines, a code of conduct and issue templates are in the repository. New agents, skills, tools and workflows are added by editing registered YAML or Markdown (see <code>docs/CONTRIBUTING_CAPABILITIES.md</code>); contributions that raise an evidence level must include the evidence. Questions and ideas go to <a href="https://github.com/ShabiLev/shabi-agent-platform/discussions">GitHub Discussions</a>; bugs go to <a href="https://github.com/ShabiLev/shabi-agent-platform/issues">issues</a>; security problems are reported privately (see <code>SECURITY.md</code>).</p>
 </section>
 
 <section id="download">
   <div class="eyebrow">GitHub and downloads</div><h2>Repository and releases</h2>
-  <p><span class="nolink" role="note">Repository link available at launch</span></p>
-  <p style="margin-top:12px">Source, release notes and the tagged preview (<code>v0.4.0-preview.1</code>) will be published there. Until then there is nothing to download, and this page deliberately contains no links to a repository that does not exist.</p>
+  <ul class="plain">
+    <li><a href="https://github.com/ShabiLev/shabi-agent-platform">Repository</a></li>
+    <li><a href="https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1">Release v0.4.0-preview.1</a>: source export tarball, the five videos and <code>SHA256SUMS.txt</code> (verify with <code>sha256sum -c SHA256SUMS.txt</code>).</li>
+    <li><a href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/public/RELEASE_NOTES_v0.4.0-preview.1.md">Release notes</a> and <a href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/public/QUICKSTARTS.md">quickstart</a></li>
+    <li><a href="https://github.com/ShabiLev/shabi-agent-platform/discussions">Discussions</a>, <a href="https://github.com/ShabiLev/shabi-agent-platform/issues">issues</a></li>
+  </ul>
+  <p style="margin-top:12px">Install is from source only (see <a href="#install">Install</a>). The pre-release carries the version tag <code>v0.4.0-preview.1</code>; the Python package version is <code>0.4.0rc1</code>.</p>
 </section>
 </main>
 <footer>Shabi Agent Platform preview. Static page: no analytics, no cookies, no third-party requests. Design goals are not guarantees; see the labels on each capability.</footer>

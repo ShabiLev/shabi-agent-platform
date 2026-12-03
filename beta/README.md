@@ -1,6 +1,6 @@
-# Closed-beta kit (DRAFT; nothing here starts a beta, and no beta has run)
+# Closed-beta kit (nothing here starts a beta, and no beta has run)
 
-Status: the beta is NOT STARTED. It needs the owner's approval, an audited beta export (never the private master repository) and 5 to 10 consenting volunteers named by the owner. This kit contains no participants, results, quotes or metrics. Every command in `FIRST_TASK_TUTORIAL.md` was executed once by the author on 2026-12-01; see `VERIFICATION_LOG.md`. That run is an author check, not a participant result.
+Status: the beta is NOT STARTED. The public preview is released; a beta would additionally need 5 to 10 consenting volunteers named by the maintainer. This kit contains no participants, results, quotes or metrics. Every command in `FIRST_TASK_TUTORIAL.md` was executed once by the author on 2026-12-01; see `VERIFICATION_LOG.md`. That run is an author check, not a participant result.
 
 | File | Purpose |
 |---|---|

@@ -5,8 +5,8 @@
 Please report suspected vulnerabilities privately. Do not open a public issue
 containing exploit details, credentials, or personal data.
 
-Use the repository's private security-advisory feature if it is enabled, or
-contact the maintainers through the channel listed in the repository profile.
+Use the repository's private vulnerability reporting (Security tab, "Report a vulnerability"):
+https://github.com/ShabiLev/shabi-agent-platform/security/advisories/new
 Include the affected version, reproduction steps, and the impact you observed.
 
 ## What to expect
