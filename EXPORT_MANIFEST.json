@@ -11,7 +11,7 @@
   "launch/",
   "prompts/"
  ],
- "export_tree_sha256": "a839f86eba58f6acd1be92eac73b258d973b1327ba4f93d935edce226fee1d01",
+ "export_tree_sha256": "6eb3195792dcc8be27bd9172ed3d174645550519f6c4da2dd36bf6d38907f4c6",
  "files": [
   {
    "path": ".env.example",
@@ -55,8 +55,8 @@
   },
   {
    "path": ".github/workflows/quality.yml",
-   "sha256": "68e404d1794afa741e8fbaff14f83431413d1b9bf7fc3efdb558d3e06f1ca63b",
-   "size": 8911
+   "sha256": "307f3ecb938beff9a448bd62f74341d9888757551c6a3f52a8cfe671e7d1ac33",
+   "size": 8885
   },
   {
    "path": ".gitignore",
@@ -900,7 +900,7 @@
   },
   {
    "path": "docs/ADDING_COMMANDS.md",
-   "sha256": "835629cac749cbaa7f9b8ad72c4efae09bab1b3a0aa7af797065b085fa751f68",
+   "sha256": "4d94c8e3f5e7225174b5d4c453ffb2d8e35edd57c45972ad623f539a96eb50d3",
    "size": 1246
   },
   {
@@ -6860,7 +6860,7 @@
   },
   {
    "path": "tests/test_w3_doctor_native_packaging.py",
-   "sha256": "16cbba07847a697a94777bc5e15f065029495303d69ceb0db58c633986d24022",
+   "sha256": "838769d4df174594dfbfb3c9ef4fd9383bc7af141101335877be6c30a550a795",
    "size": 23020
   },
   {
@@ -7494,53 +7494,55 @@
   }
  ],
  "public_url": "https://github.com/ShabiLev/shabi-agent-platform",
- "rules_sha256": "247e1aeb44e9e74669d85d16f4dee36c4c133ba67ba02ff00cb304a1fe91e4ef",
- "rules_source": "9014229c8c6bbe11076df7a0b1f377d26ee1ef9f:launch/export/export-rules.yaml",
+ "rules_sha256": "17de66e41504ba69970d8851031c4d2041d553631f12e4a576e8f882c2dc3c15",
+ "rules_source": "fe3b772d50cc7b815ee7317f7b5f5da3b8e79de4:launch/export/export-rules.yaml",
  "schema": "shabi-public-export-manifest/1",
- "source_sha": "9014229c8c6bbe11076df7a0b1f377d26ee1ef9f",
- "source_tree": "5914fcf5d002dbc7f90a648fe4069061b5c1a5e2",
+ "source_sha": "fe3b772d50cc7b815ee7317f7b5f5da3b8e79de4",
+ "source_tree": "ef2e3d5b5392298799623f63d78aecf19f0be07c",
  "status": "FINAL candidate (not published)",
  "substitution_counts": {
   "rule-0": 1,
   "rule-1": 1,
-  "rule-10": 1,
+  "rule-10": 0,
   "rule-11": 1,
   "rule-12": 1,
   "rule-13": 1,
   "rule-14": 1,
   "rule-15": 1,
   "rule-16": 1,
-  "rule-17": 4,
+  "rule-17": 1,
   "rule-18": 1,
-  "rule-19": 1,
-  "rule-2": 26,
-  "rule-20": 3,
-  "rule-21": 3,
-  "rule-22": 1,
-  "rule-23": 1,
-  "rule-24": 0,
-  "rule-25": 3,
-  "rule-26": 1,
-  "rule-27": 14,
+  "rule-19": 4,
+  "rule-2": 3,
+  "rule-20": 1,
+  "rule-21": 1,
+  "rule-22": 3,
+  "rule-23": 3,
+  "rule-24": 1,
+  "rule-25": 1,
+  "rule-26": 0,
+  "rule-27": 3,
   "rule-28": 1,
-  "rule-29": 10,
-  "rule-3": 4,
-  "rule-30": 0,
-  "rule-31": 1,
+  "rule-29": 14,
+  "rule-3": 1,
+  "rule-30": 1,
+  "rule-31": 10,
   "rule-32": 0,
   "rule-33": 1,
-  "rule-4": 1,
-  "rule-5": 3,
-  "rule-6": 5,
-  "rule-7": 1,
-  "rule-8": 0,
+  "rule-34": 0,
+  "rule-35": 1,
+  "rule-4": 26,
+  "rule-5": 4,
+  "rule-6": 1,
+  "rule-7": 3,
+  "rule-8": 5,
   "rule-9": 1
  },
  "unmatched_substitutions": [
-  "rule-8",
-  "rule-24",
-  "rule-30",
-  "rule-32"
+  "rule-10",
+  "rule-26",
+  "rule-32",
+  "rule-34"
  ],
  "unresolved_placeholders": []
 }
