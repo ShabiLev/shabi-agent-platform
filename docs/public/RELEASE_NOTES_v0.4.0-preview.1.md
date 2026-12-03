@@ -1,6 +1,6 @@
-# Shabi Agent Platform v0.4.0-preview.1: release notes (DRAFT)
+# Shabi Agent Platform v0.4.0-preview.1: release notes
 
-Git tag `v0.4.0-preview.1`; Python package version `0.4.0rc1` (PEP 440 form of the same preview). **Public preview, not a production release.** Not approved or published; publication needs the owner's approvals. Facts come from `CHANGELOG.md`, `docs/release/v0.4.0/PUBLIC_PREVIEW_ASSESSMENT.md`, `PREVIEW_SCOPE_MATRIX.md`, `the maintainer's private claim ledger` and commands run on 2026-12-01. The full production gate (`shabi release-gate`) is unchanged and not passed.
+Git tag `v0.4.0-preview.1`; Python package version `0.4.0rc1` (PEP 440 form of the same preview). **Public preview, not a production release.** Published as a GitHub pre-release: [release page](https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1); [website](https://shabilev.github.io/shabi-agent-platform/); [repository](https://github.com/ShabiLev/shabi-agent-platform). Facts come from `CHANGELOG.md`, `docs/release/v0.4.0/PUBLIC_PREVIEW_ASSESSMENT.md`, `PREVIEW_SCOPE_MATRIX.md`, `the maintainer's private claim ledger` and commands run on 2026-12-01. The full production gate (`shabi release-gate`) is unchanged and not passed.
 
 ## Highlights
 - **Verified execution runtime.** `shabi run --execute` runs plans in a sandboxed clone under a command policy and records evidence derived from what actually ran. A task is `verified` only with resolvable evidence; blocked and failed tasks are never reported as verified, and a plan with blocked tasks ends `INCOMPLETE`. The only real provider is the deterministic `local_command` reference provider (not an AI agent).
@@ -12,7 +12,8 @@ Git tag `v0.4.0-preview.1`; Python package version `0.4.0rc1` (PEP 440 form of t
 - **Release tooling.** `shabi release-gate` (never prints GO), `shabi final-report`, `shabi sbom`, `shabi readiness`, `shabi harness-matrix`, `shabi native-verify`.
 
 ## Verification summary
-- Local test suite (Windows, hash-locked environment) at code tree `e8ccd40`: 7203 passed, 0 failed, 26 skipped (environment limits on Windows). Hosted CI at `e8ccd40`: green on ubuntu-latest and windows-latest, Python 3.12. This is not independent verification, and hosted CI has not yet run on the version-staged candidate or on the exported public repository.
+- Hosted CI on the released revision `819ffc0` (public repository, `quality` workflow): all seven required jobs green: tests on ubuntu-latest and windows-latest (Python 3.12), clean install and uninstall on both, and real-browser tests on Chromium, Firefox and WebKit. The public export's test set is smaller than the private development suite (internal evidence tests are not exported), so its coverage floor is 80%.
+- Private development suite (Windows, hash-locked environment): 7279 passed, 0 failed, 26 skipped. This is not independent verification.
 - Of 334 tracked requirements: 247 implemented and verified by AI-assisted review, 79 blocked on external prerequisites, 4 partial, 3 disabled by decision, 1 not started. No qualified human review (domain expert, accessibility, security acceptance) has happened. AI-assisted review is not a human review.
 - Dependency audit (pip-audit, 2026-12-01): no known vulnerabilities in the 37 pinned packages of the Python 3.12 lock on that date. Not a guarantee for future advisories.
 - Checked on 2026-12-01 (Windows 11, Python 3.13.13, fresh venv, editable install): `shabi --help`, `doctor`, `audit`, `quickstart`, `init`, `validate`, `plan`, `profile`, `broker`, `run` (dry run), `harness-matrix`, `native-verify`, `mission-control serve --demo` and `register`/`report`.
@@ -21,7 +22,7 @@ Git tag `v0.4.0-preview.1`; Python package version `0.4.0rc1` (PEP 440 form of t
 - **No AI harness is verified live.** Claude Code and Codex are `PARTIAL_CONFIG_ONLY`; the Gemini CLI adapter was written from public documentation and never run. A hand-written PASS file is rejected as evidence.
 - **Container isolation** is wired into `shabi run --isolation` but has only run against fake engines. The **model gateway** client has only run against a local fake server. Both are disabled by default and not live-verified.
 - **Install is from source only.** No PyPI package, installer, Docker image or Homebrew formula.
-- Operating systems: Windows 11 (Python 3.13) tested locally; Ubuntu and Windows (Python 3.12) in hosted CI. macOS and Python 3.11 are untested.
+- Operating systems: Windows 11 (Python 3.13) tested locally; Ubuntu and Windows (Python 3.12) in hosted CI on the released revision. macOS and Python 3.11 are untested.
 - Gates are stated in plans; native enforcement inside a harness is not verified.
 - Secret detection and role matching are heuristic. Residual risks in `docs/THREAT_MODEL.md` are listed and not yet accepted by an independent reviewer.
 - No benchmark was measured and no token, cost or time saving is claimed. No security or accessibility certification is claimed.

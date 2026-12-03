@@ -1,4 +1,4 @@
-# CANDIDATE (not active): GitHub Pages deployment of the static site in ./site. Copy to .github/workflows/pages.yml in the PUBLIC repository only.
+# GitHub Pages deployment of the static site in ./site (active in the public repository).
 # Third-party actions are pinned to full commit SHAs. Least privilege: read contents, write only the Pages deployment.
 name: pages
 on:

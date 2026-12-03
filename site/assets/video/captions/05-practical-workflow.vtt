@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.280 --> 00:00:06.290
+A practical workflow on a synthetic project: one failing test,
+from plan to what the evidence says.
+
+00:00:06.290 --> 00:00:13.306
+Step 1. The test fails. add() returns a minus b.
+
+00:00:13.306 --> 00:00:23.313
+Step 2. Ask the Conductor for a plan: a low-risk bug fix, with
+gates that include independent review and an evidence report.
+
+00:00:23.313 --> 00:00:31.319
+Step 3. A dry run is only a plan. PLAN_ONLY: nothing executed,
+nothing verified.
+
+00:00:31.319 --> 00:00:38.328
+Step 4. Execution on an untrusted tree is refused by policy.
+
+00:00:38.328 --> 00:00:48.338
+Step 5. With an explicit opt-in the reference runner executes
+the plan's test. It fails, and the task is reported failed.
+
+00:00:48.338 --> 00:00:56.343
+Step 6. A person fixes the code and commits it (the commit is
+not shown). The fix is the only change.
+
+00:00:56.343 --> 00:01:08.350
+Step 7. Run the plan again. The task is verified, but read the
+status: EXECUTED_UNISOLATED, with results self-reported.
+
+00:01:08.350 --> 00:01:17.353
+The runner also reports tdd_validation INVALID: no RED
+evidence was bound to a code change. Shabi shows this instead
+of hiding it.
+
+00:01:17.353 --> 00:01:26.361
+Takeaways: failures stay failures, policy refuses what is
+untrusted, and the result states its own evidence level.

@@ -5,6 +5,7 @@ binary_fixture_globs:
   - "tests/browser/baselines/**"
   # reviewed, committed launch media (screenshots/thumbnails/fixture capture); owner reviews before any public use
   - "site/assets/**"
+  - "site/assets/**"
   - "launch/video/thumbnails/**"
   - "launch/video/*.webm"
   - "launch/video/renders/**"

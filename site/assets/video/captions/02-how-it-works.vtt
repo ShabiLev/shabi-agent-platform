@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.145 --> 00:00:04.161
+How Shabi works, in about a minute.
+
+00:00:04.161 --> 00:00:15.174
+One central repository holds the agents, skills, tools,
+workflows and policies. A project only adds one small file.
+
+00:00:15.174 --> 00:00:18.188
+A request goes through a fixed path, from the Conductor to the
+gate.
+
+00:00:18.188 --> 00:00:21.592
+The Conductor classifies intent and risk.
+
+00:00:21.592 --> 00:00:25.002
+The plan lists tasks, allowed paths and the evidence each must
+produce.
+
+00:00:25.002 --> 00:00:28.404
+Governed tools, skills and agents are selected.
+
+00:00:28.404 --> 00:00:31.805
+The runtime executes only what a real provider runs.
+
+00:00:31.805 --> 00:00:35.219
+A task is verified only with evidence.
+
+00:00:35.219 --> 00:00:40.629
+The workflow names an independent review step and forbids
+self-approval in review-chain checks; nothing enforces it
+inside an AI tool.
+
+00:00:40.629 --> 00:00:44.034
+The release gate gives a preliminary assessment and lists
+blockers.
+
+00:00:44.034 --> 00:00:55.041
+Here is the Conductor on a real request, in a synthetic
+project: a bug fix, low risk.
+
+00:00:55.041 --> 00:01:04.058
+Without a connected provider, a run is only a plan. It says
+so: PLAN_ONLY, nothing executed, nothing verified.
+
+00:01:04.058 --> 00:01:13.060
+When a test fails, the task is reported FAILED. It is never
+shown as verified.
+
+00:01:13.060 --> 00:01:25.064
+Evidence levels are shown per capability. Claude Code and
+Codex are PARTIAL_CONFIG_ONLY; the Gemini CLI adapter has
+never run.
+
+00:01:25.064 --> 00:01:29.079
+One request. Verified outcomes. Evidence levels are shown per
+capability.

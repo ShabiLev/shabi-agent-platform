@@ -9,7 +9,7 @@ Sources: `docs/public/SUPPORT_MATRIX.md`, `docs/public/RELEASE_NOTES_v0.4.0-prev
 - Mission Control has been tested in real browsers on fixture data; it has not been fed by a live AI session.
 - No benchmark has been measured. No token, cost or time saving is claimed or should be assumed.
 - No security, accessibility or screen-reader certification exists. Secret detection and role matching are heuristic.
-- Platforms: Windows 11 with Python 3.13 was exercised locally. Hosted CI ran Ubuntu and Windows with Python 3.12 on earlier commits, not yet on the exported beta revision. macOS and Python 3.11 are untested.
+- Platforms: Windows 11 with Python 3.13 was exercised locally. Hosted CI runs Ubuntu and Windows with Python 3.12 and is green on the released revision `819ffc0`. macOS and Python 3.11 are untested.
 - Install is from source only.
 - Licence: Apache-2.0 (see `LICENSE` and `NOTICE`).
 

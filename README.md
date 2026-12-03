@@ -1,7 +1,7 @@
 # Shabi Agent Platform
 
 > **PUBLIC PREVIEW (v0.4.0-preview.1, package version 0.4.0rc1). Not a production release.**
-> This candidate has not been approved for publication. Everything below was checked against the repository on 2026-12-01; anything not checked says so.
+> Released as the pre-release [`v0.4.0-preview.1`](https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1). Links: [repository](https://github.com/ShabiLev/shabi-agent-platform), [release](https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1), [website](https://shabilev.github.io/shabi-agent-platform/), [quickstart](docs/public/QUICKSTARTS.md), [discussions](https://github.com/ShabiLev/shabi-agent-platform/discussions). Capability statements below were checked against the repository on 2026-12-01 and hosted CI is green on the released revision; anything not checked says so. This preview does not verify any AI harness live, certifies nothing about security, and claims no token saving.
 
 **One request. Verified outcomes.** and **AI that works. Quality that proves it.** are design goals, not guarantees. Evidence levels are shown per capability in this document, and many capabilities are **not live-verified** (no AI harness has been verified in a live session).
 
@@ -124,9 +124,9 @@ shabi doctor     # ends "Overall: READY WITH WARNINGS" on a machine without opti
 shabi audit      # must end: PASS: all registries and cross-references are valid
 ```
 
-Uninstall: `python -m pip uninstall shabi-agent-platform`. There is no PyPI package: `https://github.com/ShabiLev/shabi-agent-platform` is a placeholder because the public repository does not exist yet.
+Uninstall: `python -m pip uninstall shabi-agent-platform`. There is no PyPI package; install from the repository (`https://github.com/ShabiLev/shabi-agent-platform`) or from the release tag.
 
-**Tested on:** Windows 11, Python 3.13.13, 2026-12-01: editable install from a local checkout into a fresh virtual environment, then `shabi --help`, `shabi doctor`, `shabi audit` and the commands in sections 10 to 12. Hosted CI (Python 3.12) is green on ubuntu-latest and windows-latest for the earlier commit `e8ccd40`; it has not yet run on the version-staged candidate. macOS and Python 3.11 are not tested.
+**Tested on:** Windows 11, Python 3.13.13, 2026-12-01: editable install from a local checkout into a fresh virtual environment, then `shabi --help`, `shabi doctor`, `shabi audit` and the commands in sections 10 to 12. Hosted CI (Python 3.12) is green on ubuntu-latest and windows-latest, with clean-install jobs on both and Chromium, Firefox and WebKit browser jobs, on the released revision `819ffc0`; the release notes link the run. macOS and Python 3.11 are not tested.
 
 ## 10. Connecting an existing project
 
@@ -237,7 +237,7 @@ Read `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md`. Useful first contributions: a r
 
 ## 19. Support and issue reporting
 
-- Bugs and questions: open an issue at `https://github.com/ShabiLev/shabi-agent-platform/issues` (placeholder until the public repository exists) with your OS, Python version, `shabi --help | head -1`, the exact command and the output.
+- Bugs and questions: open an issue at `https://github.com/ShabiLev/shabi-agent-platform/issues` (or ask in [Discussions](https://github.com/ShabiLev/shabi-agent-platform/discussions)) with your OS, Python version, `shabi --help | head -1`, the exact command and the output.
 - Vulnerabilities: report privately as described in `SECURITY.md`; do not post exploit details publicly.
 - No response-time guarantee is made. See [FAQ_TROUBLESHOOTING.md](docs/public/FAQ_TROUBLESHOOTING.md) first.
 

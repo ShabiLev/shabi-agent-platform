@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.281 --> 00:00:07.289
+Your first project: from a fresh clone to a first honest
+result, using the offline core only.
+
+00:00:07.289 --> 00:00:15.300
+The problem: every project copies its own AI instructions, and
+nothing says what was actually checked.
+
+00:00:15.300 --> 00:00:25.311
+This is what the repository contains: agents, skills, tools,
+workflows and policies as YAML and Markdown, plus adapters,
+schemas, docs and the Python source.
+
+00:00:25.311 --> 00:00:30.823
+Agents are capability compositions: skills plus tools plus
+policies, not giant prompts.
+
+00:00:30.823 --> 00:00:36.338
+Skills are reusable procedures, such as root-cause analysis or
+API testing.
+
+00:00:36.338 --> 00:00:41.853
+Tools are governed: each has a trust tier and a status.
+
+00:00:41.853 --> 00:00:47.364
+Workflows chain the steps for a kind of work, such as a bug
+fix.
+
+00:00:47.364 --> 00:00:59.370
+Install from source, in a virtual environment. These commands
+come from docs/QUICKSTART.md. There is no package-index or
+container install.
+
+00:00:59.370 --> 00:01:10.378
+Run shabi doctor. READY WITH WARNINGS is normal: missing
+optional tools are only warnings.
+
+00:01:10.378 --> 00:01:18.388
+Run shabi audit. It must end with PASS: all registries and
+cross-references are valid.
+
+00:01:18.388 --> 00:01:23.396
+Now the project. This one is a tiny synthetic folder with a
+function and one test.
+
+00:01:23.396 --> 00:01:32.399
+shabi quickstart rehearses everything and writes nothing. The
+honest result is PLAN_ONLY.
+
+00:01:32.399 --> 00:01:45.406
+shabi init previews the one small file. It detects the stack,
+defaults the data classification to CONFIDENTIAL, and keeps
+external egress off.
+
+00:01:45.406 --> 00:01:51.412
+Add --apply to write it. It never overwrites an existing file.
+
+00:01:51.412 --> 00:01:59.416
+Then validate. It checks the file against the schema and the
+installed platform version.
+
+00:01:59.416 --> 00:02:05.430
+shabi project shows what the platform now knows about the
+folder.
+
+00:02:05.430 --> 00:02:12.441
+Now a task. The synthetic test really fails, because add()
+subtracts.
+
+00:02:12.441 --> 00:02:24.451
+Ask the Conductor to plan it. It classifies the work as a low-
+risk bug fix, and picks a team, skills and gates from the
+registries.
+
+00:02:24.451 --> 00:02:32.460
+The profile sets the depth. The risk could not be shown to be
+trivial, so it fails safe to STANDARD.
+
+00:02:32.460 --> 00:02:40.469
+Run the plan without options: it is a dry run. PLAN_ONLY,
+nothing executed.
+
+00:02:40.469 --> 00:02:49.473
+Asking it to execute is refused: this tree is not operator-
+trusted, so nothing ran.
+
+00:02:49.473 --> 00:03:01.478
+Work and evidence are organised in three places: the plan
+holds tasks and expected evidence, an evidence store holds
+hashed results, and Mission Control reads both.
+
+00:03:01.478 --> 00:03:15.492
+Read the evidence level of each capability before you trust
+it.
+
+00:03:15.492 --> 00:03:25.506
+What works now: the offline core. Install, doctor, audit,
+init, validate, plan, the dry run, and the local Mission
+Control dashboard.
+
+00:03:25.506 --> 00:03:32.514
+To roll back, delete .shabi/project.yaml. Nothing else was
+changed in your project.
+
+00:03:32.514 --> 00:03:38.515
+One request. Verified outcomes. Evidence levels are shown per
+capability. Thanks for watching.

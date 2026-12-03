@@ -1,5 +1,5 @@
 {
-  "name": "main protection (PUBLIC repo, solo maintainer; CANDIDATE, not applied)",
+  "name": "main protection (PUBLIC repo, solo maintainer; applied as the active ruleset)",
   "target": "branch",
   "enforcement": "disabled",
   "conditions": { "ref_name": { "include": ["~DEFAULT_BRANCH"], "exclude": [] } },

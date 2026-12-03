@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.4.0rc1] - public preview candidate v0.4.0-preview.1 (date set when the tag is created) -Verified Agent Runtime, Governance & Self-Improving Platform
+## [0.4.0rc1] - public preview v0.4.0-preview.1 (released 2026-12-03) -Verified Agent Runtime, Governance & Self-Improving Platform
 
 Delivered as staged vertical slices on `feat/v0.4.0-verified-agent-runtime-governance`;
 this section grows with each slice and the version/date are finalized at release.
