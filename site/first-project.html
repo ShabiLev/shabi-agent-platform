@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Connect a project step by step: preview, apply, validate, plan and optional assistant files, with copyable commands.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<title>First Project - Shabi Agent Platform</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem("shabi-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sr" role="status" id="cstatus"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Site">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Shabi Agent Platform<small>Public preview &middot; v0.4.0-preview.1</small></span></a>
+  <nav aria-label="Main">
+<div class="grp">OVERVIEW</div>
+<a class="nl" href="index.html" title="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="lbl">Home</span></a>
+<a class="nl" href="how-it-works.html" title="How It Works"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h6v5H5zM13 15h6v5h-6zM8 9v3a3 3 0 003 3h2"/></svg><span class="lbl">How It Works</span></a>
+<div class="grp">GET STARTED</div>
+<a class="nl" href="installation.html" title="Installation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg><span class="lbl">Installation</span></a>
+<a class="nl" href="first-project.html" aria-current="page" title="First Project"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4c3 0 6 3 6 6-3 0-6 3-9 6l-3-3c3-3 6-9 6-9zM8 13l-4 1 2 4 4-2M15 8h.01"/></svg><span class="lbl">First Project</span></a>
+<a class="nl" href="mission-control.html" title="Mission Control"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1116 0M12 17l4-6M8 20h8"/></svg><span class="lbl">Mission Control</span></a>
+<div class="grp">EXPLORE</div>
+<a class="nl" href="agents-skills.html" title="Agents &amp; Skills"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8a2.5 2.5 0 110 5M17 15c2.5 0 4 1.7 4 4"/></svg><span class="lbl">Agents &amp; Skills</span></a>
+<a class="nl" href="workflows.html" title="Workflows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h5v4H4zM15 5h5v4h-5zM9.5 7h5M4 15h5v4H4zM12 9v8h-3M15 15h5v4h-5z"/></svg><span class="lbl">Workflows</span></a>
+<a class="nl" href="integrations.html" title="Integrations"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></svg><span class="lbl">Integrations</span></a>
+<div class="grp">RESOURCES</div>
+<a class="nl" href="videos.html" title="Videos &amp; Guides"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4l14 8-14 8z"/></svg><span class="lbl">Videos &amp; Guides</span></a>
+<a class="nl" href="documentation.html" title="Documentation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 002 2h13"/></svg><span class="lbl">Documentation</span></a>
+<a class="nl" href="roadmap.html" title="Roadmap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span class="lbl">Roadmap</span></a>
+<a class="nl" href="community.html" title="Community"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><span class="lbl">Community</span></a>
+  </nav>
+  <div class="sbfoot">
+    <button type="button" class="nl sbtoggle" id="sbtoggle" aria-expanded="true" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg><span class="lbl">Collapse</span></button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main-col">
+<header class="hdr">
+  <button type="button" class="ib" id="navopen" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Get Started</span> / <b aria-current="page">First Project</b></nav>
+  <button type="button" class="ib" id="themebtn" aria-label="Auto theme. Activate to change the colour theme."><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Auto</span></button>
+  <a class="ib" href="https://github.com/ShabiLev/shabi-agent-platform" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1-4-2-6-2m12 4v-3a3 3 0 00-1-2c3 0 6-1.5 6-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 3 6 6 6a3 3 0 00-1 2v3"/></svg><span class="ghlabel">GitHub</span></a>
+</header>
+<main id="main" class="content">
+<h1>First Project</h1>
+<p class="lead">Connect a project step by step. Every command below is a real <code>shabi</code> command; the ones that change files say so.</p>
+<dl class="glance">
+  <div><dt>What is it?</dt><dd>A guided path from "installed" to "my project is connected and I have a plan", with copyable commands for your project type and shell.</dd></div>
+  <div><dt>Why use it?</dt><dd>It shows exactly what is written to your project, lets you undo it, and keeps previewing, applying and executing clearly separate.</dd></div>
+  <div><dt>How do I use it?</dt><dd>Choose your options on the left; follow the numbered steps on the right and use the Copy buttons.</dd></div>
+  <div><dt>Prerequisites</dt><dd>The platform <a href="installation.html">installed</a> and a project folder. A git repository is recommended so you can inspect changes.</dd></div>
+  <div><dt>Expected result</dt><dd>A <code>.shabi/project.yaml</code> file that passes <code>shabi validate</code>, and a plan that ends <code>PLAN_ONLY</code>. Optionally, skill files for your assistant.</dd></div>
+  <div><dt>Limitations</dt><dd>Nothing here runs an AI assistant or executes your tasks. Syncing assistant files does not make that assistant verified or run work under the platform's gates.</dd></div>
+</dl>
+
+<div class="wiz">
+  <form id="wizform" onsubmit="return false" aria-label="First-project options">
+    <fieldset><legend>1. Project type</legend>
+      <label class="opt"><input type="radio" name="ptype" value="web" checked><span>Web application</span></label>
+      <label class="opt"><input type="radio" name="ptype" value="api"><span>API service</span></label>
+      <label class="opt"><input type="radio" name="ptype" value="mobile"><span>Mobile app</span></label>
+      <label class="opt"><input type="radio" name="ptype" value="data"><span>Data or reporting</span></label>
+      <label class="opt"><input type="radio" name="ptype" value="qa"><span>QA automation</span></label>
+      <label class="opt"><input type="radio" name="ptype" value="docs"><span>Documents and research</span></label>
+    </fieldset>
+    <fieldset><legend>2. Your shell</legend>
+      <label class="opt"><input type="radio" name="shell" value="gitbash" checked><span>Windows Git Bash</span></label>
+      <label class="opt"><input type="radio" name="shell" value="ps"><span>Windows PowerShell</span></label>
+      <label class="opt"><input type="radio" name="shell" value="linux"><span>Linux or macOS</span></label>
+    </fieldset>
+    <fieldset><legend>3. How will you use it?</legend>
+      <label class="opt"><input type="radio" name="path" value="standalone" checked><span>Standalone CLI<small>plans and checks only</small></span></label>
+      <label class="opt"><input type="radio" name="path" value="claude"><span>With Claude Code<small>writes skill files; configuration support only</small></span></label>
+      <label class="opt"><input type="radio" name="path" value="codex"><span>With Codex<small>writes skill files; configuration support only</small></span></label>
+      <label class="opt"><input type="radio" name="path" value="generic"><span>Another assistant<small>plain instruction export</small></span></label>
+    </fieldset>
+    <fieldset><legend>4. Risk profile</legend>
+      <label class="opt"><input type="radio" name="profile" value="private" checked><span>private<small>personal or non-sensitive projects</small></span></label>
+      <label class="opt"><input type="radio" name="profile" value="corporate"><span>corporate<small>stricter privacy defaults</small></span></label>
+    </fieldset>
+    <fieldset><legend><label for="ploc">5. Project folder</label></legend>
+      <p id="ploc-help" style="margin:0 0 6px;font-size:14px;color:var(--muted)">Use a full path. Quotes and special characters are escaped for you.</p>
+      <input type="text" id="ploc" autocomplete="off" placeholder="leave empty for $HOME/my-project" aria-describedby="ploc-help">
+    </fieldset>
+  </form>
+  <div><div id="wiz-out"></div><div class="sr" role="status" id="wiz-status"></div></div>
+</div>
+<noscript><p>The generator needs JavaScript. Without it: <code>shabi init &lt;folder&gt;</code> previews, <code>shabi init &lt;folder&gt; --apply</code> writes <code>.shabi/project.yaml</code>, <code>shabi validate</code> checks it and <code>shabi quickstart &lt;folder&gt;</code> shows a dry-run plan.</p></noscript>
+<script>window.SHABI_WIZ = {"defaultPath": {"gitbash": "$HOME/my-project", "linux": "$HOME/my-project", "ps": "$HOME\\my-project"}, "install": {"gitbash": ["git clone --branch v0.4.0-preview.1 --depth 1 https://github.com/ShabiLev/shabi-agent-platform.git shabi-agent-platform", "cd shabi-agent-platform", "python -m venv .venv", "source .venv/Scripts/activate", "python -m pip install -e .", "shabi --help"], "linux": ["git clone --branch v0.4.0-preview.1 --depth 1 https://github.com/ShabiLev/shabi-agent-platform.git shabi-agent-platform", "cd shabi-agent-platform", "python3 -m venv .venv", "source .venv/bin/activate", "python -m pip install -e .", "shabi --help"], "ps": ["git clone --branch v0.4.0-preview.1 --depth 1 https://github.com/ShabiLev/shabi-agent-platform.git shabi-agent-platform", "cd shabi-agent-platform", "python -m venv .venv", ".\\.venv\\Scripts\\Activate.ps1", "python -m pip install -e .", "shabi --help"]}, "packs": {"api": "software-engineering", "data": "data-bi", "docs": "documents-research", "mobile": "software-engineering", "qa": "quality-engineering", "web": "software-engineering"}};</script>
+
+<h2>Roll back and troubleshoot</h2>
+<ul>
+  <li><strong>Undo the project file:</strong> delete <code>.shabi/project.yaml</code>. <code>shabi init</code> never overwrites an existing file, so re-running it is safe.</li>
+  <li><strong>Undo assistant files:</strong> <code>shabi sync claude|codex|generic &lt;folder&gt; --rollback</code>.</li>
+  <li><strong><code>shabi validate</code> fails:</strong> run it from inside the project folder; it reads <code>.shabi/project.yaml</code> there.</li>
+  <li><strong>The quoted folder contains spaces:</strong> keep the double quotes around it, as generated.</li>
+</ul>
+<p>Next: <a href="mission-control.html">see your project in Mission Control</a> or <a href="integrations.html">read what each assistant integration does</a>.</p>
+
+</main>
+<footer class="foot">Shabi Agent Platform v0.4.0-preview.1 (package 0.4.0rc1), a public preview. Apache-2.0. No analytics, no cookies, no external requests on this site. <a href="https://github.com/ShabiLev/shabi-agent-platform">GitHub</a> &middot; <a href="https://github.com/ShabiLev/shabi-agent-platform/discussions">Discussions</a> &middot; <a href="https://github.com/ShabiLev/shabi-agent-platform/issues">Issues</a> &middot; <a href="docs-limitations.html">Limitations</a></footer>
+</div>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The local dashboard for plans, tasks and evidence across your projects.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<title>Mission Control - Shabi Agent Platform</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem("shabi-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sr" role="status" id="cstatus"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Site">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Shabi Agent Platform<small>Public preview &middot; v0.4.0-preview.1</small></span></a>
+  <nav aria-label="Main">
+<div class="grp">OVERVIEW</div>
+<a class="nl" href="index.html" title="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="lbl">Home</span></a>
+<a class="nl" href="how-it-works.html" title="How It Works"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h6v5H5zM13 15h6v5h-6zM8 9v3a3 3 0 003 3h2"/></svg><span class="lbl">How It Works</span></a>
+<div class="grp">GET STARTED</div>
+<a class="nl" href="installation.html" title="Installation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg><span class="lbl">Installation</span></a>
+<a class="nl" href="first-project.html" title="First Project"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4c3 0 6 3 6 6-3 0-6 3-9 6l-3-3c3-3 6-9 6-9zM8 13l-4 1 2 4 4-2M15 8h.01"/></svg><span class="lbl">First Project</span></a>
+<a class="nl" href="mission-control.html" aria-current="page" title="Mission Control"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1116 0M12 17l4-6M8 20h8"/></svg><span class="lbl">Mission Control</span></a>
+<div class="grp">EXPLORE</div>
+<a class="nl" href="agents-skills.html" title="Agents &amp; Skills"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8a2.5 2.5 0 110 5M17 15c2.5 0 4 1.7 4 4"/></svg><span class="lbl">Agents &amp; Skills</span></a>
+<a class="nl" href="workflows.html" title="Workflows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h5v4H4zM15 5h5v4h-5zM9.5 7h5M4 15h5v4H4zM12 9v8h-3M15 15h5v4h-5z"/></svg><span class="lbl">Workflows</span></a>
+<a class="nl" href="integrations.html" title="Integrations"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></svg><span class="lbl">Integrations</span></a>
+<div class="grp">RESOURCES</div>
+<a class="nl" href="videos.html" title="Videos &amp; Guides"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4l14 8-14 8z"/></svg><span class="lbl">Videos &amp; Guides</span></a>
+<a class="nl" href="documentation.html" title="Documentation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 002 2h13"/></svg><span class="lbl">Documentation</span></a>
+<a class="nl" href="roadmap.html" title="Roadmap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span class="lbl">Roadmap</span></a>
+<a class="nl" href="community.html" title="Community"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><span class="lbl">Community</span></a>
+  </nav>
+  <div class="sbfoot">
+    <button type="button" class="nl sbtoggle" id="sbtoggle" aria-expanded="true" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg><span class="lbl">Collapse</span></button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main-col">
+<header class="hdr">
+  <button type="button" class="ib" id="navopen" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Get Started</span> / <b aria-current="page">Mission Control</b></nav>
+  <button type="button" class="ib" id="themebtn" aria-label="Auto theme. Activate to change the colour theme."><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Auto</span></button>
+  <a class="ib" href="https://github.com/ShabiLev/shabi-agent-platform" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1-4-2-6-2m12 4v-3a3 3 0 00-1-2c3 0 6-1.5 6-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 3 6 6 6a3 3 0 00-1 2v3"/></svg><span class="ghlabel">GitHub</span></a>
+</header>
+<main id="main" class="content">
+<h1>Mission Control</h1>
+<p class="lead">A local dashboard that shows plans, tasks and evidence for one or many projects, on your own computer.</p>
+<dl class="glance">
+  <div><dt>What is it?</dt><dd>A read-only web dashboard served from <code>localhost</code> by <code>shabi mission-control serve</code>, plus commands to register projects and export reports.</dd></div>
+  <div><dt>Why use it?</dt><dd>One place to see what is planned, what is verified and what evidence backs it, instead of reading plan files by hand.</dd></div>
+  <div><dt>How do I use it?</dt><dd>Follow the eight steps below. Start with demo mode if you only want to look.</dd></div>
+  <div><dt>Prerequisites</dt><dd>The platform <a href="installation.html">installed</a>. For real data, a project with a saved plan file.</dd></div>
+  <div><dt>Expected result</dt><dd>A dashboard at <code>http://127.0.0.1:8765</code> listing your projects, their tasks and progress ("verified of planned"), and exportable reports.</dd></div>
+  <div><dt>Limitations</dt><dd>Registering a project does not run anything. There is no automatic live feed from Claude Code or Codex and no GitHub or Jira sync today. See "What fills in by itself".</dd></div>
+</dl>
+
+<h2>Three different things</h2>
+<div class="cards">
+  <div class="card"><h3>This website</h3><p>Public, static documentation. It shows no project data and never talks to your computer.</p></div>
+  <div class="card"><h3>Mission Control</h3><p>The local dashboard on your machine. It reads your own plans and records, binds to loopback by default and is read-only unless you enable ingestion.</p></div>
+  <div class="card"><h3>Marketing and adoption analytics</h3><p>Not part of the product. The platform sends no telemetry and this site has no analytics.</p></div>
+</div>
+
+<h2>Who it helps</h2>
+<div class="cards">
+  <div class="card"><h3>Developers</h3><p>See task states, tool calls, errors and retries for a plan.</p></div>
+  <div class="card"><h3>QA managers</h3><p>Check which tasks are verified, and which evidence is missing or corrupt.</p></div>
+  <div class="card"><h3>Release managers</h3><p>Export a redacted report of progress and integrity for a decision.</p></div>
+  <div class="card"><h3>Project owners</h3><p>Follow progress as "verified of planned" without reading logs.</p></div>
+  <div class="card"><h3>Multi-project maintainers</h3><p>Register several projects and switch between them in one dashboard.</p></div>
+</div>
+
+<h2>See it first</h2>
+<figure class="card" style="margin:12px 0">
+  <div class="shotbox" tabindex="0" role="region" aria-label="Scrollable Mission Control screenshot"><img src="assets/mission-control-fixture.png" alt="Mission Control dashboard for the synthetic project Alpha: progress 1 of 3 tasks verified, a task table and task details." style="display:block;width:100%;height:auto" loading="lazy" width="1200" height="2375"></div>
+  <figcaption style="font-size:14px;color:var(--muted);margin-top:6px">The real interface on synthetic demo data (project "Alpha"). The <a href="videos.html">Mission Control video</a> walks through it.</figcaption>
+</figure>
+
+<details class="fold"><summary>Watch the 21-second dashboard recording (1.6 MB, captions included)</summary><div>
+  <button type="button" class="btn primary" id="mc-load">Load the recording</button>
+  <noscript><a href="assets/mission-control-fixture.webm">Open the recording (WebM)</a> and its <a href="assets/mission-control-fixture.vtt">captions (VTT)</a>.</noscript>
+  <p style="font-size:14px;color:var(--muted)">Recording of a synthetic fixture, no audio: the dashboard opens on the project and its progress (1 of 3 tasks verified), each task's detail is opened in turn, and the catalog lists the registered skills, agents and workflows as inert text. Nothing downloads until you press the button. <a href="assets/mission-control-fixture.webm" download>Download WebM</a> &middot; <a href="assets/mission-control-fixture.vtt" download>captions</a></p>
+</div></details>
+
+<h2>Local setup guide</h2>
+<p>Every command here was run against a scratch project. Use absolute paths for <code>--repo</code> and <code>--plan</code>. The examples use <code>$PWD</code> in a bash-style shell; in PowerShell use <code>(Get-Location).Path</code>.</p>
+<ol class="steps">
+  <li><h3>Look first: demo mode</h3>
+<pre class="cmd" tabindex="0"><code>shabi mission-control serve --demo</code></pre>
+  <p>Open <code>http://127.0.0.1:8765</code>. Demo data is built in, clearly labelled DEMO and never written to your records. Stop the server with <kbd>Ctrl</kbd>+<kbd>C</kbd>.</p></li>
+  <li><h3>Connect a real project</h3>
+<pre class="cmd" tabindex="0"><code>cd /path/to/your/project
+shabi init . --apply
+shabi validate</code></pre>
+  <p>Creates and checks <code>.shabi/project.yaml</code> (see <a href="first-project.html">First Project</a>).</p></li>
+  <li><h3>Create a plan file</h3>
+<pre class="cmd" tabindex="0"><code>shabi quickstart . --write-plan plan.json</code></pre>
+  <p>Saves a sample plan. Replace it later with plans from your own work. Executing a plan is separate and needs <code>shabi run plan.json --execute</code> and a connected provider.</p></li>
+  <li><h3>Register the project</h3>
+<pre class="cmd" tabindex="0"><code>shabi mission-control register --project my-project --name "My project" --repo "$PWD" --plan "$PWD/plan.json"</code></pre>
+  <p>Prints the saved registration. Registering only tells Mission Control where to read; it does not start any work.</p></li>
+  <li><h3>Register more projects</h3>
+<pre class="cmd" tabindex="0"><code>shabi mission-control register --project another --name "Another project" --repo /path/to/another --plan /path/to/another/plan.json
+shabi mission-control status</code></pre>
+  <p><code>status</code> lists every registered project with freshness, task count, event count and log integrity.</p></li>
+  <li><h3>Start the dashboard</h3>
+<pre class="cmd" tabindex="0"><code>shabi mission-control serve --port 8765</code></pre>
+  <p>Open <code>http://127.0.0.1:8765</code>. It binds to your own machine only. Select a project, then open a task to see its state, dependencies, evidence status and events.</p></li>
+  <li><h3>Export a report</h3>
+<pre class="cmd" tabindex="0"><code>shabi mission-control report --project my-project --format md --out report.md</code></pre>
+  <p>Use <code>--format json</code> for a machine-readable file. Reports are redacted for secrets, e-mail addresses, phone numbers and home paths.</p></li>
+  <li><h3>Stop the server</h3>
+  <p>Press <kbd>Ctrl</kbd>+<kbd>C</kbd> in the terminal where it runs. Your registrations and records stay in the Mission Control folder (<code>SHABI_MC_HOME</code>, by default under your user state directory).</p></li>
+</ol>
+
+<h2>What fills in by itself, and what does not</h2>
+<div class="tw"><table>
+<caption class="sr">Data sources</caption>
+<thead><tr><th scope="col">Shown in the dashboard</th><th scope="col">Where it comes from</th><th scope="col">Needs</th></tr></thead>
+<tbody>
+<tr><td>Tasks, states, dependencies, progress</td><td>the saved plan file you registered</td><td>nothing more: read automatically</td></tr>
+<tr><td>Evidence status (verified, missing, corrupt)</td><td>the evidence folder next to the plan, re-checked by hash</td><td>a plan produced by the platform's runner</td></tr>
+<tr><td>Checkpoints and backlog</td><td>folders or files you register with <code>--checkpoints</code> and <code>--backlog</code></td><td>registering them</td></tr>
+<tr><td>Tool calls, errors, retries, tokens and cost</td><td>events you add with <code>shabi mission-control ingest events.jsonl --project &lt;id&gt;</code>, or a verified run with <code>ingest-run</code></td><td>event ingestion; tokens and cost are always labelled known, estimated or unavailable</td></tr>
+</tbody></table></div>
+<div class="note warn"><strong>Not available today:</strong> no automatic live feed from Claude Code or Codex sessions, no GitHub or Jira synchronization, and no hosted or shared dashboard. The dashboard is local and loopback-only; do not expose it to a network.</div>
+<p>Read the full reference in <a href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/MISSION_CONTROL.md">docs/MISSION_CONTROL.md</a>.</p>
+
+</main>
+<footer class="foot">Shabi Agent Platform v0.4.0-preview.1 (package 0.4.0rc1), a public preview. Apache-2.0. No analytics, no cookies, no external requests on this site. <a href="https://github.com/ShabiLev/shabi-agent-platform">GitHub</a> &middot; <a href="https://github.com/ShabiLev/shabi-agent-platform/discussions">Discussions</a> &middot; <a href="https://github.com/ShabiLev/shabi-agent-platform/issues">Issues</a> &middot; <a href="docs-limitations.html">Limitations</a></footer>
+</div>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Technical evidence: CI results, checksums and how things were checked.">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<title>Verification evidence - Shabi Agent Platform</title>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<script>(function(){try{var t=localStorage.getItem("shabi-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sr" role="status" id="cstatus"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="Site">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="32" height="32"><span>Shabi Agent Platform<small>Public preview &middot; v0.4.0-preview.1</small></span></a>
+  <nav aria-label="Main">
+<div class="grp">OVERVIEW</div>
+<a class="nl" href="index.html" title="Home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span class="lbl">Home</span></a>
+<a class="nl" href="how-it-works.html" title="How It Works"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h6v5H5zM13 15h6v5h-6zM8 9v3a3 3 0 003 3h2"/></svg><span class="lbl">How It Works</span></a>
+<div class="grp">GET STARTED</div>
+<a class="nl" href="installation.html" title="Installation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16"/></svg><span class="lbl">Installation</span></a>
+<a class="nl" href="first-project.html" title="First Project"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4c3 0 6 3 6 6-3 0-6 3-9 6l-3-3c3-3 6-9 6-9zM8 13l-4 1 2 4 4-2M15 8h.01"/></svg><span class="lbl">First Project</span></a>
+<a class="nl" href="mission-control.html" title="Mission Control"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1116 0M12 17l4-6M8 20h8"/></svg><span class="lbl">Mission Control</span></a>
+<div class="grp">EXPLORE</div>
+<a class="nl" href="agents-skills.html" title="Agents &amp; Skills"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8a2.5 2.5 0 110 5M17 15c2.5 0 4 1.7 4 4"/></svg><span class="lbl">Agents &amp; Skills</span></a>
+<a class="nl" href="workflows.html" title="Workflows"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h5v4H4zM15 5h5v4h-5zM9.5 7h5M4 15h5v4H4zM12 9v8h-3M15 15h5v4h-5z"/></svg><span class="lbl">Workflows</span></a>
+<a class="nl" href="integrations.html" title="Integrations"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 01-12 0zM12 17v4"/></svg><span class="lbl">Integrations</span></a>
+<div class="grp">RESOURCES</div>
+<a class="nl" href="videos.html" title="Videos &amp; Guides"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4l14 8-14 8z"/></svg><span class="lbl">Videos &amp; Guides</span></a>
+<a class="nl" href="documentation.html" title="Documentation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 002 2h13"/></svg><span class="lbl">Documentation</span></a>
+<div class="sub">
+<a class="nl" href="docs-compatibility.html"><span class="lbl">Technical compatibility</span></a>
+<a class="nl" href="docs-security.html"><span class="lbl">Security &amp; privacy</span></a>
+<a class="nl" href="docs-limitations.html"><span class="lbl">Limitations</span></a>
+<a class="nl" href="docs-faq.html"><span class="lbl">FAQ</span></a>
+<a class="nl" href="docs-verification.html" aria-current="page"><span class="lbl">Verification evidence</span></a>
+</div>
+<a class="nl" href="roadmap.html" title="Roadmap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg><span class="lbl">Roadmap</span></a>
+<a class="nl" href="community.html" title="Community"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></svg><span class="lbl">Community</span></a>
+  </nav>
+  <div class="sbfoot">
+    <button type="button" class="nl sbtoggle" id="sbtoggle" aria-expanded="true" aria-label="Collapse sidebar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg><span class="lbl">Collapse</span></button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="main-col">
+<header class="hdr">
+  <button type="button" class="ib" id="navopen" aria-expanded="false" aria-controls="sidebar" aria-label="Open navigation menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <span>Resources</span> / <a href="documentation.html">Documentation</a> / <b aria-current="page">Verification evidence</b></nav>
+  <button type="button" class="ib" id="themebtn" aria-label="Auto theme. Activate to change the colour theme."><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">Auto</span></button>
+  <a class="ib" href="https://github.com/ShabiLev/shabi-agent-platform" ><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1-4-2-6-2m12 4v-3a3 3 0 00-1-2c3 0 6-1.5 6-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 3 6 6 6a3 3 0 00-1 2v3"/></svg><span class="ghlabel">GitHub</span></a>
+</header>
+<main id="main" class="content">
+<h1>Verification evidence</h1>
+<p class="lead">Technical detail for reviewers: what was checked for v0.4.0-preview.1, how, and what the checks do not show. These are consistency checks by the project itself, not independent certification.</p>
+<h2>Hosted CI on the released revision</h2>
+<ul>
+  <li>Released revision <code>819ffc0</code> (tag v0.4.0-preview.1): all seven required jobs green on the first attempt: tests on Ubuntu and Windows (Python 3.12), clean install and uninstall on both, and real-browser tests on Chromium, Firefox and WebKit.</li>
+  <li>The public export's test set is smaller than the private development suite (internal evidence tests are not exported), so its coverage floor is 80%.</li>
+  <li>After the release, later documentation-only revisions were also checked. On one of them the Windows test job needed two retries before passing; the cause is being investigated for the next preview release.</li>
+</ul>
+<h2>Local and export checks</h2>
+<ul>
+  <li>Private development suite (Windows, hash-locked environment): 7279 passed, 0 failed, 26 skipped.</li>
+  <li>The exported tree contains fewer tests than the private suite above (internal evidence tests are not exported): full suite 5837 passed, 0 failed; browser tests 169 passed; clean install and uninstall tests 19 passed; registry audit and security scan clean.</li>
+  <li>Dependency audit on 2026-12-01: no known vulnerabilities in the 37 pinned packages of the Python 3.12 lock on that date.</li>
+</ul>
+<h2>Release files</h2>
+<p>The <a href="https://github.com/ShabiLev/shabi-agent-platform/releases/tag/v0.4.0-preview.1">release</a> carries the source export tarball, the five videos and <code>SHA256SUMS.txt</code>. Verify with <code>sha256sum -c SHA256SUMS.txt</code>.</p>
+<h2>What this does not show</h2>
+<ul>
+  <li>No qualified human review, security certification or accessibility certification.</li>
+  <li>No live AI assistant session was verified.</li>
+  <li>The full production release gate is not passed.</li>
+</ul>
+<p>More: <a href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/public/RELEASE_NOTES_v0.4.0-preview.1.md">release notes</a>, <a href="https://github.com/ShabiLev/shabi-agent-platform/blob/main/docs/public/SUPPORT_MATRIX.md">support matrix</a>.</p>
+
+</main>
+<footer class="foot">Shabi Agent Platform v0.4.0-preview.1 (package 0.4.0rc1), a public preview. Apache-2.0. No analytics, no cookies, no external requests on this site. <a href="https://github.com/ShabiLev/shabi-agent-platform">GitHub</a> &middot; <a href="https://github.com/ShabiLev/shabi-agent-platform/discussions">Discussions</a> &middot; <a href="https://github.com/ShabiLev/shabi-agent-platform/issues">Issues</a> &middot; <a href="docs-limitations.html">Limitations</a></footer>
+</div>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>
