@@ -1,8 +1,8 @@
 {
  "copyright_holder": "Shabi Levanda",
  "counts": {
-  "excluded_by_rule": 238,
-  "included": 1456,
+  "excluded_by_rule": 274,
+  "included": 1472,
   "internal_tests_not_exported": 34,
   "privacy_violations": 0
  },
@@ -11,7 +11,7 @@
   "launch/",
   "prompts/"
  ],
- "export_tree_sha256": "37b0d93c0848981f0e0769fc197167c1c07c33fb515504fb4e4dfd491335e29e",
+ "export_tree_sha256": "44108383683023fd4c5252b36ce14ef3e40e96de365373a82d949c58b778d69f",
  "files": [
   {
    "path": ".env.example",
@@ -55,8 +55,8 @@
   },
   {
    "path": ".github/workflows/quality.yml",
-   "sha256": "307f3ecb938beff9a448bd62f74341d9888757551c6a3f52a8cfe671e7d1ac33",
-   "size": 8885
+   "sha256": "f7651e28d2538f5034028161c36c20f61c9cd5659137a679fa9fc6d1f522f890",
+   "size": 9576
   },
   {
    "path": ".gitignore",
@@ -1155,13 +1155,13 @@
   },
   {
    "path": "docs/public/FAQ_TROUBLESHOOTING.md",
-   "sha256": "5c5e23b2ffc148c7a4d2d22ee1e74c2cf67ca09564f8d7e403052583ed10fdfb",
-   "size": 4240
+   "sha256": "a58066b03354bcfacf7a37d042f130dd47f013ebea009740b9663dff1a113810",
+   "size": 4263
   },
   {
    "path": "docs/public/QUICKSTARTS.md",
-   "sha256": "cd66ee14c12ad4d0160e19012894bc48cc0c88f4825cb900b753e5e6bd647a5b",
-   "size": 3607
+   "sha256": "2dcd7e9bf4e9326fdd0462beec06f499d9eda98529279765a7b438fecc7a2063",
+   "size": 4969
   },
   {
    "path": "docs/public/RELEASE_NOTES_v0.4.0-preview.1.md",
@@ -4344,6 +4344,11 @@
    "size": 1772
   },
   {
+   "path": "site/agents-skills.html",
+   "sha256": "e0baedfebf4483b10072cb3188bde1131142baea9b1fbda9725111b947de7314",
+   "size": 144342
+  },
+  {
    "path": "site/assets/logo.svg",
    "sha256": "d1501bed7a3646c3e21e3df0757264d6e4f78aa67e2f8685dabcea296cae52b6",
    "size": 333
@@ -4364,24 +4369,14 @@
    "size": 1612489
   },
   {
-   "path": "site/assets/site-dark-desktop.png",
-   "sha256": "7b9e136ae5242462421014130a090e8feef8c615170173aa206651a2c132b276",
-   "size": 75453
+   "path": "site/assets/site.css",
+   "sha256": "f91a30231648873436fc462cc79a35cf4721d390de73754c6e08b908606593eb",
+   "size": 14549
   },
   {
-   "path": "site/assets/site-dark-mobile.png",
-   "sha256": "dae0ee3206d99d51692c90200d56c70711bf8bb6f5f8c0d48849998fbe42124f",
-   "size": 43379
-  },
-  {
-   "path": "site/assets/site-light-desktop.png",
-   "sha256": "a760a76eb8862a7f20349ad398eb11b61106f1c5888a52d2f192646e5cf54f24",
-   "size": 33768
-  },
-  {
-   "path": "site/assets/site-light-mobile.png",
-   "sha256": "81284660ead6fa2e347fab706e33779554bf6e45536cf186150a908f71e53b9c",
-   "size": 43488
+   "path": "site/assets/site.js",
+   "sha256": "d52b3f85f75b2950687b9e5f4f29fa4242ac4c0bb9154ef429c013d0a71db0ea",
+   "size": 16947
   },
   {
    "path": "site/assets/video/01-teaser.webm",
@@ -4459,9 +4454,84 @@
    "size": 40003
   },
   {
+   "path": "site/community.html",
+   "sha256": "0f9750809d62385486fac607a36a42cd6b7ac90f37900760bd19497b03d3bbab",
+   "size": 8030
+  },
+  {
+   "path": "site/docs-compatibility.html",
+   "sha256": "664e3b26c41318af82009389da9a9372a1f3aa01631ee39f03776070b54a2a39",
+   "size": 10559
+  },
+  {
+   "path": "site/docs-faq.html",
+   "sha256": "cea289a3d1afcd1147fa49e0615fa458d068fc3d43ce97fdf6122b36330fa9be",
+   "size": 10250
+  },
+  {
+   "path": "site/docs-limitations.html",
+   "sha256": "3b21645e1324013796336b9ee1996b9c834d69bc210dbc76af4dca2c5763cc6b",
+   "size": 8865
+  },
+  {
+   "path": "site/docs-security.html",
+   "sha256": "b7141b2dea573bcb1b3dc2864f4ded66e9fc4ef9afea8d71630e36d47a72eaf4",
+   "size": 8710
+  },
+  {
+   "path": "site/docs-verification.html",
+   "sha256": "e576b2dd850e1af9c2297d988c203758e37b686fdb86ed2a334ecdc0727d56e4",
+   "size": 9075
+  },
+  {
+   "path": "site/documentation.html",
+   "sha256": "44a30b73a0319603377d49937ab8778153c0397f92f0656b880e9024102f6b9d",
+   "size": 10531
+  },
+  {
+   "path": "site/first-project.html",
+   "sha256": "06ba59cab35ebb1698fa898b5226e651a18beb2243d871ebf3bc22392539f64b",
+   "size": 12607
+  },
+  {
+   "path": "site/how-it-works.html",
+   "sha256": "a42e6fde7220a9c5cc731df21f0cf62111125e686254118f371cdb659ed90693",
+   "size": 10124
+  },
+  {
    "path": "site/index.html",
-   "sha256": "43297b6d24b66864ae98a5af5643b8df4f5677455732531195502e18ae2b4e08",
-   "size": 55329
+   "sha256": "1358f93bf7146659546db64d39922c52aaffc7f97e514608545ca1651441131e",
+   "size": 10538
+  },
+  {
+   "path": "site/installation.html",
+   "sha256": "1b0da82b11a209d1b8c376020a0a9feaeb90a15cac26b77e2909e4f4e924e0d7",
+   "size": 12034
+  },
+  {
+   "path": "site/integrations.html",
+   "sha256": "58d2899fb93ca3f222914bf87fb505697ce2bafdb7d335d265f09edc5f4e14d7",
+   "size": 10967
+  },
+  {
+   "path": "site/mission-control.html",
+   "sha256": "5a2f04e079eeb6ae5bc85f3246f6c898f69a4fe1ce18c2f13bf13f5c48750239",
+   "size": 14516
+  },
+  {
+   "path": "site/roadmap.html",
+   "sha256": "c18cccd2f5f2b896d15787d104073ed56ffda443891e282f4088a3f1af1cb0ea",
+   "size": 7994
+  },
+  {
+   "path": "site/videos.html",
+   "sha256": "1d0e709699dd9522e02572318586e6108191ff10685f8caad820c2d10c3673fe",
+   "size": 12241
+  },
+  {
+   "path": "site/workflows.html",
+   "sha256": "1317992e50d4e86bf9c58650c3af5fe4b057ec77b76628b9761586038a9ddaed",
+   "size": 47835
   },
   {
    "path": "skills/accessibility-rtl-review/SKILL.md",
@@ -5854,6 +5924,11 @@
    "size": 32018
   },
   {
+   "path": "tests/browser/test_site_browser.py",
+   "sha256": "7bdb641fbf1f79feba2f4c2207dde40a7313cc4529ec4498fd202ea7821eb8d4",
+   "size": 20648
+  },
+  {
    "path": "tests/browser/vendor/LICENSE",
    "sha256": "af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e",
    "size": 15921
@@ -6874,6 +6949,11 @@
    "size": 22241
   },
   {
+   "path": "tests/test_site_portal.py",
+   "sha256": "3f916a962e9a887e983b8756309c2fd73ba9069d986c6dfb026a731d34753568",
+   "size": 3915
+  },
+  {
    "path": "tests/test_skillhub.py",
    "sha256": "84f6fcd6803039dfbd37ff9c03ea4ee3d06fa128776cece76d7c4a9d449dd3c6",
    "size": 36682
@@ -7536,6 +7616,10 @@
    "to": "docs/github/tags-ruleset.json"
   },
   {
+   "from": "launch/site/agents-skills.html",
+   "to": "site/agents-skills.html"
+  },
+  {
    "from": "launch/site/assets/logo.svg",
    "to": "site/assets/logo.svg"
   },
@@ -7552,24 +7636,76 @@
    "to": "site/assets/mission-control-fixture.webm"
   },
   {
-   "from": "launch/site/assets/site-dark-desktop.png",
-   "to": "site/assets/site-dark-desktop.png"
+   "from": "launch/site/assets/site.css",
+   "to": "site/assets/site.css"
   },
   {
-   "from": "launch/site/assets/site-dark-mobile.png",
-   "to": "site/assets/site-dark-mobile.png"
+   "from": "launch/site/assets/site.js",
+   "to": "site/assets/site.js"
   },
   {
-   "from": "launch/site/assets/site-light-desktop.png",
-   "to": "site/assets/site-light-desktop.png"
+   "from": "launch/site/community.html",
+   "to": "site/community.html"
   },
   {
-   "from": "launch/site/assets/site-light-mobile.png",
-   "to": "site/assets/site-light-mobile.png"
+   "from": "launch/site/docs-compatibility.html",
+   "to": "site/docs-compatibility.html"
+  },
+  {
+   "from": "launch/site/docs-faq.html",
+   "to": "site/docs-faq.html"
+  },
+  {
+   "from": "launch/site/docs-limitations.html",
+   "to": "site/docs-limitations.html"
+  },
+  {
+   "from": "launch/site/docs-security.html",
+   "to": "site/docs-security.html"
+  },
+  {
+   "from": "launch/site/docs-verification.html",
+   "to": "site/docs-verification.html"
+  },
+  {
+   "from": "launch/site/documentation.html",
+   "to": "site/documentation.html"
+  },
+  {
+   "from": "launch/site/first-project.html",
+   "to": "site/first-project.html"
+  },
+  {
+   "from": "launch/site/how-it-works.html",
+   "to": "site/how-it-works.html"
   },
   {
    "from": "launch/site/index.html",
    "to": "site/index.html"
+  },
+  {
+   "from": "launch/site/installation.html",
+   "to": "site/installation.html"
+  },
+  {
+   "from": "launch/site/integrations.html",
+   "to": "site/integrations.html"
+  },
+  {
+   "from": "launch/site/mission-control.html",
+   "to": "site/mission-control.html"
+  },
+  {
+   "from": "launch/site/roadmap.html",
+   "to": "site/roadmap.html"
+  },
+  {
+   "from": "launch/site/videos.html",
+   "to": "site/videos.html"
+  },
+  {
+   "from": "launch/site/workflows.html",
+   "to": "site/workflows.html"
   },
   {
    "from": "launch/beta/DEFECT_REPORTING.md",
@@ -7629,22 +7765,22 @@
   }
  ],
  "public_url": "https://github.com/ShabiLev/shabi-agent-platform",
- "rules_sha256": "09d00dcfe807c68fbe63e205da020151363180481b3bb082fadd7537ec3ecb52",
- "rules_source": "be1e7371baf6b7f9aa7167bf2cf962857f5c76e4:launch/export/export-rules.yaml",
+ "rules_sha256": "2bf47ed6ce98558387c33a84c5ae21446588c185b4720c41884311d0c0738f49",
+ "rules_source": "2952271c3542d98ce6e899608ed386c3a01644a3:launch/export/export-rules.yaml",
  "schema": "shabi-public-export-manifest/1",
- "source_sha": "be1e7371baf6b7f9aa7167bf2cf962857f5c76e4",
- "source_tree": "0a6a668298822ade199bf5f8d7610e4a7a5f0763",
+ "source_sha": "2952271c3542d98ce6e899608ed386c3a01644a3",
+ "source_tree": "a1278076944f32e306a8d4e19141745b0ad490bd",
  "status": "FINAL (clean public export; no history)",
  "substitution_counts": {
   "rule-0": 1,
   "rule-1": 1,
   "rule-10": 0,
   "rule-11": 1,
-  "rule-12": 1,
+  "rule-12": 0,
   "rule-13": 1,
   "rule-14": 1,
-  "rule-15": 1,
-  "rule-16": 1,
+  "rule-15": 0,
+  "rule-16": 0,
   "rule-17": 1,
   "rule-18": 1,
   "rule-19": 4,
@@ -7660,10 +7796,10 @@
   "rule-28": 1,
   "rule-29": 13,
   "rule-3": 1,
-  "rule-30": 1,
-  "rule-31": 37,
+  "rule-30": 17,
+  "rule-31": 290,
   "rule-32": 0,
-  "rule-33": 1,
+  "rule-33": 0,
   "rule-34": 0,
   "rule-35": 1,
   "rule-4": 26,
@@ -7675,8 +7811,12 @@
  },
  "unmatched_substitutions": [
   "rule-10",
+  "rule-12",
+  "rule-15",
+  "rule-16",
   "rule-26",
   "rule-32",
+  "rule-33",
   "rule-34"
  ],
  "unresolved_placeholders": []

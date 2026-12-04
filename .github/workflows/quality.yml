@@ -105,8 +105,12 @@ jobs:
         env:
           SHABI_MC_WRITE_EVIDENCE: "1"
         run: |
-          if [ "${{ matrix.browser }}" = "chromium" ]; then T="tests/browser"; else T="tests/browser/test_mission_control_browser.py"; fi
+          if [ "${{ matrix.browser }}" = "chromium" ]; then T="tests/browser --ignore=tests/browser/test_site_browser.py"; else T="tests/browser/test_mission_control_browser.py"; fi
           pytest $T -v --no-cov -rs --browser-name ${{ matrix.browser }} --junitxml=browser-junit-${{ matrix.browser }}.xml
+      - name: Product portal browser tests (${{ matrix.browser }}); at most one documented skip (WebKit's default Tab order skips links)
+        run: |
+          pytest tests/browser/test_site_browser.py -v --no-cov -rs --browser-name ${{ matrix.browser }} -p no:cacheprovider --junitxml=site-junit-${{ matrix.browser }}.xml
+          python -c "import sys, xml.etree.ElementTree as E; r=E.parse('site-junit-${{ matrix.browser }}.xml').getroot(); s=[c.find('skipped').get('message','') for c in r.iter('testcase') if c.find('skipped') is not None]; print('skipped:', s); sys.exit(0 if len(s) <= 1 and all('Tab order' in m for m in s) else 1)"
       - name: Fail if browser tests failed or were skipped outside the documented list (${{ matrix.browser }})
         run: python tests/browser/check_evidence.py ${{ matrix.browser }} 25 --junit browser-junit-${{ matrix.browser }}.xml
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

@@ -17,7 +17,7 @@
 
 **How do I update or roll back?** Check out the revision you want (`git checkout <revision>`) and reinstall with `python -m pip install -e .`. Update the `platform.version` pin in your `.shabi/project.yaml`. `shabi migrate` is a dry run unless you add `--apply`. See `docs/MIGRATION_AND_ROLLBACK.md`.
 
-**What is the licence?** Apache-2.0 (see `LICENSE` and `NOTICE`). The vendored test asset `tests/browser/vendor/axe.min.js` is MPL-2.0.
+**What is the licence?** Apache-2.0 (see `LICENSE` and `NOTICE`). The vendored accessibility test asset (axe-core) is MPL-2.0 and keeps its own licence files.
 
 **How do I report a problem?** Open an issue at `https://github.com/ShabiLev/shabi-agent-platform/issues` with a reproducible example. Security problems: privately, see `SECURITY.md`.
 
