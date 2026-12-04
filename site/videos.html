@@ -49,47 +49,37 @@
 </header>
 <main id="main" class="content">
 <h1>Videos &amp; Guides</h1>
-<p class="lead">Five short recordings of the product on synthetic data, with captions, and the guides they follow.</p>
-<div class="note">None of the recordings shows a live AI agent, none has narration, and every one carries English captions. A video downloads only when you press play.</div>
+<p class="lead">Five short recordings of the product on synthetic data, with captions on, and the guides they follow.</p>
+<div class="note">None of the recordings shows a live AI agent, none has narration, and every one carries English captions. Nothing is downloaded until you press a poster to play.</div>
 <div class="vgrid">
     <figure class="vcard">
-      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/01-teaser.png" aria-label="Teaser, 30 seconds">
-        <source src="assets/video/01-teaser.webm" type="video/webm">
-        <track kind="captions" src="assets/video/captions/01-teaser.vtt" srclang="en" label="English" default>
-        <a href="assets/video/01-teaser.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/01-teaser.vtt">captions</a>.
-      </video>
+      <button type="button" class="vposter" data-src="assets/video/01-teaser.webm" data-captions="assets/video/captions/01-teaser.vtt" data-label="Teaser, 30 seconds">
+        <img src="assets/video/thumbnails/01-teaser.png" alt="" loading="lazy" width="1280" height="720"><span class="vplay" aria-hidden="true"></span><span class="sr">Play: Teaser, 30 seconds</span>
+      </button>
       <figcaption><strong>Teaser</strong> (30 s). Why repeating AI instructions in every project does not scale, the one small project file, an honest plan-only result and a first look at Mission Control. <a href="assets/video/01-teaser.webm" download>Download WebM</a> &middot; <a href="assets/video/captions/01-teaser.vtt" download>captions</a></figcaption>
     </figure>
     <figure class="vcard">
-      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/02-how-it-works.png" aria-label="How it works, 1 minute 30 seconds">
-        <source src="assets/video/02-how-it-works.webm" type="video/webm">
-        <track kind="captions" src="assets/video/captions/02-how-it-works.vtt" srclang="en" label="English" default>
-        <a href="assets/video/02-how-it-works.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/02-how-it-works.vtt">captions</a>.
-      </video>
+      <button type="button" class="vposter" data-src="assets/video/02-how-it-works.webm" data-captions="assets/video/captions/02-how-it-works.vtt" data-label="How it works, 1 minute 30 seconds">
+        <img src="assets/video/thumbnails/02-how-it-works.png" alt="" loading="lazy" width="1280" height="720"><span class="vplay" aria-hidden="true"></span><span class="sr">Play: How it works, 1 minute 30 seconds</span>
+      </button>
       <figcaption><strong>How it works</strong> (1 min 30 s). A request flows from the Conductor through the plan, governed capabilities, runtime, evidence and review, with real command output. Pairs with <a href="how-it-works.html">How It Works</a>. <a href="assets/video/02-how-it-works.webm" download>Download WebM</a> &middot; <a href="assets/video/captions/02-how-it-works.vtt" download>captions</a></figcaption>
     </figure>
     <figure class="vcard">
-      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/03-first-project.png" aria-label="Your first project, 3 minutes 39 seconds">
-        <source src="assets/video/03-first-project.webm" type="video/webm">
-        <track kind="captions" src="assets/video/captions/03-first-project.vtt" srclang="en" label="English" default>
-        <a href="assets/video/03-first-project.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/03-first-project.vtt">captions</a>.
-      </video>
+      <button type="button" class="vposter" data-src="assets/video/03-first-project.webm" data-captions="assets/video/captions/03-first-project.vtt" data-label="Your first project, 3 minutes 39 seconds">
+        <img src="assets/video/thumbnails/03-first-project.png" alt="" loading="lazy" width="1280" height="720"><span class="vplay" aria-hidden="true"></span><span class="sr">Play: Your first project, 3 minutes 39 seconds</span>
+      </button>
       <figcaption><strong>Your first project</strong> (3 min 39 s). Install from source, doctor and audit, quickstart and init, a failing test, the plan, a dry run, a policy refusal and rollback. Pairs with <a href="first-project.html">First Project</a>. <a href="assets/video/03-first-project.webm" download>Download WebM</a> &middot; <a href="assets/video/captions/03-first-project.vtt" download>captions</a></figcaption>
     </figure>
     <figure class="vcard">
-      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/04-mission-control.png" aria-label="Mission Control, 1 minute 37 seconds">
-        <source src="assets/video/04-mission-control.webm" type="video/webm">
-        <track kind="captions" src="assets/video/captions/04-mission-control.vtt" srclang="en" label="English" default>
-        <a href="assets/video/04-mission-control.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/04-mission-control.vtt">captions</a>.
-      </video>
+      <button type="button" class="vposter" data-src="assets/video/04-mission-control.webm" data-captions="assets/video/captions/04-mission-control.vtt" data-label="Mission Control, 1 minute 37 seconds">
+        <img src="assets/video/thumbnails/04-mission-control.png" alt="" loading="lazy" width="1280" height="720"><span class="vplay" aria-hidden="true"></span><span class="sr">Play: Mission Control, 1 minute 37 seconds</span>
+      </button>
       <figcaption><strong>Mission Control</strong> (1 min 37 s). A tour of the local dashboard on synthetic demo data: progress, token labels that are never added together, log integrity, task detail and the catalog. Pairs with <a href="mission-control.html">Mission Control</a>. <a href="assets/video/04-mission-control.webm" download>Download WebM</a> &middot; <a href="assets/video/captions/04-mission-control.vtt" download>captions</a></figcaption>
     </figure>
     <figure class="vcard">
-      <video controls preload="none" width="1280" height="720" poster="assets/video/thumbnails/05-practical-workflow.png" aria-label="Practical workflow, 1 minute 27 seconds">
-        <source src="assets/video/05-practical-workflow.webm" type="video/webm">
-        <track kind="captions" src="assets/video/captions/05-practical-workflow.vtt" srclang="en" label="English" default>
-        <a href="assets/video/05-practical-workflow.webm">Download the video (WebM)</a> and its <a href="assets/video/captions/05-practical-workflow.vtt">captions</a>.
-      </video>
+      <button type="button" class="vposter" data-src="assets/video/05-practical-workflow.webm" data-captions="assets/video/captions/05-practical-workflow.vtt" data-label="Practical workflow, 1 minute 27 seconds">
+        <img src="assets/video/thumbnails/05-practical-workflow.png" alt="" loading="lazy" width="1280" height="720"><span class="vplay" aria-hidden="true"></span><span class="sr">Play: Practical workflow, 1 minute 27 seconds</span>
+      </button>
       <figcaption><strong>Practical workflow</strong> (1 min 27 s). A failing test, a plan, a dry run, a policy refusal, a real failed run, a fix and a second run, with the labels the platform actually reports. <a href="assets/video/05-practical-workflow.webm" download>Download WebM</a> &middot; <a href="assets/video/captions/05-practical-workflow.vtt" download>captions</a></figcaption>
     </figure>
 </div>

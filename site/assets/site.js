@@ -94,6 +94,17 @@
     mcb.parentNode.replaceChild(v, mcb); v.focus(); if (v.play) { v.play().catch(function () {}); }
   });
 
+  /* gallery posters: the video element is created only when a poster is pressed, so no media loads with the page in any browser */
+  $$(".vposter").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = document.createElement("video"); v.controls = true; v.preload = "metadata"; v.width = 1280; v.height = 720;
+      v.setAttribute("aria-label", b.getAttribute("data-label"));
+      var so = document.createElement("source"); so.src = b.getAttribute("data-src"); so.type = "video/webm"; v.appendChild(so);
+      var tr = document.createElement("track"); tr.kind = "captions"; tr.src = b.getAttribute("data-captions"); tr.srclang = "en"; tr.label = "English"; tr.default = true; v.appendChild(tr);
+      b.parentNode.replaceChild(v, b); v.focus(); if (v.play) { v.play().catch(function () {}); }
+    });
+  });
+
   /* tabs */
   $$("[data-tabs]").forEach(function (g) {
     var btns = $$("[role=tab]", g), panels = $$("[role=tabpanel]", g);

@@ -125,6 +125,11 @@ footer.foot a{color:var(--muted)}
 .wiz input[type=text]{width:100%;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
 .vcard{margin:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.vposter{position:relative;display:block;width:100%;padding:0;border:0;background:#000;border-radius:6px;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
+.vposter img{display:block;width:100%;height:100%;object-fit:cover}
+.vplay{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(7,112,127,.92);border:2px solid #fff}
+.vplay::after{content:"";position:absolute;left:25px;top:18px;border-left:20px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.vposter:hover .vplay{background:#055a67}
 .vcard video{width:100%;height:auto;aspect-ratio:16/9;border-radius:6px;background:#000}
 .vcard figcaption{font-size:14px;margin-top:8px}
 .shotbox{max-height:560px;overflow:auto;border:1px solid var(--border);border-radius:8px;background:#fff}

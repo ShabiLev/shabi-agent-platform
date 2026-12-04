@@ -11,7 +11,7 @@
   "launch/",
   "prompts/"
  ],
- "export_tree_sha256": "44108383683023fd4c5252b36ce14ef3e40e96de365373a82d949c58b778d69f",
+ "export_tree_sha256": "5b4f67c9116a92d55b915e4ab33f0e3d814ba6379f1128f1dc0572c6fb7e8ac5",
  "files": [
   {
    "path": ".env.example",
@@ -4370,13 +4370,13 @@
   },
   {
    "path": "site/assets/site.css",
-   "sha256": "f91a30231648873436fc462cc79a35cf4721d390de73754c6e08b908606593eb",
-   "size": 14549
+   "sha256": "556047d70bbc5ac41b8839ca504c2fc3514205131413e7911db6d85aadd4aa97",
+   "size": 15136
   },
   {
    "path": "site/assets/site.js",
-   "sha256": "d52b3f85f75b2950687b9e5f4f29fa4242ac4c0bb9154ef429c013d0a71db0ea",
-   "size": 16947
+   "sha256": "5d9c1e13763a2a99cfcb73eea22123db8e10c58b4c447ec7520fcd3d32cd627f",
+   "size": 17786
   },
   {
    "path": "site/assets/video/01-teaser.webm",
@@ -4525,8 +4525,8 @@
   },
   {
    "path": "site/videos.html",
-   "sha256": "1d0e709699dd9522e02572318586e6108191ff10685f8caad820c2d10c3673fe",
-   "size": 12241
+   "sha256": "f45b2049a0ef46d3f7a074a43967a7ed0a0f51e1923ee5226b508f0403ee9177",
+   "size": 11774
   },
   {
    "path": "site/workflows.html",
@@ -5925,8 +5925,8 @@
   },
   {
    "path": "tests/browser/test_site_browser.py",
-   "sha256": "7bdb641fbf1f79feba2f4c2207dde40a7313cc4529ec4498fd202ea7821eb8d4",
-   "size": 20648
+   "sha256": "26022fb26d48f7874f9469aca80e9432ac20eb1b75a0d2db1390db85903ee3a8",
+   "size": 21138
   },
   {
    "path": "tests/browser/vendor/LICENSE",
@@ -7766,10 +7766,10 @@
  ],
  "public_url": "https://github.com/ShabiLev/shabi-agent-platform",
  "rules_sha256": "2bf47ed6ce98558387c33a84c5ae21446588c185b4720c41884311d0c0738f49",
- "rules_source": "2952271c3542d98ce6e899608ed386c3a01644a3:launch/export/export-rules.yaml",
+ "rules_source": "ea80ab5d2d7b6be36eda6e20c34cc622842d4751:launch/export/export-rules.yaml",
  "schema": "shabi-public-export-manifest/1",
- "source_sha": "2952271c3542d98ce6e899608ed386c3a01644a3",
- "source_tree": "a1278076944f32e306a8d4e19141745b0ad490bd",
+ "source_sha": "ea80ab5d2d7b6be36eda6e20c34cc622842d4751",
+ "source_tree": "20bb6c3dac8b2effcd535e7985e50e4cc1ca7e4e",
  "status": "FINAL (clean public export; no history)",
  "substitution_counts": {
   "rule-0": 1,

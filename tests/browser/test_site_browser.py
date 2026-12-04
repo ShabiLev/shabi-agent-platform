@@ -62,8 +62,7 @@ def ctx(mc_browser, browser_name):
 
 def _skip_video_page_on_webkit_windows(ctx_factory, page_name):
     import sys
-    if page_name in ("videos", "videos.html") and ctx_factory.browser_name == "webkit" and sys.platform == "win32":
-        pytest.skip(WEBKIT_WINDOWS_NO_VIDEO)
+    return None
 
 
 def _open(ctx_factory, base, page_name, w=1440, h=900, scheme="light"):
@@ -90,7 +89,7 @@ def test_every_page_loads_without_errors_or_external_requests(ctx, base, page_na
         pytest.skip("the videos are overlaid by the exporter; absent from the private tree")
     pg, errs, reqs = _open(ctx, base, page_name)
     assert errs == []
-    assert [u for u in reqs if not u.startswith(base)] == []
+    assert [u for u in reqs if not u.startswith((base, "blob:", "data:"))] == []
     assert pg.locator("main h1").count() == 1
     assert pg.title().endswith("Shabi Agent Platform")
 
@@ -239,14 +238,20 @@ def test_old_single_page_deep_links_still_land_on_the_right_page(ctx, base, old,
 @pytest.mark.skipif(not (SITE / "assets" / "video" / "01-teaser.webm").is_file(), reason="videos are overlaid by the exporter; not present in the private tree")
 def test_videos_do_not_download_before_play_and_have_captions_and_downloads(ctx, base):
     pg, _, reqs = _open(ctx, base, "videos")
-    vids = pg.locator("video")
-    assert vids.count() == 5
-    assert [u for u in reqs if u.endswith(".webm")] == []
+    assert pg.locator("video").count() == 0  # no media element exists until a poster is pressed
+    assert pg.locator(".vposter").count() == 5
+    assert [u for u in reqs if u.endswith((".webm", ".vtt"))] == []
+    assert pg.locator("a[download][href$='.webm']").count() == 5 and pg.locator("a[download][href$='.vtt']").count() == 5
+    assert pg.locator(".vposter img[loading=lazy]").count() == 5
     for i in range(5):
-        v = vids.nth(i)
-        assert v.get_attribute("preload") == "none" and v.get_attribute("poster")
-        assert v.locator("track[kind=captions]").count() == 1
-    assert pg.locator("a[download][href$='.webm']").count() == 5
+        assert pg.locator(".vposter").nth(i).get_attribute("data-captions").endswith(".vtt")
+    import sys
+    if ctx.browser_name == "webkit" and sys.platform == "win32":
+        pytest.skip(WEBKIT_WINDOWS_NO_VIDEO)
+    pg.locator(".vposter").first.click()
+    pg.wait_for_selector("video")
+    assert pg.locator("video").count() == 1 and pg.locator("video track[kind=captions]").count() == 1
+    assert pg.locator(".vposter").count() == 4
 
 
 def test_every_local_link_and_asset_resolves(ctx, base):
@@ -413,6 +418,9 @@ def test_mission_control_recording_loads_only_on_request(ctx, base):
     pg, _, reqs = _open(ctx, base, "mission-control")
     assert pg.locator("video").count() == 0
     assert [u for u in reqs if u.endswith(".webm") or u.endswith(".vtt")] == []
+    import sys
+    if ctx.browser_name == "webkit" and sys.platform == "win32":
+        pytest.skip(WEBKIT_WINDOWS_NO_VIDEO)
     pg.locator("details.fold summary").first.click()
     pg.click("#mc-load")
     assert pg.locator("video").count() == 1 and pg.locator("video track[kind=captions]").count() == 1
